@@ -47,8 +47,7 @@
     mvOut:function(s,r){return ['Savings ',{b:s+' kWh'},' · Savings rate '+r+'%']},
     mvCarbon:function(c){return ' · Carbon reduction '+c+' kgCO₂'},
     mvNeg:' (Measured use exceeds baseline)',
-    locale:'en-US',
-    csvFile:'snb-europe-heat-pump-sales-en.csv'
+    locale:'en-US'
   }:{
     menuOpen:'메뉴 열기',
     menuClose:'메뉴 닫기',
@@ -82,40 +81,15 @@
     mvOut:function(s,r){return ['절감량 ',{b:s+' kWh'},' · 절감률 '+r+'%']},
     mvCarbon:function(c){return ' · 탄소 감축 '+c+' kgCO₂'},
     mvNeg:' (실측값이 기준값보다 큽니다)',
-    locale:'ko-KR',
-    csvFile:'snb-europe-heat-pump-sales.csv'
+    locale:'ko-KR'
   };
-
-  var SALES_URL=(SNB_DATA.views&&SNB_DATA.views.sales&&SNB_DATA.views.sales.src)||'https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/';
-  var GROWTH_URL=(SNB_DATA.views&&SNB_DATA.views.growth&&SNB_DATA.views.growth.src)||'https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/';
 
   var DATA=EN?{
     pubs:[
-      {kind:'hp',cat:'Heat Pumps',title:'Industrial High-Temperature Heat Pump Case Studies',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'mv',cat:'M&V',title:'Energy Savings Analysis of Absorption Chiller Tube Cleaning',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'policy',cat:'Policy & Standards',title:'Heating Energy Policy Comparison: Korea and Japan',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'market',cat:'Market',field:'Market Data Statistics',title:'European Heat Pump Sales and Growth Rates',href:'#data',meta:'EHPA Data Summary · 2026.12'}
-    ],
-    views:{
-      sales:{
-        t:'2025 · Provisional Residential Sales in 16 European Countries',
-        max:300,
-        src:SALES_URL,
-        rows:[['2024',238,'2.38M'],['2025',262,'2.62M']],
-        n:'Same 16-country scope. Figures are rounded to the nearest 10,000 units. Multi-year trends will be added as verified data becomes available.'
-      },
-      growth:{
-        t:'Sales Growth Rate · By Survey Scope',
-        max:20,
-        src:GROWTH_URL,
-        rows:[['2025 · 21 countries',13,'+13%'],['H1 2026 · 12 countries',11,'+11%']],
-        n:'These two figures cover different country counts and periods and cannot be compared directly.'
-      }
-    },
-    csv:[
-      ['Period','Provisional Residential Sales (10k units)','Survey Scope','Source'],
-      ['2024',238,'16 countries',SALES_URL],
-      ['2025',262,'16 countries',SALES_URL]
+      {kind:'hp',cat:'Heat Pumps',title:'Heat Pump Technology Reports',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'mv',cat:'M&V',title:'Measurement & Verification (M&V) Savings Analysis',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'policy',cat:'Policy & Standards',title:'Energy Policy and Standards Comparison',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'market',cat:'Market',field:'Market Data Statistics',title:'Heat Pump Market Statistics',meta:'SNB',ex:'Coming Soon',soon:true}
     ]
   }:SNB_DATA;
 
@@ -440,7 +414,7 @@
       var kind=pubKind(p);
       var theme=coverTheme(kind);
       var article=el('article',{class:'book'});
-      var link=el('a',{class:'book-link',href:p.href});
+      var link=p.soon?el('div',{class:'book-link is-soon'}):el('a',{class:'book-link',href:p.href});
       var cover=el('div',{class:'book-cover'+(theme==='light'?' is-light':theme==='soft'?' is-soft':'')});
       cover.appendChild(buildCoverArt(kind));
 
@@ -456,9 +430,9 @@
 
       var foot=el('div',{class:'book-foot'});
       var meta=el('small',{class:'book-meta'},p.meta);
-      var save=el('button',{type:'button',class:'save','data-t':p.title,'aria-pressed':'false'},T.save);
       foot.appendChild(meta);
-      foot.appendChild(save);
+      // 준비 중인 자료에는 담기 버튼을 붙이지 않는다
+      if(!p.soon)foot.appendChild(el('button',{type:'button',class:'save','data-t':p.title,'aria-pressed':'false'},T.save));
 
       article.appendChild(link);
       article.appendChild(foot);
@@ -485,44 +459,7 @@
   renderPubs('');
   drawShelf();
 
-  // 5. 시장 데이터 그래프
-  var views=DATA.views;
-  function renderChart(key){
-    var v=views[key],box=$('bars');
-    box.textContent='';
-    $('chartT').textContent=v.t;
-    $('chartN').textContent=v.n;
-    $('srcLink').href=v.src;
-    v.rows.forEach(function(r){
-      var row=el('div',{class:'wbar'});
-      var lbl=el('span',{class:'wbar-label'},r[0]);
-      var track=el('div',{class:'wbar-track'});
-      var fill=el('div',{class:'wbar-fill'});
-      fill.style.width=(r[1]/v.max*100)+'%';
-      track.appendChild(fill);
-      var val=el('span',{class:'wbar-val'},r[2]);
-      row.appendChild(lbl);
-      row.appendChild(track);
-      row.appendChild(val);
-      box.appendChild(row);
-    });
-    box.setAttribute('aria-label',v.t+': '+v.rows.map(function(r){return r[0]+' '+r[2]}).join(', '));
-  }
-  $('view').addEventListener('change',function(){renderChart(this.value)});
-  renderChart('sales');
-
-  // 6. CSV 다운로드
-  $('csvBtn').addEventListener('click',function(){
-    var csv='\ufeff'+DATA.csv.map(function(r){return r.join(',')}).join('\n')+'\n';
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download=T.csvFile;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  });
-
-  // 7. 간이 계산기 2종
+  // 5. 간이 계산기 2종
   function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
   function fmt(x){return x.toLocaleString(T.locale,{maximumFractionDigits:1})}
   function setOut(node,parts){

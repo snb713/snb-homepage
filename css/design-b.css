@@ -858,3 +858,8 @@ html[lang="en"] .hero h1{
   .ft-grid{grid-template-columns:1fr 1fr;gap:24px}
   .ft-brand{grid-column:1/-1}
 }
+
+/* 준비 중 표시 */
+.own-row.is-soon:hover{padding-left:0;border-bottom-color:var(--line)}
+.book-link.is-soon:hover .book-cover{transform:none}
+.data-soon{margin:0;max-width:640px;font-size:16px;line-height:1.75;color:var(--ink)}

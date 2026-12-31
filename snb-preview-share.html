@@ -873,6 +873,11 @@ html[lang="en"] .hero h1{
 .ft-brand svg{display:block;height:78px;width:auto}
 @media (max-width:640px){.logo svg{height:34px}}
 
+
+/* 준비 중 표시 */
+.own-row.is-soon:hover{padding-left:0;border-bottom-color:var(--line)}
+.book-link.is-soon:hover .book-cover{transform:none}
+.data-soon{margin:0;max-width:640px;font-size:16px;line-height:1.75;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -883,7 +888,7 @@ html[lang="en"] .hero h1{
 
 <div class="top">
   <div class="wrap">
-    <a href="#own">새 자료 · [SNB 자체 보고서 제목] 요약 공개 →</a>
+    <a href="#own">첫 보고서를 준비하고 있습니다 →</a>
     <span class="lang"><a href="#ko" data-set-lang="ko" aria-current="page">한국어</a> · <a href="#en" data-set-lang="en">English</a></span>
   </div>
 </div>
@@ -1020,7 +1025,7 @@ html[lang="en"] .hero h1{
       <div class="search-band" role="region" aria-label="발간물 검색">
         <form class="search-form" id="searchForm" role="search">
           <label class="sr" for="q">발간물 검색</label>
-          <input id="q" type="search" placeholder="발간물 검색: 예) 고온 히트펌프, M&amp;V, 절감량">
+          <input id="q" type="search" placeholder="발간물 검색: 예) 히트펌프, M&amp;V, 정책">
           <button class="btn-solid" type="submit">검색</button>
         </form>
         <div class="quick-bar">
@@ -1040,7 +1045,7 @@ html[lang="en"] .hero h1{
   <section class="sec sec-pubs" id="pubs" aria-labelledby="pubsTitle">
     <div class="wrap">
       <div class="sec-bar">
-        <h2 id="pubsTitle">최신 발간물</h2>
+        <h2 id="pubsTitle">발간물</h2>
         <div class="sec-bar-r">
           <div class="pubs-s" id="pubStatus" hidden>
             <span id="pubCount"></span>
@@ -1058,34 +1063,32 @@ html[lang="en"] .hero h1{
     <div class="wrap">
       <div class="sec-bar">
         <h2 id="ownTitle">SNB가 직접 분석한 자료</h2>
-        <a class="more-link" href="#">발간물 전체 보기 →</a>
       </div>
 
+      <!-- 실제 보고서가 나오면 이 자리에 제목, 발간일, 요약과 링크를 넣는다 -->
       <div class="own-spread">
         <article class="own-feature">
           <div class="own-meta">
             <span class="tag-amber">M&amp;V</span>
-            <span>SNB · [발간일] · [분량]쪽 · PDF</span>
-            <span class="ex">예시</span>
+            <span class="ex">준비 중</span>
           </div>
-          <h3>흡수식 냉동기 세관 전후 절감량 분석</h3>
-          <p>[요약 2~3줄: 어떤 설비를 어떤 기간 동안 측정했고, 조정 기준값 대비 절감량이 얼마였는지. 측정 방법과 한계까지 한 문단으로 밝힙니다.]</p>
-          <a class="btn-amber" href="#">요약 읽기 →</a>
+          <h3>첫 보고서를 준비하고 있습니다</h3>
+          <p>어떤 설비를 어떤 기간 동안 측정했는지, 기준값 대비 절감량이 얼마인지, 측정 방법과 한계는 무엇인지 함께 정리해 공개하겠습니다.</p>
         </article>
 
         <div class="own-index">
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">히트펌프</span><span>SNB · [발간일]</span><span class="ex">예시</span></span>
-            <h3>산업용 고온 히트펌프 적용 사례</h3>
-          </a>
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">정책·표준</span><span>SNB · [발간일]</span><span class="ex">예시</span></span>
-            <h3>한국과 일본의 난방 에너지 정책 비교</h3>
-          </a>
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">국내 통계</span><span>SNB · [발간일]</span><span class="ex">자리 표시</span></span>
-            <h3>[국내 자료 제목: 예) 국내 히트펌프 보급 현황 정리]</h3>
-          </a>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">히트펌프</span><span class="ex">준비 중</span></span>
+            <h3>산업용 히트펌프 적용 사례와 운전 성능</h3>
+          </div>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">정책·표준</span><span class="ex">준비 중</span></span>
+            <h3>국내외 에너지 정책과 표준 비교</h3>
+          </div>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">국내 통계</span><span class="ex">준비 중</span></span>
+            <h3>국내 히트펌프 보급 현황</h3>
+          </div>
         </div>
       </div>
 
@@ -1111,80 +1114,14 @@ html[lang="en"] .hero h1{
     <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#DCE5F3"/></svg>
   </div>
 
-  <!-- 4. Market Data: Cardless Oversized Typography & Wide Horizontal Bars -->
+  <!-- 4. Market Data -->
   <section class="sec sec-data" id="data" aria-labelledby="dataTitle">
     <div class="wrap">
       <div class="sec-bar sec-bar-data">
-        <h2 id="dataTitle">유럽 히트펌프 시장</h2>
-        <button type="button" class="btn-outline" id="csvBtn">CSV 다운로드 ↓</button>
+        <h2 id="dataTitle">시장 데이터</h2>
+        <span class="soon">준비 중</span>
       </div>
-
-      <div class="stat-ledger">
-        <div class="stat-band">
-          <div class="stat-band-head">
-            <h3>연간 판매량</h3>
-            <p>유럽 16개국 · 주택용 · 잠정치 · 출처 EHPA</p>
-          </div>
-          <div class="stat-pair">
-            <div class="stat-figure">
-              <div class="big-num">238<span>만 대</span></div>
-              <div class="big-desc">
-                <strong>2024년 판매량</strong>
-                <span>유럽 16개국 · 주택용 잠정치 · 출처 EHPA</span>
-              </div>
-            </div>
-            <div class="stat-figure">
-              <div class="big-num">262<span>만 대</span></div>
-              <div class="big-desc">
-                <strong>2025년 판매량</strong>
-                <span>유럽 16개국 · 주택용 잠정치 · 출처 EHPA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stat-band">
-          <div class="stat-band-head">
-            <h3>판매 증가율</h3>
-            <p>조사 범위가 서로 다릅니다 · 직접 비교 불가</p>
-          </div>
-          <div class="stat-pair stat-pair-split">
-            <div class="stat-figure">
-              <div class="big-num">+13<span>%</span></div>
-              <div class="big-desc">
-                <strong>2025년</strong>
-                <span>21개국 · 주택용 290만 대 · 전년 대비 · 출처 EHPA</span>
-              </div>
-            </div>
-            <div class="stat-figure">
-              <div class="big-num">+11<span>%</span></div>
-              <div class="big-desc">
-                <strong>2026년 상반기</strong>
-                <span>12개국 · 주택용 · 전년 동기 대비 · 출처 EHPA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wide-chart">
-        <div class="wide-chart-h">
-          <strong id="chartT">2025년 · 유럽 16개국 주택용 판매량 잠정치</strong>
-          <div class="wide-chart-ctrl">
-            <label class="sr" for="view">그래프 선택</label>
-            <select id="view">
-              <option value="sales">연간 판매량 · 16개국 잠정치</option>
-              <option value="growth">판매 증가율 · 조사 범위별</option>
-            </select>
-          </div>
-        </div>
-        <div class="wide-bars" id="bars" role="img" aria-label="그래프"></div>
-        <div class="wide-chart-foot">
-          <p class="note" id="chartN"></p>
-          <p class="note">출처 EHPA. 판매 대수는 만 대 단위로 반올림한 값입니다. 원문 대조 2026.12.31.</p>
-          <a class="src-link" id="srcLink" href="https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/" target="_blank" rel="noopener">출처 EHPA 원문 보기 ↗</a>
-        </div>
-      </div>
+      <p class="data-soon">국내외 히트펌프 시장 통계를 준비하고 있습니다. 출처와 이용 범위를 확인한 자료부터 이곳에 공개합니다.</p>
     </div>
   </section>
 
@@ -1328,7 +1265,7 @@ html[lang="en"] .hero h1{
         <dl class="access-ledger">
           <div class="ledger-row">
             <dt>무료 이용</dt>
-            <dd>보고서 요약, 시장 통계, CSV 다운로드와 간이 계산기를 가입 없이 이용할 수 있습니다.</dd>
+            <dd>간이 계산기를 가입 없이 이용할 수 있습니다. 보고서 요약과 시장 통계도 공개되는 대로 가입 없이 볼 수 있습니다.</dd>
           </div>
           <div class="ledger-row">
             <dt>프로 <span class="soon">준비 중</span></dt>
@@ -1431,7 +1368,7 @@ html[lang="en"] .hero h1{
 
 <div class="top">
   <div class="wrap">
-    <a href="#own">New Release · [SNB Report Title] Summary Available →</a>
+    <a href="#own">Our first report is in preparation →</a>
     <span class="lang"><a href="#ko" data-set-lang="ko">한국어</a> · <a href="#en" data-set-lang="en" aria-current="page">English</a></span>
   </div>
 </div>
@@ -1566,7 +1503,7 @@ html[lang="en"] .hero h1{
       <div class="search-band" role="region" aria-label="Publication search">
         <form class="search-form" id="searchForm" role="search">
           <label class="sr" for="q">Search publications</label>
-          <input id="q" type="search" placeholder="Search publications: e.g., high-temperature heat pump, M&amp;V, savings">
+          <input id="q" type="search" placeholder="Search publications: e.g., heat pump, M&amp;V, policy">
           <button class="btn-solid" type="submit">Search</button>
         </form>
         <div class="quick-bar">
@@ -1586,7 +1523,7 @@ html[lang="en"] .hero h1{
   <section class="sec sec-pubs" id="pubs" aria-labelledby="pubsTitle">
     <div class="wrap">
       <div class="sec-bar">
-        <h2 id="pubsTitle">Latest Publications</h2>
+        <h2 id="pubsTitle">Publications</h2>
         <div class="sec-bar-r">
           <div class="pubs-s" id="pubStatus" hidden>
             <span id="pubCount"></span>
@@ -1604,34 +1541,32 @@ html[lang="en"] .hero h1{
     <div class="wrap">
       <div class="sec-bar">
         <h2 id="ownTitle">Original Research by SNB</h2>
-        <a class="more-link" href="#">All publications →</a>
       </div>
 
+      <!-- 실제 보고서가 나오면 이 자리에 제목, 발간일, 요약과 링크를 넣는다 -->
       <div class="own-spread">
         <article class="own-feature">
           <div class="own-meta">
             <span class="tag-amber">M&amp;V</span>
-            <span>SNB · [Publication Date] · [Pages] pp. · PDF</span>
-            <span class="ex">Sample</span>
+            <span class="ex">Coming Soon</span>
           </div>
-          <h3>Energy Savings Analysis of Absorption Chiller Tube Cleaning</h3>
-          <p>[2–3 line summary: which equipment was measured over what period, and the verified energy savings against the adjusted baseline. Include measurement methodology and limitations in one paragraph.]</p>
-          <a class="btn-amber" href="#">Read summary →</a>
+          <h3>Our first report is in preparation</h3>
+          <p>It will set out which equipment was measured and for how long, the savings against the adjusted baseline, and the methods and limits of the measurement.</p>
         </article>
 
         <div class="own-index">
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">Heat Pumps</span><span>SNB · [Publication Date]</span><span class="ex">Sample</span></span>
-            <h3>Industrial High-Temperature Heat Pump Case Studies</h3>
-          </a>
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">Policy &amp; Standards</span><span>SNB · [Publication Date]</span><span class="ex">Sample</span></span>
-            <h3>Heating Energy Policy Comparison: Korea and Japan</h3>
-          </a>
-          <a class="own-row" href="#">
-            <span class="own-row-meta"><span class="tag-line">Domestic Stats</span><span>SNB · [Publication Date]</span><span class="ex">Placeholder</span></span>
-            <h3>[Domestic Report Title: e.g., Heat Pump Deployment Overview in Korea]</h3>
-          </a>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">Heat Pumps</span><span class="ex">Coming Soon</span></span>
+            <h3>Industrial heat pump applications and operating performance</h3>
+          </div>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">Policy &amp; Standards</span><span class="ex">Coming Soon</span></span>
+            <h3>Energy policy and standards in Korea and abroad</h3>
+          </div>
+          <div class="own-row is-soon">
+            <span class="own-row-meta"><span class="tag-line">Domestic Stats</span><span class="ex">Coming Soon</span></span>
+            <h3>Heat pump deployment in Korea</h3>
+          </div>
         </div>
       </div>
 
@@ -1657,80 +1592,14 @@ html[lang="en"] .hero h1{
     <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#DCE5F3"/></svg>
   </div>
 
-  <!-- 4. Market Data: Cardless Oversized Typography & Wide Horizontal Bars -->
+  <!-- 4. Market Data -->
   <section class="sec sec-data" id="data" aria-labelledby="dataTitle">
     <div class="wrap">
       <div class="sec-bar sec-bar-data">
-        <h2 id="dataTitle">European Heat Pump Market</h2>
-        <button type="button" class="btn-outline" id="csvBtn">Download CSV ↓</button>
+        <h2 id="dataTitle">Market Data</h2>
+        <span class="soon">Coming Soon</span>
       </div>
-
-      <div class="stat-ledger">
-        <div class="stat-band">
-          <div class="stat-band-head">
-            <h3>Annual Sales</h3>
-            <p>16 European countries · Residential · Provisional · Source: EHPA</p>
-          </div>
-          <div class="stat-pair">
-            <div class="stat-figure">
-              <div class="big-num">2.38<span>M units</span></div>
-              <div class="big-desc">
-                <strong>2024 Sales</strong>
-                <span>16 countries · Residential provisional · Source: EHPA</span>
-              </div>
-            </div>
-            <div class="stat-figure">
-              <div class="big-num">2.62<span>M units</span></div>
-              <div class="big-desc">
-                <strong>2025 Sales</strong>
-                <span>16 countries · Residential provisional · Source: EHPA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stat-band">
-          <div class="stat-band-head">
-            <h3>Sales Growth Rate</h3>
-            <p>Different survey scopes · Not directly comparable</p>
-          </div>
-          <div class="stat-pair stat-pair-split">
-            <div class="stat-figure">
-              <div class="big-num">+13<span>%</span></div>
-              <div class="big-desc">
-                <strong>2025</strong>
-                <span>21 countries · 2.90M residential units · YoY · Source: EHPA</span>
-              </div>
-            </div>
-            <div class="stat-figure">
-              <div class="big-num">+11<span>%</span></div>
-              <div class="big-desc">
-                <strong>H1 2026</strong>
-                <span>12 countries · Residential · YoY · Source: EHPA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wide-chart">
-        <div class="wide-chart-h">
-          <strong id="chartT">2025 · Provisional Residential Sales in 16 European Countries</strong>
-          <div class="wide-chart-ctrl">
-            <label class="sr" for="view">Select chart</label>
-            <select id="view">
-              <option value="sales">Annual Sales · 16 Countries (Provisional)</option>
-              <option value="growth">Sales Growth · By Survey Scope</option>
-            </select>
-          </div>
-        </div>
-        <div class="wide-bars" id="bars" role="img" aria-label="Market chart"></div>
-        <div class="wide-chart-foot">
-          <p class="note" id="chartN"></p>
-          <p class="note">Source: EHPA. Sales figures are rounded to the nearest 10,000 units. Verified against original source on 2026.12.31.</p>
-          <a class="src-link" id="srcLink" href="https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/" target="_blank" rel="noopener">View Original EHPA Source ↗</a>
-        </div>
-      </div>
+      <p class="data-soon">Heat pump market statistics for Korea and abroad are in preparation. Data will be published here once its source and terms of use have been confirmed.</p>
     </div>
   </section>
 
@@ -1868,13 +1737,13 @@ html[lang="en"] .hero h1{
       <div class="access-grid">
         <div class="access-head">
           <h2 id="accessTitle">Access &amp; Usage</h2>
-          <p>Open summaries, statistics, CSV exports, and calculators are available without registration.</p>
+          <p>Calculators are open to everyone, and published summaries and statistics will be too. No registration required.</p>
         </div>
 
         <dl class="access-ledger">
           <div class="ledger-row">
             <dt>Open Access</dt>
-            <dd>Report summaries, market statistics, CSV downloads, and quick calculators with no sign-up required.</dd>
+            <dd>Quick calculators with no sign-up required. Report summaries and market statistics will also be open without sign-up once published.</dd>
           </div>
           <div class="ledger-row">
             <dt>Pro <span class="soon">Coming Soon</span></dt>
@@ -1973,28 +1842,17 @@ html[lang="en"] .hero h1{
 </template>
 
 <script>
-// 시장 데이터와 발간물 목록. 숫자를 바꿀 때는 이 파일만 고치고, 출처(src)와 조사 범위를 함께 갱신한다.
-// 2026-12-31에 EHPA 원문과 대조함.
-var SNB_DATA=(function(){
-var SALES='https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/';
-var GROWTH='https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/';
-return {
+// 발간물 목록과 시장 데이터.
+// 보고서를 추가할 때: 해당 줄의 title, href, meta(발간일)를 실제 내용으로 바꾸고 ex와 soon을 지운다. 새 줄을 더해도 된다.
+//   예) {cat:'히트펌프',title:'보고서 제목',href:'reports/파일.pdf',meta:'SNB · 2027.01'}
+// 시장 통계를 넣을 때는 출처와 이용 허락 범위를 먼저 확인한다.
+var SNB_DATA={
 pubs:[
- {cat:'히트펌프',title:'산업용 고온 히트펌프 적용 사례',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
- {cat:'M&V',title:'흡수식 냉동기 세관 전후 절감량 분석',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
- {cat:'정책·표준',title:'한국과 일본의 난방 에너지 정책 비교',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
- {cat:'시장',field:'시장 통계',title:'유럽 히트펌프 판매량과 증가율',href:'#data',meta:'EHPA 통계 정리 · 2026.12'}
-],
-views:{
- sales:{t:'2025년 · 유럽 16개국 주택용 판매량 잠정치',max:300,src:SALES,rows:[['2024년',238,'238만 대'],['2025년',262,'262만 대']],n:'같은 16개국 기준입니다. 수치는 만 대 단위로 반올림했습니다. 여러 해의 추세는 자료가 확보되는 대로 추가합니다.'},
- growth:{t:'판매 증가율 · 조사 범위별',max:20,src:GROWTH,rows:[['2025년 · 21개국',13,'+13%'],['2026년 상반기 · 12개국',11,'+11%']],n:'두 값은 조사 국가 수와 기간이 달라 직접 비교할 수 없습니다.'}
-},
-csv:[
- ['기간','주택용 판매량 잠정치(만 대)','조사범위','출처'],
- ['2024년',238,'16개국',SALES],
- ['2025년',262,'16개국',SALES]
+ {cat:'히트펌프',title:'히트펌프 기술 보고서',meta:'SNB',ex:'준비 중',soon:true},
+ {cat:'M&V',title:'측정·검증(M&V) 절감량 분석',meta:'SNB',ex:'준비 중',soon:true},
+ {cat:'정책·표준',title:'에너지 정책·표준 비교',meta:'SNB',ex:'준비 중',soon:true},
+ {cat:'시장',field:'시장 통계',title:'히트펌프 시장 통계',meta:'SNB',ex:'준비 중',soon:true}
 ]};
-})();
 
 function initDesignB(){
 
@@ -2046,8 +1904,7 @@ function initDesignB(){
     mvOut:function(s,r){return ['Savings ',{b:s+' kWh'},' · Savings rate '+r+'%']},
     mvCarbon:function(c){return ' · Carbon reduction '+c+' kgCO₂'},
     mvNeg:' (Measured use exceeds baseline)',
-    locale:'en-US',
-    csvFile:'snb-europe-heat-pump-sales-en.csv'
+    locale:'en-US'
   }:{
     menuOpen:'메뉴 열기',
     menuClose:'메뉴 닫기',
@@ -2081,40 +1938,15 @@ function initDesignB(){
     mvOut:function(s,r){return ['절감량 ',{b:s+' kWh'},' · 절감률 '+r+'%']},
     mvCarbon:function(c){return ' · 탄소 감축 '+c+' kgCO₂'},
     mvNeg:' (실측값이 기준값보다 큽니다)',
-    locale:'ko-KR',
-    csvFile:'snb-europe-heat-pump-sales.csv'
+    locale:'ko-KR'
   };
-
-  var SALES_URL=(SNB_DATA.views&&SNB_DATA.views.sales&&SNB_DATA.views.sales.src)||'https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/';
-  var GROWTH_URL=(SNB_DATA.views&&SNB_DATA.views.growth&&SNB_DATA.views.growth.src)||'https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/';
 
   var DATA=EN?{
     pubs:[
-      {kind:'hp',cat:'Heat Pumps',title:'Industrial High-Temperature Heat Pump Case Studies',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'mv',cat:'M&V',title:'Energy Savings Analysis of Absorption Chiller Tube Cleaning',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'policy',cat:'Policy & Standards',title:'Heating Energy Policy Comparison: Korea and Japan',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
-      {kind:'market',cat:'Market',field:'Market Data Statistics',title:'European Heat Pump Sales and Growth Rates',href:'#data',meta:'EHPA Data Summary · 2026.12'}
-    ],
-    views:{
-      sales:{
-        t:'2025 · Provisional Residential Sales in 16 European Countries',
-        max:300,
-        src:SALES_URL,
-        rows:[['2024',238,'2.38M'],['2025',262,'2.62M']],
-        n:'Same 16-country scope. Figures are rounded to the nearest 10,000 units. Multi-year trends will be added as verified data becomes available.'
-      },
-      growth:{
-        t:'Sales Growth Rate · By Survey Scope',
-        max:20,
-        src:GROWTH_URL,
-        rows:[['2025 · 21 countries',13,'+13%'],['H1 2026 · 12 countries',11,'+11%']],
-        n:'These two figures cover different country counts and periods and cannot be compared directly.'
-      }
-    },
-    csv:[
-      ['Period','Provisional Residential Sales (10k units)','Survey Scope','Source'],
-      ['2024',238,'16 countries',SALES_URL],
-      ['2025',262,'16 countries',SALES_URL]
+      {kind:'hp',cat:'Heat Pumps',title:'Heat Pump Technology Reports',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'mv',cat:'M&V',title:'Measurement & Verification (M&V) Savings Analysis',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'policy',cat:'Policy & Standards',title:'Energy Policy and Standards Comparison',meta:'SNB',ex:'Coming Soon',soon:true},
+      {kind:'market',cat:'Market',field:'Market Data Statistics',title:'Heat Pump Market Statistics',meta:'SNB',ex:'Coming Soon',soon:true}
     ]
   }:SNB_DATA;
 
@@ -2439,7 +2271,7 @@ function initDesignB(){
       var kind=pubKind(p);
       var theme=coverTheme(kind);
       var article=el('article',{class:'book'});
-      var link=el('a',{class:'book-link',href:p.href});
+      var link=p.soon?el('div',{class:'book-link is-soon'}):el('a',{class:'book-link',href:p.href});
       var cover=el('div',{class:'book-cover'+(theme==='light'?' is-light':theme==='soft'?' is-soft':'')});
       cover.appendChild(buildCoverArt(kind));
 
@@ -2455,9 +2287,9 @@ function initDesignB(){
 
       var foot=el('div',{class:'book-foot'});
       var meta=el('small',{class:'book-meta'},p.meta);
-      var save=el('button',{type:'button',class:'save','data-t':p.title,'aria-pressed':'false'},T.save);
       foot.appendChild(meta);
-      foot.appendChild(save);
+      // 준비 중인 자료에는 담기 버튼을 붙이지 않는다
+      if(!p.soon)foot.appendChild(el('button',{type:'button',class:'save','data-t':p.title,'aria-pressed':'false'},T.save));
 
       article.appendChild(link);
       article.appendChild(foot);
@@ -2484,44 +2316,7 @@ function initDesignB(){
   renderPubs('');
   drawShelf();
 
-  // 5. 시장 데이터 그래프
-  var views=DATA.views;
-  function renderChart(key){
-    var v=views[key],box=$('bars');
-    box.textContent='';
-    $('chartT').textContent=v.t;
-    $('chartN').textContent=v.n;
-    $('srcLink').href=v.src;
-    v.rows.forEach(function(r){
-      var row=el('div',{class:'wbar'});
-      var lbl=el('span',{class:'wbar-label'},r[0]);
-      var track=el('div',{class:'wbar-track'});
-      var fill=el('div',{class:'wbar-fill'});
-      fill.style.width=(r[1]/v.max*100)+'%';
-      track.appendChild(fill);
-      var val=el('span',{class:'wbar-val'},r[2]);
-      row.appendChild(lbl);
-      row.appendChild(track);
-      row.appendChild(val);
-      box.appendChild(row);
-    });
-    box.setAttribute('aria-label',v.t+': '+v.rows.map(function(r){return r[0]+' '+r[2]}).join(', '));
-  }
-  $('view').addEventListener('change',function(){renderChart(this.value)});
-  renderChart('sales');
-
-  // 6. CSV 다운로드
-  $('csvBtn').addEventListener('click',function(){
-    var csv='\ufeff'+DATA.csv.map(function(r){return r.join(',')}).join('\n')+'\n';
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download=T.csvFile;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  });
-
-  // 7. 간이 계산기 2종
+  // 5. 간이 계산기 2종
   function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
   function fmt(x){return x.toLocaleString(T.locale,{maximumFractionDigits:1})}
   function setOut(node,parts){

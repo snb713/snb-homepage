@@ -42,12 +42,12 @@ function renderPubs(raw){
  rows.forEach(function(p){
   var row=document.createElement('div');row.className='pub';
   var chip=document.createElement('span');chip.className='chip';chip.textContent=p.cat;
-  var a=document.createElement('a');a.href=p.href;
+  var a=document.createElement(p.soon?'span':'a');if(!p.soon)a.href=p.href;
   var b=document.createElement('b');b.textContent=p.title;a.appendChild(b);
   var save=document.createElement('button');save.type='button';save.className='save';save.dataset.t=p.title;save.setAttribute('aria-pressed','false');save.textContent='담기';
   var sm=document.createElement('small');sm.appendChild(document.createTextNode(p.meta));
   if(p.ex){sm.appendChild(document.createTextNode(' '));var ex=document.createElement('span');ex.className='ex';ex.textContent=p.ex;sm.appendChild(ex)}
-  row.appendChild(chip);row.appendChild(a);row.appendChild(save);row.appendChild(sm);
+  row.appendChild(chip);row.appendChild(a);if(!p.soon)row.appendChild(save);row.appendChild(sm);
   listEl.appendChild(row);
  });
  syncSave();
@@ -65,22 +65,6 @@ quickBtns.forEach(function(b){
 });
 renderPubs('');
 draw();
-// 그래프
-var views=SNB_DATA.views;
-function chart(k){var v=views[k],box=$('bars');box.textContent='';$('chartT').textContent=v.t;$('chartN').textContent=v.n;$('srcLink').href=v.src;
- v.rows.forEach(function(r){var d=document.createElement('div');d.className='bar';
-  var t=document.createElement('span');t.className='t';t.textContent=r[0];
-  var tr=document.createElement('div');tr.className='track';var f=document.createElement('div');f.className='fill';f.style.width=(r[1]/v.max*100)+'%';tr.appendChild(f);
-  var val=document.createElement('span');val.className='v';val.textContent=r[2];
-  d.appendChild(t);d.appendChild(tr);d.appendChild(val);box.appendChild(d)});
- box.setAttribute('aria-label',v.t+': '+v.rows.map(function(r){return r[0]+' '+r[2]}).join(', '));
-}
-$('view').addEventListener('change',function(){chart(this.value)});chart('sales');
-// CSV
-$('csvBtn').addEventListener('click',function(){
- var csv='\ufeff'+SNB_DATA.csv.map(function(r){return r.join(',')}).join('\n')+'\n';
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='snb-europe-heat-pump-sales.csv';document.body.appendChild(a);a.click();a.remove();
-});
 // 계산기
 function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
 function fmt(x){return x.toLocaleString('ko-KR',{maximumFractionDigits:1})}
