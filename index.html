@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNB · Solution and Balance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="#own">새 자료 · [SNB 자체 보고서 제목] 요약 공개 →</a><span><a href="#">한국어</a> · <a href="#">English</a></span></div></div>
+
+<header><div class="wrap">
+<a class="logo" href="#" aria-label="SNB 홈">
+<img src="img/logo-header.svg" width="75" height="54" alt="SNB Solution N Balance">
+</a>
+<nav id="nav" aria-label="주 메뉴">
+<a href="#own">연구·발간물</a><a href="#data">시장 데이터</a><a href="#topics">기술·정책</a><a href="#tools">도구</a><a href="#news">소식·동향</a><a href="#about">기관 소개</a>
+</nav>
+<div class="hd-r">
+<button class="icon-btn" aria-label="검색" onclick="document.getElementById('q').focus()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#302E50" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<button class="btn btn-line" id="shelfBtn" aria-expanded="false" aria-controls="shelf">보관함 <span id="shelfN" style="margin-left:6px;font-family:Outfit,sans-serif">0</span></button>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#302E50" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="box" id="shelf" hidden>
+<h3>보관함</h3>
+<p class="note">담은 자료는 이 기기의 브라우저에만 저장됩니다. 로그인이나 회원 정보가 필요 없습니다.</p>
+<ul id="shelfList"></ul>
+</div>
+</div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">Energy Technology &amp; Data</p>
+<h1>에너지 전환을 위한<br>열린 기술 정보</h1>
+<p class="lead">SNB는 히트펌프와 에너지 효율 분야의 기술 보고서, 시장 통계, 측정·검증(M&amp;V) 자료를 공개하고, 근거에 기반한 에너지 솔루션과 사업 기획을 지원합니다.</p>
+<form class="search" id="searchForm" role="search">
+<label class="sr" for="q">발간물 검색</label>
+<input id="q" type="search" placeholder="발간물 검색: 예) 고온 히트펌프, M&amp;V, 절감량">
+<button class="btn btn-ink" type="submit">검색</button>
+</form>
+<div class="quick" id="quick"><button type="button" data-q="히트펌프" aria-pressed="false">히트펌프</button><button type="button" data-q="M&amp;V" aria-pressed="false">M&amp;V</button><button type="button" data-q="정책·표준" aria-pressed="false">정책·표준</button><button type="button" data-q="시장 통계" aria-pressed="false">시장 통계</button></div>
+</div>
+<div class="pubs" id="pubs">
+<div class="pubs-h"><h2 style="font-size:20px">최신 발간물</h2><a class="more" href="#own">전체 보기 →</a></div>
+<div class="pubs-s" id="pubStatus" hidden><span id="pubCount"></span><button type="button" class="pub-clear" id="pubClear">초기화</button></div>
+<div id="pubList" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="sec" id="own"><div class="wrap">
+<div class="sec-h"><div><p class="eyebrow">SNB Research</p><h2>SNB가 직접 분석한 자료</h2></div><a class="more" href="#">발간물 전체 보기 →</a></div>
+<div class="own">
+<div class="feat">
+<div class="meta"><span class="chip">M&amp;V</span><span>SNB · [발간일] · [분량]쪽 · PDF</span><span class="ex">예시</span></div>
+<h3>흡수식 냉동기 세관 전후 절감량 분석</h3>
+<p>[요약 2~3줄: 어떤 설비를 어떤 기간 동안 측정했고, 조정 기준값 대비 절감량이 얼마였는지. 측정 방법과 한계까지 한 문단으로 밝힙니다.]</p>
+<a class="btn btn-amber" href="#">요약 읽기</a>
+</div>
+<div class="own-list">
+<a class="own-item" href="#"><span class="m"><span class="chip">히트펌프</span>SNB · [발간일] <span class="ex">예시</span></span><h3>산업용 고온 히트펌프 적용 사례</h3></a>
+<a class="own-item" href="#"><span class="m"><span class="chip">정책·표준</span>SNB · [발간일] <span class="ex">예시</span></span><h3>한국과 일본의 난방 에너지 정책 비교</h3></a>
+<a class="own-item" href="#"><span class="m"><span class="chip">국내 통계</span>SNB · [발간일] <span class="ex">자리 표시</span></span><h3>[국내 자료 제목: 예) 국내 히트펌프 보급 현황 정리]</h3></a>
+</div>
+</div>
+<div class="rules">
+<div class="rule"><b>출처를 밝힙니다</b>모든 수치에 출처와 기준 연도, 조사 범위를 함께 적습니다.</div>
+<div class="rule"><b>방법을 공개합니다</b>측정·산정 방법과 한계를 보고서마다 설명합니다.</div>
+<div class="rule"><b>예시는 예시라고 씁니다</b>아직 확정되지 않은 자료에는 표시를 붙입니다.</div>
+</div>
+</div></section>
+
+<section class="sec mist" id="data"><div class="wrap">
+<div class="sec-h"><div><p class="eyebrow">Market Data</p><h2>유럽 히트펌프 시장</h2></div><button class="btn btn-line" id="csvBtn">CSV 다운로드 ↓</button></div>
+<div class="data">
+<div>
+<div class="kgroup">
+<h3>연간 판매량 · 유럽 16개국 · 주택용 · 잠정치</h3>
+<div class="kpis">
+<div class="kpi"><div class="n">238만 대</div><div class="l">2024년 판매량</div></div>
+<div class="kpi"><div class="n">262만 대</div><div class="l">2025년 판매량</div></div>
+</div>
+</div>
+<div class="kgroup">
+<h3>판매 증가율 · 조사 범위가 서로 다릅니다</h3>
+<div class="kpis">
+<div class="kpi"><div class="n">+13%</div><div class="l">2025년</div><div class="s">21개국 · 주택용 290만 대 · 전년 대비</div></div>
+<div class="kpi"><div class="n">+11%</div><div class="l">2026년 상반기</div><div class="s">12개국 · 주택용 · 전년 동기 대비</div></div>
+</div>
+</div>
+<p class="note">출처 EHPA. 판매 대수는 만 대 단위로 반올림한 값입니다. 원문 대조 2026.12.31.</p>
+</div>
+<div class="chart">
+<div class="chart-h"><b style="color:#302E50" id="chartT">2025년 · 유럽 16개국 주택용 판매량 잠정치</b>
+<label class="sr" for="view">그래프 선택</label>
+<select id="view"><option value="sales">연간 판매량 · 16개국 잠정치</option><option value="growth">판매 증가율 · 조사 범위별</option></select></div>
+<div class="bars" id="bars" role="img" aria-label="그래프"></div>
+<p class="note" id="chartN"></p>
+<p style="margin:12px 0 0;font-size:14px"><a id="srcLink" href="https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/" target="_blank" rel="noopener"><b>출처 EHPA 원문 보기 ↗</b></a></p>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="topics"><div class="wrap">
+<div class="sec-h"><div><p class="eyebrow">What we cover</p><h2>분야별 기술 정보</h2></div></div>
+<div class="topics">
+<a class="topic" href="#"><span class="en">Technology</span><h3>기술 정보</h3><p>히트펌프 원리, 방식별 특징, 설계·운영 가이드</p></a>
+<a class="topic" href="#"><span class="en">Policy &amp; Standards</span><h3>정책·표준</h3><p>국내외 에너지 정책, 인증·표준, 지원 제도 정리</p></a>
+<a class="topic" href="#"><span class="en">Carbon &amp; M&amp;V</span><h3>탄소·에너지 절감</h3><p>측정·검증(M&amp;V) 방법과 절감량 산정 사례</p></a>
+<a class="topic" href="#"><span class="en">Research</span><h3>연구·기술 분석</h3><p>기술·시장·정책 분야의 전체 발간물</p></a>
+</div>
+</div></section>
+
+<section class="sec tools" id="tools"><div class="wrap">
+<p class="eyebrow" style="color:#F5B942">Tools</p>
+<h2>직접 계산하고 검토하는 도구</h2>
+<p class="lead">운전 조건을 바꿔 전력 사용량과 절감 효과를 확인하세요. 입력값은 서버에 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+<div class="calcs">
+<div class="calc">
+<h3>히트펌프 간이 계산기</h3>
+<p>필요한 열량과 COP로 전력 사용량을 계산합니다.</p>
+<div class="f">
+<label>필요 열량 (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
+<label>COP<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label>
+</div>
+<output id="ho" aria-live="polite"></output>
+</div>
+<div class="calc">
+<h3>에너지·탄소 절감량 계산기</h3>
+<p>조정 기준값과 실측값을 비교합니다. 배출계수는 직접 입력합니다.</p>
+<div class="f">
+<label>조정 기준값 (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
+<label>실측값 (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
+<label style="grid-column:1/-1">배출계수 (kgCO₂/kWh, 선택)<input id="me" type="number" min="0" step="any" placeholder="적용할 계수를 입력하세요" inputmode="decimal"></label>
+</div>
+<output id="mo" aria-live="polite"></output>
+</div>
+</div>
+<p class="note" style="color:#C8CBE0;margin-top:18px">간이 계산이며 실제 설계·검증을 대신하지 않습니다. 히트펌프 플랫폼 전체 기능은 [플랫폼 주소]에서 체험할 수 있습니다.</p>
+</div></section>
+
+<section class="sec" id="news"><div class="wrap">
+<div class="sec-h"><div><p class="eyebrow">News</p><h2>소식·동향</h2></div><a class="more" href="#">전체 보기 →</a></div>
+<div class="news">
+<div><h3>SNB 소식</h3>
+<div class="nlist">
+<a href="#"><small>행사 · [날짜]</small><span>[행사명: 예) SNB 에너지 인사이트 포럼]</span><i>→</i></a>
+<a href="#"><small>공지 · [날짜]</small><span>[공지 제목]</span><i>→</i></a>
+</div></div>
+<div><h3>해외 동향</h3>
+<div class="nlist">
+<a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small><span>2026년 히트펌프 산업의 여덟 가지 변화</span><i>↗</i></a>
+<a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small><span>제지 공장의 폐열을 공정용 증기로 회수한 사례</span><i>↗</i></a>
+</div></div>
+</div>
+</div></section>
+
+<section class="sec mist" id="access"><div class="wrap">
+<div class="sec-h"><div><p class="eyebrow">Access</p><h2>자료 이용 안내</h2></div></div>
+<div class="access">
+<div class="tier"><h3>무료 이용</h3><p>보고서 요약, 시장 통계, CSV 다운로드와 간이 계산기를 가입 없이 이용할 수 있습니다.</p></div>
+<div class="tier"><h3>프로 <span class="soon">준비 중</span></h3><p>보고서 원문과 통계 원자료, 상세 분석 도구를 제공할 예정입니다.</p></div>
+<div class="tier"><h3>기관·기업 <span class="soon">준비 중</span></h3><p>팀 계정과 맞춤 분석, 사업 기획 상담을 준비하고 있습니다.</p></div>
+</div>
+<div class="nl">
+<div><h2 style="font-size:22px;margin-bottom:6px">새 자료 소식 받기</h2><p style="margin:0;color:#4B4970">새 보고서와 통계가 나오면 월 1회 메일로 알려 드립니다.</p></div>
+<form onsubmit="return false"><label class="sr" for="nl">이메일</label><input id="nl" type="email" placeholder="이메일 주소"><button class="btn btn-ink" type="submit">구독</button></form>
+</div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+<div><p class="eyebrow">About</p><h2>해법과 균형을 찾는<br>에너지 기술 기관</h2></div>
+<div>
+<p>SNB(Solution and Balance)는 에너지 기술 정보를 공유하고 현장의 기술 검토와 사업 기획을 지원합니다. [설립 목적과 운영 주체 2~3줄]</p>
+<p>[협력 기관 또는 참여 전문가 소개]</p>
+<a class="more" href="#">기관 소개 자세히 →</a>
+</div>
+</div></section>
+
+<footer>
+<div class="wrap">
+<div>
+<img src="img/logo-footer.svg" width="176" height="120" alt="SNB Solution N Balance">
+<p style="margin:12px 0 0">[주소]<br>[대표 전화] · [대표 이메일]</p>
+</div>
+<div><strong>기관</strong><a href="#about">기관 소개</a><a href="#">사람들</a><a href="#">오시는 길</a></div>
+<div><strong>자료</strong><a href="#own">발간물</a><a href="#data">시장 데이터</a><a href="#topics">기술·정책</a></div>
+<div><strong>이용</strong><a href="#tools">도구</a><a href="#access">자료 이용 안내</a><a href="#">협력 문의</a></div>
+</div>
+<div class="copy"><div class="wrap"><span>© SNB · Solution and Balance</span><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#" style="margin-left:auto">맨 위로 ↑</a></div></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNB · Solution and Balance — 균형 디자인 시안</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgIHhtbG5zOmMycGE9Imh0dHA6Ly9jMnBhLm9yZy9tYW5pZmVzdCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMzMDJFNTAiLz48cGF0aCBkPSJNMTMgMTRIMjFMNDMgMzhWMTRINTFWNTBINDNMMjEgMjZWNTBIMTNaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTI3IDQxTDIwLjUgNTBIMzMuNVoiIGZpbGw9IiNGNUI5NDIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMCkiLz48L3N2Zz4=" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#302E50;
+  --ink-deep:#252340;
+  --ink-mid:#545375;
+  --soft:#DCE5F3;
+  --soft-pale:#F5F7FA;
+  --paper:#FAFBFC;
+  --amber:#F5B942;
+  --gold:#DFA020;
+  --amber-text:#754D08;
+  --white:#FFFFFF;
+  --text:#1F1E30;
+  --muted:#5E6175;
+  --line:#DDE3EE;
+  --line-strong:rgba(48,46,80,.28);
+  --line-dark:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:var(--white);
+  line-height:1.68;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{
+  position:absolute;left:-9999px;top:0;
+  background:var(--amber);color:var(--ink);font-weight:700;padding:10px 18px;z-index:100;font-size:13px;
+}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+h1,h2,h3{margin:0;color:var(--ink);font-weight:700}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.3;letter-spacing:-0.025em;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.ex{
+  display:inline-block;
+  font-size:11px;font-weight:500;
+  color:var(--amber-text);
+  background:rgba(245,185,66,.16);
+  border:1px solid rgba(223,160,32,.42);
+  padding:0 6px;
+  line-height:1.65;
+  white-space:nowrap;
+}
+
+/* Top announcement bar */
+.top{
+  background:var(--ink-deep);
+  color:rgba(232,236,247,.78);
+  font-size:12.5px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.top a{color:rgba(232,236,247,.84)}
+.top a:hover{color:var(--white)}
+.top .lang{white-space:nowrap;color:rgba(232,236,247,.45)}
+.top .lang a{color:rgba(232,236,247,.74)}
+.top .lang a[aria-current="page"]{color:var(--white);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+
+/* Header: quiet, restrained editorial bar */
+.hd{
+  background:var(--ink);
+  color:var(--white);
+  border-bottom:1px solid var(--line-dark);
+  position:sticky;top:0;z-index:30;
+}
+.hd .wrap{display:flex;align-items:center;gap:32px;padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;flex-shrink:0}
+.logo img{display:block;height:40px;width:auto}
+.hd nav{display:flex;gap:4px 28px;flex-wrap:wrap;flex:1;font-size:14.5px;font-weight:400}
+.hd nav a{color:rgba(240,243,252,.84);padding:6px 0}
+.hd nav a:hover{color:var(--white);text-decoration:none}
+.hd-r{display:flex;gap:14px;align-items:center;margin-left:auto;position:relative}
+.hd-btn{
+  min-height:36px;padding:0 12px;
+  border:1px solid rgba(255,255,255,.2);
+  background:transparent;color:rgba(245,247,252,.9);
+  font-size:13.5px;font-weight:400;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  white-space:nowrap;
+  transition:border-color .18s ease,color .18s ease;
+}
+.hd-btn:hover{border-color:rgba(255,255,255,.55);color:var(--white)}
+.hd-search{border-color:transparent;padding:0 6px;color:rgba(240,243,252,.78)}
+.hd-search:hover{border-color:transparent;color:var(--white)}
+.hd-shelf span{
+  font-family:'Outfit',sans-serif;font-weight:600;
+  color:var(--amber);
+  font-size:13.5px;line-height:1;
+}
+.menu-btn{display:none}
+.shelf-box{
+  position:absolute;right:0;top:46px;width:336px;
+  background:var(--white);color:var(--text);
+  border:1px solid var(--line-strong);
+  padding:20px 22px;
+  box-shadow:0 18px 40px -12px rgba(24,22,44,.22);
+  z-index:40;
+}
+.shelf-box[hidden]{display:none}
+.shelf-box h3{font-size:15px;margin-bottom:6px;color:var(--ink)}
+.shelf-box ul{list-style:none;margin:12px 0 0;padding:0}
+.shelf-box li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.shelf-box li button{border:0;background:none;color:var(--muted);padding:2px 4px;font-size:12.5px;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.shelf-box li button:hover{color:var(--ink)}
+
+/* 1. Hero: Calm Deep Indigo + Precision Balance Instrument */
+.hero{
+  background:var(--ink);
+  color:var(--white);
+  padding:56px 0 96px;
+  position:relative;
+}
+.hero-inner{display:grid;gap:42px}
+.hero-copy{
+  display:grid;
+  grid-template-columns:1.35fr 0.9fr;
+  gap:24px 48px;
+  align-items:end;
+}
+.hero h1{
+  color:var(--white);
+  font-size:clamp(36px,4.8vw,64px);
+  line-height:1.18;
+  letter-spacing:-0.03em;
+  font-weight:700;
+  margin:0;
+}
+html[lang="en"] .hero h1{
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+  font-size:clamp(32px,4vw,54px);
+  line-height:1.12;
+  letter-spacing:-0.025em;
+  font-weight:600;
+}
+.hero-lead{
+  margin:0;
+  font-size:15.5px;
+  color:rgba(220,229,243,.84);
+  line-height:1.75;
+  padding-bottom:4px;
+}
+
+/* Scientific Balance Instrument Stage */
+.balance-stage{
+  border-top:1px solid var(--line-dark);
+  padding-top:22px;
+}
+.stage-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.stage-meta-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mode-switch{
+  display:inline-flex;
+  border:1px solid rgba(255,255,255,.22);
+}
+.mode-switch button{
+  min-height:32px;padding:0 13px;
+  border:0;background:transparent;
+  color:rgba(220,229,243,.76);
+  font-size:12.5px;font-weight:400;cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .16s ease,color .16s ease;
+}
+.mode-switch button + button{border-left:1px solid rgba(255,255,255,.18)}
+.mode-switch button:hover{color:var(--white)}
+.mode-switch button[aria-pressed="true"]{
+  background:rgba(255,255,255,.12);
+  color:var(--white);
+  font-weight:600;
+}
+.badge-amber{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--amber);
+  font-size:12px;font-weight:600;
+  letter-spacing:0.03em;
+}
+.badge-amber::before{
+  content:"";width:7px;height:7px;
+  background:var(--gold);display:inline-block;
+}
+.stage-caption{font-size:13px;color:rgba(220,229,243,.7)}
+
+.seesaw-wrap{
+  width:100%;
+  max-width:920px;
+  margin:4px auto 0;
+}
+.seesaw-svg{
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+  cursor:pointer;
+}
+.seesaw-beam{
+  transform-origin:440px 203.5px;
+  transition:transform .42s cubic-bezier(.22,1,.36,1);
+}
+
+.cop-panel{
+  margin-top:16px;
+  border-top:1px solid var(--line-dark);
+  padding-top:20px;
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:24px 40px;
+  align-items:center;
+}
+.cop-readout{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+}
+.cop-pair{display:flex;align-items:baseline;gap:7px}
+.cop-k{font-size:13.5px;color:rgba(220,229,243,.72);font-weight:400}
+.cop-v{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--white);line-height:1;letter-spacing:-0.02em}
+.cop-pair-amber .cop-v{color:var(--amber)}
+.cop-arrow{font-family:'Outfit',sans-serif;font-size:18px;color:rgba(220,229,243,.45)}
+.cop-extra{
+  font-size:13px;color:rgba(220,229,243,.74);
+  padding-left:14px;border-left:1px solid var(--line-dark);
+}
+.cop-extra b{font-family:'Outfit',sans-serif;color:var(--white);font-weight:500}
+
+.cop-control{display:grid;gap:6px}
+.cop-control-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cop-control label{font-size:13.5px;font-weight:400;color:rgba(240,243,252,.85)}
+.cop-control output{font-family:'Outfit',sans-serif;font-size:17px;font-weight:600;color:var(--amber);letter-spacing:0.01em}
+.cop-control input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:2px;
+  background:rgba(220,229,243,.28);
+  cursor:pointer;margin:10px 0;
+}
+.cop-control input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:16px;height:16px;
+  background:var(--gold);
+  border:2px solid var(--white);
+  cursor:pointer;
+}
+.cop-control input[type="range"]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:0;
+  background:var(--gold);
+  border:2px solid var(--white);
+  cursor:pointer;
+}
+.cop-ticks{
+  display:flex;justify-content:space-between;gap:8px;
+  font-size:12px;color:rgba(220,229,243,.58);
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+}
+
+/* 2. Straddling Wide Search Band (Quiet hairline editorial bar, no comic shadow) */
+.search-bridge{
+  background:linear-gradient(180deg,var(--ink) 0,var(--ink) 50%,var(--white) 50%,var(--white) 100%);
+}
+.search-band{
+  background:var(--white);
+  border:1px solid var(--line-strong);
+  padding:22px 26px 20px;
+  box-shadow:0 16px 36px -18px rgba(34,32,59,.2);
+}
+.search-form{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:stretch;
+}
+.search-form input{
+  min-width:0;
+  height:50px;
+  border:1px solid #C8D1E2;
+  background:var(--paper);
+  color:var(--text);
+  padding:0 16px;
+  font-size:15px;
+  transition:border-color .15s ease,background-color .15s ease;
+}
+.search-form input:focus{background:var(--white);border-color:var(--ink)}
+.search-form input::placeholder{color:#7A7E94}
+.btn-solid{
+  min-height:50px;padding:0 28px;
+  background:var(--ink);color:var(--white);
+  border:1px solid var(--ink);
+  font-size:14.5px;font-weight:500;cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .15s ease;
+}
+.btn-solid:hover{background:var(--ink-deep)}
+.quick-bar{
+  margin-top:14px;padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.quick-label{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{
+  min-height:32px;padding:0 13px;
+  background:transparent;
+  border:1px solid #CFD6E5;
+  color:var(--text);
+  font-size:13.5px;font-weight:400;cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.quick button:hover{border-color:var(--ink);color:var(--ink)}
+.quick button[aria-pressed="true"]{
+  background:var(--ink);color:var(--white);border-color:var(--ink);font-weight:500;
+}
+
+/* Shared section layout */
+.sec{padding:88px 0}
+.sec-bar{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding-bottom:16px;margin-bottom:36px;
+  border-bottom:1px solid var(--ink);
+}
+.sec-bar-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.more-link{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.more-link:hover{color:var(--ink-mid)}
+.pubs-s{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);background:var(--soft-pale);border:1px solid var(--line);padding:4px 11px}
+.pubs-s[hidden]{display:none}
+.pubs-s span{min-width:0;overflow-wrap:anywhere}
+.pub-clear{border:0;background:none;padding:0;color:var(--ink);font-size:12.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+
+/* 3. Publications Bookshelf: Real Print Research Monographs */
+.sec-pubs{padding-top:68px;padding-bottom:56px}
+.bookshelf{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:28px 26px;
+  align-items:end;
+  padding-bottom:28px;
+  border-bottom:1.5px solid var(--ink);
+}
+.book{
+  display:flex;flex-direction:column;
+  min-width:0;
+}
+.book-link{display:block;text-decoration:none}
+.book-link:hover{text-decoration:none}
+.book-cover{
+  position:relative;
+  aspect-ratio:1/1.36;
+  width:100%;
+  border:1px solid rgba(48,46,80,.2);
+  background:var(--ink);
+  overflow:hidden;
+  box-shadow:0 12px 26px -14px rgba(28,26,50,.32);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+/* Subtle physical book spine crease */
+.book-cover::before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:8px;
+  background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.06) 55%,transparent);
+  z-index:3;pointer-events:none;
+}
+.book-cover.is-light::before,.book-cover.is-soft::before{
+  background:linear-gradient(90deg,rgba(48,46,80,.12),rgba(255,255,255,.25) 55%,transparent);
+}
+.book-link:hover .book-cover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 34px -14px rgba(28,26,50,.38);
+}
+.book-art{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+.book-overlay{
+  position:relative;z-index:2;
+  height:100%;
+  padding:18px 18px 20px 22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.book-top{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+.book-cover.is-light .book-top,.book-cover.is-soft .book-top{
+  border-bottom-color:rgba(48,46,80,.16);
+}
+.book-cat{
+  font-size:11.5px;font-weight:500;letter-spacing:0.02em;
+  color:rgba(245,185,66,.95);
+}
+.book-cat-light{color:var(--ink)}
+.book-cover .ex{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.24);
+  color:rgba(240,243,252,.86);
+}
+.book-cover.is-light .ex,.book-cover.is-soft .ex{
+  background:rgba(48,46,80,.06);
+  border-color:rgba(48,46,80,.22);
+  color:var(--ink-mid);
+}
+.book-title{
+  display:block;
+  font-size:16.5px;line-height:1.42;font-weight:600;
+  color:var(--white);
+  margin:0;
+}
+.book-cover.is-light{background:#FBFBFD;border-color:#CFD7E6}
+.book-cover.is-light .book-title{color:var(--ink)}
+.book-cover.is-soft{background:#E3EAF6;border-color:#C6D2E6}
+.book-cover.is-soft .book-title{color:var(--ink)}
+.book-foot{
+  margin-top:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.book-meta{
+  font-size:12.5px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  min-width:0;
+}
+.save{
+  min-height:30px;padding:0 11px;
+  border:1px solid #C6CFE0;
+  background:var(--white);color:var(--ink);
+  font-size:12.5px;font-weight:500;cursor:pointer;
+  flex-shrink:0;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.save:hover{border-color:var(--ink)}
+.save[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.pub-empty{
+  grid-column:1/-1;
+  margin:0;padding:40px 16px;
+  text-align:center;color:var(--muted);font-size:15px;
+}
+
+/* SNB Own Research */
+.sec-own{padding-top:44px;padding-bottom:76px}
+.own-spread{
+  display:grid;
+  grid-template-columns:1.12fr 1fr;
+  gap:48px;
+  align-items:stretch;
+}
+.own-feature{
+  background:var(--ink);color:var(--white);
+  padding:38px 40px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.own-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(220,229,243,.78)}
+.tag-amber{color:var(--amber);font-size:12.5px;font-weight:600;letter-spacing:0.02em}
+.own-feature .ex{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:rgba(240,243,252,.85)}
+.tag-line{color:var(--ink);font-size:12px;font-weight:600}
+.own-feature h3{color:var(--white);font-size:clamp(21px,2.2vw,26px);line-height:1.38;font-weight:600}
+.own-feature p{margin:0;color:rgba(220,229,243,.84);font-size:15px;line-height:1.75}
+.btn-amber{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:42px;padding:0 20px;
+  background:var(--amber);color:var(--ink);
+  border:1px solid var(--amber);
+  font-size:14px;font-weight:600;cursor:pointer;
+  align-self:flex-start;margin-top:auto;
+  transition:background-color .15s ease;
+}
+.btn-amber:hover{background:#E8AD36;border-color:#E8AD36;text-decoration:none}
+
+.own-index{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.own-row{
+  flex:1;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;gap:7px;
+  transition:padding-left .18s ease;
+}
+.own-row:hover{text-decoration:none;padding-left:6px;border-bottom-color:var(--ink)}
+.own-row-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.own-row h3{font-size:17.5px;line-height:1.42;color:var(--ink);font-weight:600}
+
+.principles{
+  margin-top:44px;
+  padding-top:26px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:32px;
+}
+.principle strong{
+  display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:5px;
+}
+.principle p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+
+/* Diagonal Seesaw Section Dividers (Refined, shallow architectural angle — only 2) */
+.diag-cut{line-height:0;overflow:hidden}
+.diag-cut svg{display:block;width:100%;height:36px}
+.diag-to-soft{background:var(--white)}
+.diag-to-amber{background:var(--white)}
+
+/* 4. Market Data: Cardless Editorial Typography & Wide Horizontal Bars */
+.sec-data{background:var(--soft);padding-top:58px;padding-bottom:88px}
+.btn-outline{
+  min-height:40px;padding:0 18px;
+  background:transparent;color:var(--ink);
+  border:1px solid var(--ink);
+  font-size:14px;font-weight:500;cursor:pointer;
+  transition:background-color .15s ease,color .15s ease;
+}
+.btn-outline:hover{background:var(--ink);color:var(--white)}
+
+.stat-ledger{display:grid;gap:0}
+.stat-band{
+  padding:30px 0;
+  border-bottom:1px solid rgba(48,46,80,.2);
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:20px 36px;
+  align-items:baseline;
+}
+.stat-band-head h3{font-size:16.5px;color:var(--ink);margin-bottom:4px;font-weight:600}
+.stat-band-head p{margin:0;font-size:13px;color:var(--ink-mid);line-height:1.55}
+.stat-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px 40px;
+}
+.stat-pair-split .stat-figure:last-child{
+  padding-left:32px;
+  border-left:1px dashed rgba(48,46,80,.35);
+}
+.stat-figure{
+  display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+}
+.big-num{
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+  font-size:clamp(44px,4.8vw,68px);
+  font-weight:600;line-height:1;
+  color:var(--ink);letter-spacing:-0.03em;
+  white-space:nowrap;
+}
+.big-num span{font-size:0.4em;font-weight:500;margin-left:4px;letter-spacing:0}
+.big-desc{display:flex;flex-direction:column;gap:2px;min-width:140px}
+.big-desc strong{font-size:15px;color:var(--ink);font-weight:600}
+.big-desc span{font-size:12.5px;color:var(--ink-mid)}
+
+.wide-chart{margin-top:44px}
+.wide-chart-h{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.wide-chart-h strong{font-size:18.5px;color:var(--ink);font-weight:600}
+.wide-chart-ctrl select{
+  height:40px;padding:0 12px;
+  background:rgba(255,255,255,.72);color:var(--ink);
+  border:1px solid rgba(48,46,80,.38);
+  font-size:13.5px;font-weight:500;line-height:1.2;cursor:pointer;
+}
+.wide-bars{display:grid;gap:18px}
+.wbar{
+  display:grid;
+  grid-template-columns:190px 1fr 110px;
+  gap:18px;align-items:center;
+}
+.wbar-label{font-size:14.5px;font-weight:500;color:var(--ink)}
+.wbar-track{height:30px;background:rgba(48,46,80,.1);position:relative}
+.wbar-fill{height:100%;background:var(--ink)}
+.wbar:last-child .wbar-fill{background:var(--gold)}
+.wbar-val{
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+  font-size:21px;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap;
+}
+.wide-chart-foot{
+  margin-top:24px;padding-top:16px;
+  border-top:1px solid rgba(48,46,80,.18);
+  display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;
+}
+.wide-chart-foot .note{color:var(--ink-mid)}
+.src-link{font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* 5. Topics: Quiet Editorial Numbered Index */
+.sec-topics{background:var(--white);padding-bottom:76px}
+.topics-layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:48px;
+  align-items:start;
+}
+.topics-head p{margin:14px 0 0;font-size:14.5px;color:var(--muted);line-height:1.7}
+.topic-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.topic-list li{border-bottom:1px solid var(--line)}
+.topic-list a{
+  display:grid;
+  grid-template-columns:46px 185px 1fr auto;
+  gap:10px 20px;
+  align-items:baseline;
+  padding:22px 8px 22px 0;
+  transition:padding-left .18s ease,background-color .18s ease;
+}
+.topic-list a:hover{
+  text-decoration:none;
+  padding-left:10px;
+  background:var(--paper);
+}
+.topic-no{font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;color:var(--muted)}
+.topic-name{font-size:19px;font-weight:600;color:var(--ink)}
+.topic-desc{font-size:14.5px;color:var(--muted)}
+.topic-go{font-size:16px;color:var(--ink-mid)}
+
+/* 6. Tools: Full-Bleed Amber Turning Point (Refined hairline workbench) */
+.sec-tools{background:var(--amber);color:var(--ink);padding-top:58px;padding-bottom:88px}
+.tools-head{max-width:640px;margin-bottom:40px}
+.tools-head h2{color:var(--ink);font-size:clamp(26px,3.2vw,38px)}
+.tools-head p{margin:12px 0 0;font-size:15.5px;color:rgba(48,46,80,.88);line-height:1.7}
+
+.workbench{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid rgba(48,46,80,.42);
+  border-bottom:1px solid rgba(48,46,80,.42);
+}
+.bench-col{padding:32px 38px 36px 0}
+.bench-col + .bench-col{
+  padding:32px 0 36px 38px;
+  border-left:1px solid rgba(48,46,80,.32);
+}
+.bench-col h3{font-size:20px;color:var(--ink);margin-bottom:6px;font-weight:600}
+.bench-sub{margin:0 0 22px;font-size:14px;color:rgba(48,46,80,.84)}
+.bench-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bench-fields label{
+  display:flex;flex-direction:column;gap:6px;
+  font-size:13px;font-weight:500;color:var(--ink);
+}
+.bench-fields .field-full{grid-column:1/-1}
+.bench-fields input{
+  height:44px;padding:0 13px;
+  background:#FFFBF0;color:var(--ink);
+  border:1px solid rgba(48,46,80,.42);
+  font-size:15.5px;font-weight:500;
+  width:100%;
+}
+.bench-fields input:focus{background:var(--white);border-color:var(--ink)}
+.bench-out{
+  display:block;
+  margin-top:20px;
+  padding:16px 18px;
+  background:var(--ink);color:rgba(240,243,252,.9);
+  font-size:14.5px;line-height:1.55;
+}
+.bench-out b{
+  color:var(--amber);
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+  font-size:21px;font-weight:600;
+}
+.tools-note{margin:20px 0 0;font-size:13px;color:rgba(48,46,80,.82)}
+
+/* 7. News: Clean Newspaper Column Split */
+.sec-news{background:var(--white)}
+.news-split{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:48px;
+  align-items:start;
+}
+.news-local{
+  background:var(--soft-pale);
+  padding:28px 30px;
+  border-top:1px solid var(--ink);
+}
+.news-local h3,.news-global h3{font-size:17px;color:var(--ink);margin-bottom:12px;font-weight:600}
+.news-global{padding-top:28px;border-top:1px solid var(--line)}
+.news-rows{display:grid}
+.news-rows a{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4px 14px;
+  padding:16px 0;
+  border-top:1px solid rgba(48,46,80,.14);
+}
+.news-rows a:hover{text-decoration:none}
+.news-rows a:hover .news-title{text-decoration:underline;text-underline-offset:4px}
+.news-date{grid-column:1;font-size:12.5px;color:var(--muted);font-family:'Outfit','Noto Sans KR',sans-serif}
+.news-title{grid-column:1;font-size:15.5px;font-weight:500;color:var(--ink);line-height:1.48}
+.news-arrow{grid-column:2;grid-row:1/3;align-self:center;font-size:15px;color:var(--ink-mid)}
+
+/* 8. Access Ledger + Understated Indigo Newsletter Strip */
+.sec-access{background:var(--soft-pale)}
+.access-grid{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:48px;
+  align-items:start;
+}
+.access-head p{margin:12px 0 0;font-size:14.5px;color:var(--muted);line-height:1.7}
+.access-ledger{margin:0;border-top:1px solid var(--ink)}
+.ledger-row{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:12px 24px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.ledger-row dt{
+  font-size:16.5px;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.ledger-row dd{margin:0;font-size:14.5px;color:var(--muted)}
+.soon{
+  font-size:11px;font-weight:500;
+  color:var(--ink-mid);background:rgba(48,46,80,.06);
+  border:1px solid rgba(48,46,80,.16);
+  padding:0 7px;line-height:1.7;
+}
+
+.nl-strip{
+  margin-top:48px;
+  background:var(--ink);color:var(--white);
+  padding:30px 36px;
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:24px 36px;
+  align-items:center;
+}
+.nl-strip h3{color:var(--white);font-size:20px;margin-bottom:4px;font-weight:600}
+.nl-strip p{margin:0;color:rgba(220,229,243,.8);font-size:14.5px}
+.nl-strip form{display:flex;gap:10px;flex-wrap:wrap}
+.nl-strip input{
+  flex:1 1 220px;min-width:0;height:44px;
+  background:rgba(255,255,255,.95);color:var(--ink);
+  border:1px solid transparent;
+  padding:0 14px;font-size:14.5px;
+}
+
+/* 9. About */
+.sec-about{background:var(--white)}
+.about-layout{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:48px;
+  align-items:start;
+}
+.fulcrum-rule{
+  margin-top:24px;
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:140px;
+}
+.fulcrum-line{
+  display:block;width:100%;height:2px;
+  background:var(--ink);
+  transform:rotate(5deg);
+  transform-origin:left center;
+}
+.fulcrum-tri{
+  margin-left:60px;margin-top:3px;
+  width:0;height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-bottom:13px solid var(--gold);
+}
+.about-body p{margin:0 0 14px;font-size:15.5px;color:var(--muted);line-height:1.8}
+
+/* Footer */
+.ft{background:var(--ink-deep);color:rgba(218,224,240,.78);font-size:13.5px}
+.ft-grid{
+  display:grid;
+  grid-template-columns:1.5fr repeat(3,1fr);
+  gap:32px;
+  padding-top:56px;padding-bottom:40px;
+}
+.ft-brand img{display:block;height:78px;width:auto}
+.ft-brand p{margin:16px 0 0;color:rgba(205,214,235,.72);line-height:1.7}
+.ft strong{display:block;color:var(--white);margin-bottom:10px;font-size:13.5px;font-weight:600}
+.ft a{display:block;color:rgba(218,224,240,.76);padding:3.5px 0}
+.ft a:hover{color:var(--white)}
+.ft-copy{border-top:1px solid rgba(255,255,255,.1)}
+.ft-copy .wrap{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding-top:18px;padding-bottom:26px;
+  font-size:12.5px;color:rgba(205,214,235,.64);
+}
+.ft-copy a{display:inline;color:rgba(205,214,235,.72)}
+.ft-top{margin-left:auto}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .seesaw-beam,.book-cover,.own-row,.topic-list a{transition:none}
+  .book-link:hover .book-cover{transform:none}
+}
+
+/* Tablet */
+@media (max-width:1024px){
+  .hero-copy{grid-template-columns:1fr;gap:18px}
+  .bookshelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .own-spread,.news-split,.about-layout,.nl-strip{grid-template-columns:1fr}
+  .stat-band,.topics-layout,.access-grid{grid-template-columns:1fr;gap:20px}
+  .cop-panel{grid-template-columns:1fr;gap:18px}
+  .workbench{grid-template-columns:1fr}
+  .bench-col{padding:26px 0}
+  .bench-col + .bench-col{padding:26px 0;border-left:0;border-top:1px solid rgba(48,46,80,.32)}
+  .menu-btn{display:inline-flex}
+  .hd .wrap{flex-wrap:wrap;gap:12px}
+  .hd nav{
+    display:none;order:5;flex:1 1 100%;
+    flex-direction:column;gap:0;
+    border-top:1px solid var(--line-dark);padding-top:6px;
+  }
+  .hd nav.open{display:flex}
+  .hd nav a{padding:12px 0;border-bottom:1px solid var(--line-dark)}
+}
+
+/* Mobile (including 390px) */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .top{font-size:12px}
+  .logo img{height:34px}
+  .hd-btn{min-height:36px;padding:0 10px;font-size:13px}
+  .hd-search{display:none}
+  .shelf-box{width:calc(100vw - 36px);right:0}
+
+  .hero{padding:36px 0 80px}
+  .hero h1{font-size:32px}
+  html[lang="en"] .hero h1{font-size:30px}
+  .hero-lead{font-size:14.5px}
+  .cop-extra{padding-left:0;border-left:0;flex-basis:100%}
+  .cop-ticks{font-size:11.5px}
+
+  .search-band{padding:16px}
+  .search-form{grid-template-columns:1fr}
+  .search-form input,.btn-solid{height:46px;min-height:46px}
+  .quick button{min-height:34px;padding:0 11px;font-size:13px}
+
+  .sec{padding:60px 0}
+  .sec-pubs{padding-top:44px;padding-bottom:40px}
+  .bookshelf{grid-template-columns:1fr;gap:24px}
+  .book-cover{aspect-ratio:4/3}
+  .own-feature{padding:26px 22px}
+  .principles{grid-template-columns:1fr;gap:18px}
+
+  .diag-cut svg{height:24px}
+  .stat-pair{grid-template-columns:1fr;gap:20px}
+  .stat-pair-split .stat-figure:last-child{padding-left:0;padding-top:18px;border-left:0;border-top:1px dashed rgba(48,46,80,.35)}
+  .wbar{grid-template-columns:1fr auto;gap:8px 12px}
+  .wbar-label{grid-column:1/-1;font-size:14px}
+  .wbar-val{font-size:19px}
+
+  .topic-list a{grid-template-columns:34px 1fr auto;gap:4px 12px;padding:18px 4px 18px 0}
+  .topic-desc{grid-column:2/4;font-size:14px}
+  .topic-name{font-size:17.5px}
+
+  .bench-fields{grid-template-columns:1fr}
+  .ledger-row{grid-template-columns:1fr;gap:6px}
+  .nl-strip{padding:24px 20px}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .ft-brand{grid-column:1/-1}
+}
+
+.logo svg{display:block;height:40px;width:auto}
+.ft-brand svg{display:block;height:78px;width:auto}
+@media (max-width:640px){.logo svg{height:34px}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="tpl-ko">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="top">
+  <div class="wrap">
+    <a href="#own">새 자료 · [SNB 자체 보고서 제목] 요약 공개 →</a>
+    <span class="lang"><a href="#ko" data-set-lang="ko" aria-current="page">한국어</a> · <a href="#en" data-set-lang="en">English</a></span>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="SNB 홈">
+      <svg role="img" aria-label="SNB Solution and Balance" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="#FFFFFF"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="#FFFFFF"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg>
+    </a>
+    <nav id="nav" aria-label="주 메뉴">
+      <a href="#own">연구·발간물</a>
+      <a href="#data">시장 데이터</a>
+      <a href="#topics">기술·정책</a>
+      <a href="#tools">도구</a>
+      <a href="#news">소식·동향</a>
+      <a href="#about">기관 소개</a>
+    </nav>
+    <div class="hd-r">
+      <button type="button" class="hd-btn hd-search" id="focusSearch" aria-label="발간물 검색으로 이동">검색</button>
+      <button type="button" class="hd-btn hd-shelf" id="shelfBtn" aria-expanded="false" aria-controls="shelf">보관함 <span id="shelfN">0</span></button>
+      <button type="button" class="hd-btn menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">메뉴</button>
+      <div class="shelf-box" id="shelf" hidden>
+        <h3>보관함</h3>
+        <p class="note">담은 자료는 이 기기의 브라우저에만 저장됩니다. 로그인이나 회원 정보가 필요 없습니다.</p>
+        <ul id="shelfList"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Hero: Full-bleed Deep Indigo + Interactive Balance Seesaw -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 id="heroTitle">에너지 전환을 위한<br>열린 기술 정보</h1>
+        <p class="hero-lead">SNB는 히트펌프와 에너지 효율 분야의 기술 보고서, 시장 통계, 측정·검증(M&amp;V) 자료를 공개하고, 근거에 기반한 에너지 솔루션과 사업 기획을 지원합니다.</p>
+      </div>
+
+      <div class="balance-stage" aria-label="히트펌프 COP 균형 예시 시소">
+        <div class="stage-meta">
+          <div class="stage-meta-l">
+            <span class="badge-amber">예시 계산</span>
+            <span class="stage-caption" id="stageCaption">시소를 누르거나 슬라이더를 움직여 효율과 가치의 균형을 확인하세요</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="시소 보기 전환">
+            <button type="button" id="modeEnergy" data-mode="energy" aria-pressed="true">전기 · 열</button>
+            <button type="button" id="modeValue" data-mode="value" aria-pressed="false">비용 ↓ · 가치 ↑</button>
+          </div>
+        </div>
+
+        <div class="seesaw-wrap">
+          <svg class="seesaw-svg" id="seesawSvg" viewBox="0 0 880 286" role="img" aria-labelledby="seesawTitle seesawDesc">
+            <title id="seesawTitle">SNB 균형 시소: 전기 1과 열 COP배, 비용 절감과 가치 상승 비교</title>
+            <desc id="seesawDesc">중앙 받침점 위에 놓인 저울대가 성능계수 COP 값에 따라 기울어집니다. 그림을 누르면 전기·열 보기와 비용·가치 보기를 전환합니다.</desc>
+            <line x1="48" y1="266" x2="832" y2="266" stroke="rgba(220,229,243,0.22)" stroke-width="1"/>
+            <line x1="440" y1="266" x2="440" y2="276" stroke="#DFA020" stroke-width="1.5"/>
+            <line x1="160" y1="262" x2="160" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
+            <line x1="300" y1="264" x2="300" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
+            <line x1="580" y1="264" x2="580" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
+            <line x1="720" y1="262" x2="720" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
+            <line x1="88" y1="204" x2="792" y2="204" stroke="rgba(220,229,243,0.14)" stroke-width="1" stroke-dasharray="3 6"/>
+
+            <g id="seesawBeam" class="seesaw-beam">
+              <rect x="88" y="201" width="704" height="5" fill="#FFFFFF"/>
+              <circle cx="88" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="792" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
+
+              <!-- Left Weight: 전기 1 / 비용 ↓ -->
+              <g transform="translate(124, 0)">
+                <g id="leftGraphic"></g>
+                <text id="svgLeftSub" x="62" y="166" text-anchor="middle" fill="rgba(220,229,243,0.72)" font-family="Noto Sans KR, sans-serif" font-size="13.5" font-weight="400">전기 입력</text>
+                <text id="svgLeftVal" x="62" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Noto Sans KR, sans-serif" font-size="34" font-weight="600">전기 1</text>
+              </g>
+
+              <!-- Right Weight: 열 COP배 / 가치 ↑ -->
+              <g transform="translate(560, 0)">
+                <g id="heatBlocks"></g>
+                <text id="svgHeatSub" x="98" y="120" text-anchor="middle" fill="rgba(220,229,243,0.76)" font-family="Noto Sans KR, sans-serif" font-size="13.5" font-weight="400">전기 1 + 주변 열 2.5</text>
+                <text id="svgHeatVal" x="98" y="96" text-anchor="middle" fill="#F5B942" font-family="Outfit, Noto Sans KR, sans-serif" font-size="34" font-weight="600">열 3.5배</text>
+              </g>
+            </g>
+
+            <polygon points="440,210 408,266 472,266" fill="#DFA020"/>
+            <circle cx="440" cy="203.5" r="4" fill="#302E50" stroke="#DFA020" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="cop-panel">
+          <div class="cop-readout" aria-live="polite">
+            <div class="cop-pair">
+              <span class="cop-k" id="leftK">전기</span>
+              <strong class="cop-v" id="leftV">1</strong>
+            </div>
+            <span class="cop-arrow" aria-hidden="true">→</span>
+            <div class="cop-pair cop-pair-amber">
+              <span class="cop-k" id="rightK">열</span>
+              <strong class="cop-v" id="copMult">3.5배</strong>
+            </div>
+            <div class="cop-extra" id="copExtra">
+              <span>주변에서 얻는 열 <b id="copAmb">2.5</b></span>
+            </div>
+          </div>
+
+          <div class="cop-control">
+            <div class="cop-control-h">
+              <label for="heroCop">COP (성능계수) 조절</label>
+              <output id="heroCopVal" for="heroCop">COP 3.5</output>
+            </div>
+            <input id="heroCop" type="range" min="1.0" max="6.0" step="0.1" value="3.5" aria-describedby="heroCopHint">
+            <div class="cop-ticks" id="heroCopHint">
+              <span>1.0 (전기 저항 가열)</span>
+              <span>3.5 (기본 예시)</span>
+              <span>6.0 (고효율 운전)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Search Band Straddling Hero Bottom Edge -->
+  <div class="search-bridge">
+    <div class="wrap">
+      <div class="search-band" role="region" aria-label="발간물 검색">
+        <form class="search-form" id="searchForm" role="search">
+          <label class="sr" for="q">발간물 검색</label>
+          <input id="q" type="search" placeholder="발간물 검색: 예) 고온 히트펌프, M&amp;V, 절감량">
+          <button class="btn-solid" type="submit">검색</button>
+        </form>
+        <div class="quick-bar">
+          <span class="quick-label">빠른 분야</span>
+          <div class="quick" id="quick">
+            <button type="button" data-q="히트펌프" aria-pressed="false">히트펌프</button>
+            <button type="button" data-q="M&amp;V" aria-pressed="false">M&amp;V</button>
+            <button type="button" data-q="정책·표준" aria-pressed="false">정책·표준</button>
+            <button type="button" data-q="시장 통계" aria-pressed="false">시장 통계</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Publications Bookshelf + SNB Research -->
+  <section class="sec sec-pubs" id="pubs" aria-labelledby="pubsTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="pubsTitle">최신 발간물</h2>
+        <div class="sec-bar-r">
+          <div class="pubs-s" id="pubStatus" hidden>
+            <span id="pubCount"></span>
+            <button type="button" class="pub-clear" id="pubClear">초기화</button>
+          </div>
+          <a class="more-link" href="#own">전체 보기 →</a>
+        </div>
+      </div>
+
+      <div class="bookshelf" id="pubList" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-own" id="own" aria-labelledby="ownTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="ownTitle">SNB가 직접 분석한 자료</h2>
+        <a class="more-link" href="#">발간물 전체 보기 →</a>
+      </div>
+
+      <div class="own-spread">
+        <article class="own-feature">
+          <div class="own-meta">
+            <span class="tag-amber">M&amp;V</span>
+            <span>SNB · [발간일] · [분량]쪽 · PDF</span>
+            <span class="ex">예시</span>
+          </div>
+          <h3>흡수식 냉동기 세관 전후 절감량 분석</h3>
+          <p>[요약 2~3줄: 어떤 설비를 어떤 기간 동안 측정했고, 조정 기준값 대비 절감량이 얼마였는지. 측정 방법과 한계까지 한 문단으로 밝힙니다.]</p>
+          <a class="btn-amber" href="#">요약 읽기 →</a>
+        </article>
+
+        <div class="own-index">
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">히트펌프</span><span>SNB · [발간일]</span><span class="ex">예시</span></span>
+            <h3>산업용 고온 히트펌프 적용 사례</h3>
+          </a>
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">정책·표준</span><span>SNB · [발간일]</span><span class="ex">예시</span></span>
+            <h3>한국과 일본의 난방 에너지 정책 비교</h3>
+          </a>
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">국내 통계</span><span>SNB · [발간일]</span><span class="ex">자리 표시</span></span>
+            <h3>[국내 자료 제목: 예) 국내 히트펌프 보급 현황 정리]</h3>
+          </a>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <strong>출처를 밝힙니다</strong>
+          <p>모든 수치에 출처와 기준 연도, 조사 범위를 함께 적습니다.</p>
+        </div>
+        <div class="principle">
+          <strong>방법을 공개합니다</strong>
+          <p>측정·산정 방법과 한계를 보고서마다 설명합니다.</p>
+        </div>
+        <div class="principle">
+          <strong>예시는 예시라고 씁니다</strong>
+          <p>아직 확정되지 않은 자료에는 표시를 붙입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagonal Cut #1: White -> Soft Blue -->
+  <div class="diag-cut diag-to-soft" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#DCE5F3"/></svg>
+  </div>
+
+  <!-- 4. Market Data: Cardless Oversized Typography & Wide Horizontal Bars -->
+  <section class="sec sec-data" id="data" aria-labelledby="dataTitle">
+    <div class="wrap">
+      <div class="sec-bar sec-bar-data">
+        <h2 id="dataTitle">유럽 히트펌프 시장</h2>
+        <button type="button" class="btn-outline" id="csvBtn">CSV 다운로드 ↓</button>
+      </div>
+
+      <div class="stat-ledger">
+        <div class="stat-band">
+          <div class="stat-band-head">
+            <h3>연간 판매량</h3>
+            <p>유럽 16개국 · 주택용 · 잠정치 · 출처 EHPA</p>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-figure">
+              <div class="big-num">238<span>만 대</span></div>
+              <div class="big-desc">
+                <strong>2024년 판매량</strong>
+                <span>유럽 16개국 · 주택용 잠정치 · 출처 EHPA</span>
+              </div>
+            </div>
+            <div class="stat-figure">
+              <div class="big-num">262<span>만 대</span></div>
+              <div class="big-desc">
+                <strong>2025년 판매량</strong>
+                <span>유럽 16개국 · 주택용 잠정치 · 출처 EHPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-band">
+          <div class="stat-band-head">
+            <h3>판매 증가율</h3>
+            <p>조사 범위가 서로 다릅니다 · 직접 비교 불가</p>
+          </div>
+          <div class="stat-pair stat-pair-split">
+            <div class="stat-figure">
+              <div class="big-num">+13<span>%</span></div>
+              <div class="big-desc">
+                <strong>2025년</strong>
+                <span>21개국 · 주택용 290만 대 · 전년 대비 · 출처 EHPA</span>
+              </div>
+            </div>
+            <div class="stat-figure">
+              <div class="big-num">+11<span>%</span></div>
+              <div class="big-desc">
+                <strong>2026년 상반기</strong>
+                <span>12개국 · 주택용 · 전년 동기 대비 · 출처 EHPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wide-chart">
+        <div class="wide-chart-h">
+          <strong id="chartT">2025년 · 유럽 16개국 주택용 판매량 잠정치</strong>
+          <div class="wide-chart-ctrl">
+            <label class="sr" for="view">그래프 선택</label>
+            <select id="view">
+              <option value="sales">연간 판매량 · 16개국 잠정치</option>
+              <option value="growth">판매 증가율 · 조사 범위별</option>
+            </select>
+          </div>
+        </div>
+        <div class="wide-bars" id="bars" role="img" aria-label="그래프"></div>
+        <div class="wide-chart-foot">
+          <p class="note" id="chartN"></p>
+          <p class="note">출처 EHPA. 판매 대수는 만 대 단위로 반올림한 값입니다. 원문 대조 2026.12.31.</p>
+          <a class="src-link" id="srcLink" href="https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/" target="_blank" rel="noopener">출처 EHPA 원문 보기 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Topics: Asymmetric Numbered Index (Not a card grid) -->
+  <section class="sec sec-topics" id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap topics-layout">
+      <div class="topics-head">
+        <h2 id="topicsTitle">분야별<br>기술 정보</h2>
+        <p>기술 원리부터 정책·표준, 측정·검증과 전체 연구 자료까지 주제별로 정리합니다.</p>
+      </div>
+      <ol class="topic-list">
+        <li>
+          <a href="#">
+            <span class="topic-no">01</span>
+            <span class="topic-name">기술 정보</span>
+            <span class="topic-desc">히트펌프 원리, 방식별 특징, 설계·운영 가이드</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">02</span>
+            <span class="topic-name">정책·표준</span>
+            <span class="topic-desc">국내외 에너지 정책, 인증·표준, 지원 제도 정리</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">03</span>
+            <span class="topic-name">탄소·에너지 절감</span>
+            <span class="topic-desc">측정·검증(M&amp;V) 방법과 절감량 산정 사례</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">04</span>
+            <span class="topic-name">연구·기술 분석</span>
+            <span class="topic-desc">기술·시장·정책 분야의 전체 발간물</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Diagonal Cut #2: White -> Bold Full-Bleed Amber Turning Point -->
+  <div class="diag-cut diag-to-amber" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#F5B942"/></svg>
+  </div>
+
+  <!-- 6. Tools: Full-Bleed Amber Mid-Page Turning Point -->
+  <section class="sec sec-tools" id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="tools-head">
+        <h2 id="toolsTitle">직접 계산하고 검토하는 도구</h2>
+        <p>운전 조건을 바꿔 전력 사용량과 절감 효과를 확인하세요. 입력값은 서버에 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+      </div>
+
+      <div class="workbench">
+        <div class="bench-col">
+          <h3>히트펌프 간이 계산기</h3>
+          <p class="bench-sub">필요한 열량과 COP로 전력 사용량을 계산합니다.</p>
+          <div class="bench-fields">
+            <label>필요 열량 (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
+            <label>COP<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label>
+          </div>
+          <output class="bench-out" id="ho" aria-live="polite"></output>
+        </div>
+
+        <div class="bench-col">
+          <h3>에너지·탄소 절감량 계산기</h3>
+          <p class="bench-sub">조정 기준값과 실측값을 비교합니다. 배출계수는 직접 입력합니다.</p>
+          <div class="bench-fields">
+            <label>조정 기준값 (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
+            <label>실측값 (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
+            <label class="field-full">배출계수 (kgCO₂/kWh, 선택)<input id="me" type="number" min="0" step="any" placeholder="적용할 계수를 입력하세요" inputmode="decimal"></label>
+          </div>
+          <output class="bench-out" id="mo" aria-live="polite"></output>
+        </div>
+      </div>
+
+      <p class="tools-note">간이 계산이며 실제 설계·검증을 대신하지 않습니다. 히트펌프 플랫폼 전체 기능은 [플랫폼 주소]에서 체험할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 7. News: Editorial Column Split -->
+  <section class="sec sec-news" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="newsTitle">소식·동향</h2>
+        <a class="more-link" href="#">전체 보기 →</a>
+      </div>
+
+      <div class="news-split">
+        <div class="news-local">
+          <h3>SNB 소식</h3>
+          <div class="news-rows">
+            <a href="#">
+              <span class="news-date">행사 · [날짜]</span>
+              <span class="news-title">[행사명: 예) snb 에너지 인사이트 포럼]</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#">
+              <span class="news-date">공지 · [날짜]</span>
+              <span class="news-title">[공지 제목]</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-global">
+          <h3>해외 동향</h3>
+          <div class="news-rows">
+            <a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener">
+              <span class="news-date">EHPA · 2026.12.17</span>
+              <span class="news-title">2026년 히트펌프 산업의 여덟 가지 변화</span>
+              <span class="news-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener">
+              <span class="news-date">EHPA · 2026.12.17</span>
+              <span class="news-title">제지 공장의 폐열을 공정용 증기로 회수한 사례</span>
+              <span class="news-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Access Ledger + Deep Indigo Newsletter Strip -->
+  <section class="sec sec-access" id="access" aria-labelledby="accessTitle">
+    <div class="wrap">
+      <div class="access-grid">
+        <div class="access-head">
+          <h2 id="accessTitle">자료 이용 안내</h2>
+          <p>공개 자료는 가입 없이 바로 열람하고 내려받을 수 있습니다.</p>
+        </div>
+
+        <dl class="access-ledger">
+          <div class="ledger-row">
+            <dt>무료 이용</dt>
+            <dd>보고서 요약, 시장 통계, CSV 다운로드와 간이 계산기를 가입 없이 이용할 수 있습니다.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>프로 <span class="soon">준비 중</span></dt>
+            <dd>보고서 원문과 통계 원자료, 상세 분석 도구를 제공할 예정입니다.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>기관·기업 <span class="soon">준비 중</span></dt>
+            <dd>팀 계정과 맞춤 분석, 사업 기획 상담을 준비하고 있습니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="nl-strip">
+        <div>
+          <h3>새 자료 소식 받기</h3>
+          <p>새 보고서와 통계가 나오면 월 1회 메일로 알려 드립니다.</p>
+        </div>
+        <form id="nlForm" novalidate>
+          <label class="sr" for="nl">이메일</label>
+          <input id="nl" type="email" placeholder="이메일 주소">
+          <button class="btn-amber" type="submit">구독</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. About: Editorial Manifesto -->
+  <section class="sec sec-about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-layout">
+      <div class="about-title">
+        <h2 id="aboutTitle">해법과 균형을 찾는<br>에너지 기술 기관</h2>
+        <div class="fulcrum-rule" aria-hidden="true">
+          <span class="fulcrum-line"></span>
+          <span class="fulcrum-tri"></span>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>SNB(Solution and Balance)는 에너지 기술 정보를 공유하고 현장의 기술 검토와 사업 기획을 지원합니다. [설립 목적과 운영 주체 2~3줄]</p>
+        <p>[협력 기관 또는 참여 전문가 소개]</p>
+        <a class="more-link" href="#">기관 소개 자세히 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <svg role="img" aria-label="SNB Solution and Balance" xmlns="http://www.w3.org/2000/svg" viewBox="68 28 284 194">
+  <g transform="translate(133.5,28)">
+    <g transform="translate(0,5.2)">
+      <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    </g>
+    <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="#FFFFFF"/>
+    <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="#FFFFFF"/>
+    <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+  </g>
+  <path d="M105.36 167.31Q104.31 167.31 103.49 167.65Q102.68 168.00 102.23 168.60Q101.79 169.21 101.79 169.98Q101.79 171.11 102.71 171.70Q103.62 172.30 104.93 172.63L106.55 173.08Q108.44 173.57 109.80 174.57Q111.16 175.58 111.16 177.58Q111.16 178.91 110.45 179.98Q109.75 181.06 108.42 181.67Q107.09 182.29 105.25 182.29Q103.52 182.29 102.23 181.73Q100.94 181.17 100.21 180.15Q99.48 179.12 99.39 177.78H101.45Q101.54 178.65 102.07 179.25Q102.60 179.85 103.42 180.15Q104.25 180.45 105.25 180.45Q106.37 180.45 107.27 180.09Q108.16 179.73 108.67 179.06Q109.18 178.40 109.18 177.53Q109.18 176.79 108.76 176.28Q108.34 175.78 107.66 175.46Q106.98 175.15 105.97 174.86L103.97 174.32Q101.97 173.73 100.90 172.70Q99.84 171.67 99.84 170.07Q99.84 168.74 100.57 167.70Q101.31 166.66 102.58 166.09Q103.86 165.51 105.43 165.51Q106.98 165.51 108.21 166.08Q109.45 166.64 110.17 167.62Q110.89 168.60 110.93 169.83H108.96Q108.87 169.04 108.39 168.47Q107.91 167.91 107.12 167.61Q106.34 167.31 105.36 167.31ZM115.02 175.96Q115.02 174.08 115.72 172.65Q116.42 171.22 117.68 170.43Q118.94 169.65 120.59 169.65Q122.23 169.65 123.49 170.43Q124.74 171.22 125.43 172.65Q126.12 174.08 126.12 175.96Q126.12 177.83 125.43 179.26Q124.74 180.69 123.49 181.47Q122.23 182.25 120.59 182.25Q118.94 182.25 117.68 181.47Q116.42 180.69 115.72 179.26Q115.02 177.83 115.02 175.96ZM124.19 175.96Q124.19 174.70 123.79 173.66Q123.39 172.61 122.58 171.98Q121.77 171.35 120.59 171.35Q119.39 171.35 118.58 171.98Q117.76 172.61 117.36 173.66Q116.95 174.70 116.95 175.96Q116.95 177.22 117.36 178.25Q117.76 179.29 118.58 179.92Q119.39 180.54 120.59 180.54Q121.77 180.54 122.58 179.92Q123.39 179.29 123.79 178.25Q124.19 177.22 124.19 175.96ZM132.39 182.00H130.46V165.74H132.39ZM144.97 169.80H146.88V182.00H144.97V179.93H144.83Q144.36 180.93 143.45 181.55Q142.53 182.16 141.22 182.16Q140.04 182.16 139.15 181.65Q138.27 181.14 137.77 180.10Q137.27 179.07 137.27 177.55V169.80H139.20V177.42Q139.20 178.28 139.53 178.93Q139.87 179.59 140.47 179.94Q141.07 180.29 141.85 180.29Q142.58 180.29 143.30 179.92Q144.03 179.55 144.50 178.80Q144.97 178.06 144.97 176.99ZM157.10 171.42H154.54V178.50Q154.54 179.57 154.97 179.94Q155.39 180.32 156.14 180.32Q156.70 180.32 157.28 180.27V182.07Q156.70 182.16 155.93 182.16Q155.08 182.16 154.32 181.80Q153.55 181.45 153.07 180.73Q152.59 180.01 152.59 178.99V171.42H150.75V169.80H152.59V166.88H154.54V169.80H157.10ZM161.39 169.80H163.33V182.00H161.39ZM161.01 166.50Q161.01 165.96 161.41 165.59Q161.80 165.22 162.36 165.22Q162.92 165.22 163.33 165.59Q163.73 165.96 163.73 166.50Q163.73 167.04 163.33 167.41Q162.92 167.78 162.36 167.78Q161.80 167.78 161.41 167.41Q161.01 167.04 161.01 166.50ZM167.62 175.96Q167.62 174.08 168.32 172.65Q169.01 171.22 170.28 170.43Q171.54 169.65 173.19 169.65Q174.83 169.65 176.08 170.43Q177.33 171.22 178.02 172.65Q178.72 174.08 178.72 175.96Q178.72 177.83 178.02 179.26Q177.33 180.69 176.08 181.47Q174.83 182.25 173.19 182.25Q171.54 182.25 170.28 181.47Q169.01 180.69 168.32 179.26Q167.62 177.83 167.62 175.96ZM176.78 175.96Q176.78 174.70 176.39 173.66Q175.99 172.61 175.18 171.98Q174.37 171.35 173.19 171.35Q171.99 171.35 171.17 171.98Q170.36 172.61 169.96 173.66Q169.55 174.70 169.55 175.96Q169.55 177.22 169.96 178.25Q170.36 179.29 171.17 179.92Q171.99 180.54 173.19 180.54Q174.37 180.54 175.18 179.92Q175.99 179.29 176.39 178.25Q176.78 177.22 176.78 175.96ZM184.99 182.00H183.05V169.80H184.92V171.71H185.07Q185.54 170.74 186.42 170.19Q187.30 169.65 188.65 169.65Q189.90 169.65 190.82 170.16Q191.75 170.67 192.25 171.70Q192.76 172.73 192.76 174.25V182.00H190.82V174.39Q190.82 172.97 190.09 172.17Q189.36 171.38 188.06 171.38Q187.16 171.38 186.47 171.76Q185.77 172.15 185.38 172.90Q184.99 173.64 184.99 174.68ZM218.62 182.00H215.70L208.55 171.67H208.42V182.00H205.05V165.74H208.01L215.11 176.07H215.27V165.74H218.62ZM231.15 165.74H236.86Q238.51 165.74 239.63 166.30Q240.76 166.86 241.31 167.84Q241.87 168.82 241.87 170.05Q241.87 171.51 241.14 172.32Q240.41 173.14 239.22 173.46V173.62Q240.00 173.67 240.77 174.16Q241.53 174.66 242.03 175.56Q242.52 176.46 242.52 177.69Q242.52 178.96 241.94 179.92Q241.36 180.89 240.14 181.44Q238.92 182.00 237.06 182.00H231.15ZM240.57 177.67Q240.57 176.83 240.14 176.13Q239.72 175.43 238.94 175.02Q238.16 174.61 237.15 174.61H233.18V180.20H237.04Q238.85 180.20 239.71 179.51Q240.57 178.81 240.57 177.67ZM239.94 170.07Q239.94 168.95 239.16 168.24Q238.39 167.54 236.86 167.54H233.18V172.86H236.79Q237.67 172.86 238.39 172.52Q239.11 172.17 239.52 171.54Q239.94 170.90 239.94 170.07ZM250.95 174.95Q251.71 174.89 252.66 174.84Q253.61 174.79 254.25 174.77V173.78Q254.25 172.60 253.55 171.97Q252.84 171.33 251.49 171.33Q250.37 171.33 249.67 171.79Q248.96 172.24 248.74 172.97H246.72Q246.85 171.99 247.49 171.24Q248.13 170.49 249.19 170.07Q250.25 169.65 251.57 169.65Q253.33 169.65 254.74 170.54Q256.16 171.43 256.16 173.96V182.00H254.25V180.34H254.16Q253.93 180.81 253.47 181.25Q253.00 181.70 252.25 181.99Q251.51 182.29 250.52 182.29Q249.35 182.29 248.41 181.84Q247.46 181.39 246.91 180.55Q246.36 179.70 246.36 178.54Q246.36 176.64 247.66 175.87Q248.96 175.09 250.95 174.95ZM250.86 180.56Q251.90 180.56 252.67 180.15Q253.44 179.73 253.84 179.05Q254.25 178.36 254.25 177.58V176.35L251.17 176.56Q249.80 176.65 249.05 177.16Q248.30 177.67 248.30 178.63Q248.30 179.56 249.00 180.06Q249.70 180.56 250.86 180.56ZM262.99 182.00H261.06V165.74H262.99ZM271.86 174.95Q272.63 174.89 273.58 174.84Q274.52 174.79 275.17 174.77V173.78Q275.17 172.60 274.46 171.97Q273.76 171.33 272.40 171.33Q271.29 171.33 270.58 171.79Q269.88 172.24 269.66 172.97H267.64Q267.76 171.99 268.40 171.24Q269.04 170.49 270.11 170.07Q271.17 169.65 272.49 169.65Q274.24 169.65 275.66 170.54Q277.07 171.43 277.07 173.96V182.00H275.17V180.34H275.08Q274.85 180.81 274.38 181.25Q273.92 181.70 273.17 181.99Q272.42 182.29 271.44 182.29Q270.27 182.29 269.33 181.84Q268.38 181.39 267.83 180.55Q267.28 179.70 267.28 178.54Q267.28 176.64 268.58 175.87Q269.88 175.09 271.86 174.95ZM271.77 180.56Q272.82 180.56 273.59 180.15Q274.36 179.73 274.76 179.05Q275.17 178.36 275.17 177.58V176.35L272.09 176.56Q270.72 176.65 269.97 177.16Q269.21 177.67 269.21 178.63Q269.21 179.56 269.91 180.06Q270.62 180.56 271.77 180.56ZM283.91 182.00H281.97V169.80H283.84V171.71H284.00Q284.46 170.74 285.34 170.19Q286.22 169.65 287.57 169.65Q288.82 169.65 289.75 170.16Q290.67 170.67 291.17 171.70Q291.68 172.73 291.68 174.25V182.00H289.75V174.39Q289.75 172.97 289.02 172.17Q288.29 171.38 286.98 171.38Q286.08 171.38 285.39 171.76Q284.69 172.15 284.30 172.90Q283.91 173.64 283.91 174.68ZM295.99 175.96Q295.99 174.12 296.68 172.68Q297.37 171.25 298.63 170.45Q299.88 169.65 301.52 169.65Q302.81 169.65 303.85 170.12Q304.90 170.60 305.56 171.47Q306.21 172.34 306.37 173.49H304.44Q304.30 172.90 303.92 172.42Q303.54 171.94 302.94 171.65Q302.34 171.35 301.56 171.35Q300.48 171.35 299.66 171.92Q298.83 172.48 298.38 173.50Q297.92 174.53 297.92 175.89Q297.92 177.29 298.37 178.34Q298.81 179.38 299.64 179.95Q300.46 180.52 301.56 180.52Q302.65 180.52 303.42 179.96Q304.19 179.41 304.44 178.41H306.37Q306.21 179.51 305.58 180.38Q304.95 181.25 303.92 181.75Q302.89 182.25 301.56 182.25Q299.87 182.25 298.60 181.44Q297.34 180.64 296.67 179.21Q295.99 177.79 295.99 175.96ZM309.97 176.00Q309.97 174.14 310.66 172.70Q311.35 171.25 312.60 170.45Q313.85 169.65 315.49 169.65Q316.87 169.65 318.06 170.26Q319.25 170.87 320.00 172.24Q320.75 173.60 320.75 175.73V176.54H311.90Q311.94 177.81 312.43 178.71Q312.91 179.61 313.75 180.07Q314.58 180.54 315.67 180.54Q316.70 180.54 317.42 180.15Q318.13 179.77 318.50 179.15H320.57Q320.28 180.07 319.60 180.77Q318.92 181.47 317.91 181.86Q316.91 182.25 315.67 182.25Q313.93 182.25 312.64 181.47Q311.35 180.70 310.66 179.28Q309.97 177.87 309.97 176.00ZM318.79 174.90Q318.79 173.88 318.38 173.08Q317.97 172.27 317.22 171.81Q316.47 171.35 315.49 171.35Q314.47 171.35 313.68 171.84Q312.89 172.32 312.43 173.13Q311.98 173.95 311.91 174.90Z" fill="#FFFFFF"/>
+  <path d="M80.5 200H339.5" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="76" cy="200" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="344" cy="200" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M210 205.5L201.5 219H218.5Z" fill="#DFA020"/>
+</svg>
+      <p>[주소]<br>[대표 전화] · [대표 이메일]</p>
+    </div>
+    <div>
+      <strong>기관</strong>
+      <a href="#about">기관 소개</a>
+      <a href="#">사람들</a>
+      <a href="#">오시는 길</a>
+    </div>
+    <div>
+      <strong>자료</strong>
+      <a href="#own">발간물</a>
+      <a href="#data">시장 데이터</a>
+      <a href="#topics">기술·정책</a>
+    </div>
+    <div>
+      <strong>이용</strong>
+      <a href="#tools">도구</a>
+      <a href="#access">자료 이용 안내</a>
+      <a href="#">협력 문의</a>
+    </div>
+  </div>
+  <div class="ft-copy">
+    <div class="wrap">
+      <span>© SNB · Solution and Balance</span>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">이용약관</a>
+      <a class="ft-top" href="#">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+</template>
+
+<template id="tpl-en">
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="top">
+  <div class="wrap">
+    <a href="#own">New Release · [SNB Report Title] Summary Available →</a>
+    <span class="lang"><a href="#ko" data-set-lang="ko">한국어</a> · <a href="#en" data-set-lang="en" aria-current="page">English</a></span>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="SNB Home">
+      <svg role="img" aria-label="SNB Solution and Balance" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="#FFFFFF"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="#FFFFFF"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg>
+    </a>
+    <nav id="nav" aria-label="Primary navigation">
+      <a href="#own">Research</a>
+      <a href="#data">Market Data</a>
+      <a href="#topics">Tech &amp; Policy</a>
+      <a href="#tools">Tools</a>
+      <a href="#news">News</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="hd-r">
+      <button type="button" class="hd-btn hd-search" id="focusSearch" aria-label="Jump to publication search">Search</button>
+      <button type="button" class="hd-btn hd-shelf" id="shelfBtn" aria-expanded="false" aria-controls="shelf">Shelf <span id="shelfN">0</span></button>
+      <button type="button" class="hd-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <div class="shelf-box" id="shelf" hidden>
+        <h3>Saved Shelf</h3>
+        <p class="note">Saved items are stored only in this browser. No sign-up or account is required.</p>
+        <ul id="shelfList"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Hero: Full-bleed Deep Indigo + Interactive Balance Seesaw -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Open Technical Knowledge<br>for the Energy Transition</h1>
+        <p class="hero-lead">SNB publishes technical reports, market statistics, and measurement &amp; verification (M&amp;V) studies on heat pumps and energy efficiency, supporting evidence-based energy solutions and project planning.</p>
+      </div>
+
+      <div class="balance-stage" aria-label="Interactive heat pump COP balance seesaw example">
+        <div class="stage-meta">
+          <div class="stage-meta-l">
+            <span class="badge-amber">Sample Calculation</span>
+            <span class="stage-caption" id="stageCaption">Click the seesaw or move the slider to switch between energy and cost–value balance</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Switch seesaw view">
+            <button type="button" id="modeEnergy" data-mode="energy" aria-pressed="true">Power · Heat</button>
+            <button type="button" id="modeValue" data-mode="value" aria-pressed="false">Cost ↓ · Value ↑</button>
+          </div>
+        </div>
+
+        <div class="seesaw-wrap">
+          <svg class="seesaw-svg" id="seesawSvg" viewBox="0 0 880 286" role="img" aria-labelledby="seesawTitle seesawDesc">
+            <title id="seesawTitle">SNB Balance Seesaw: Power vs Heat and Lower Cost vs Higher Value</title>
+            <desc id="seesawDesc">A balance beam resting on a brass-gold fulcrum triangle tilts as COP changes. Click to toggle between energy view and cost-versus-value view.</desc>
+            <line x1="48" y1="266" x2="832" y2="266" stroke="rgba(220,229,243,0.22)" stroke-width="1"/>
+            <line x1="440" y1="266" x2="440" y2="276" stroke="#DFA020" stroke-width="1.5"/>
+            <line x1="160" y1="262" x2="160" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
+            <line x1="300" y1="264" x2="300" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
+            <line x1="580" y1="264" x2="580" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
+            <line x1="720" y1="262" x2="720" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
+            <line x1="88" y1="204" x2="792" y2="204" stroke="rgba(220,229,243,0.14)" stroke-width="1" stroke-dasharray="3 6"/>
+
+            <g id="seesawBeam" class="seesaw-beam">
+              <rect x="88" y="201" width="704" height="5" fill="#FFFFFF"/>
+              <circle cx="88" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="792" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
+
+              <g transform="translate(124, 0)">
+                <g id="leftGraphic"></g>
+                <text id="svgLeftSub" x="62" y="166" text-anchor="middle" fill="rgba(220,229,243,0.72)" font-family="Outfit, sans-serif" font-size="13.5" font-weight="400">Power Input</text>
+                <text id="svgLeftVal" x="62" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="32" font-weight="600">Elec 1</text>
+              </g>
+
+              <g transform="translate(560, 0)">
+                <g id="heatBlocks"></g>
+                <text id="svgHeatSub" x="98" y="120" text-anchor="middle" fill="rgba(220,229,243,0.76)" font-family="Outfit, sans-serif" font-size="13.5" font-weight="400">Elec 1 + Ambient 2.5</text>
+                <text id="svgHeatVal" x="98" y="96" text-anchor="middle" fill="#F5B942" font-family="Outfit, sans-serif" font-size="32" font-weight="600">Heat 3.5×</text>
+              </g>
+            </g>
+
+            <polygon points="440,210 408,266 472,266" fill="#DFA020"/>
+            <circle cx="440" cy="203.5" r="4" fill="#302E50" stroke="#DFA020" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="cop-panel">
+          <div class="cop-readout" aria-live="polite">
+            <div class="cop-pair">
+              <span class="cop-k" id="leftK">Electricity</span>
+              <strong class="cop-v" id="leftV">1</strong>
+            </div>
+            <span class="cop-arrow" aria-hidden="true">→</span>
+            <div class="cop-pair cop-pair-amber">
+              <span class="cop-k" id="rightK">Heat</span>
+              <strong class="cop-v" id="copMult">3.5×</strong>
+            </div>
+            <div class="cop-extra" id="copExtra">
+              <span>Ambient heat <b id="copAmb">2.5</b></span>
+            </div>
+          </div>
+
+          <div class="cop-control">
+            <div class="cop-control-h">
+              <label for="heroCop">Adjust COP (Coefficient of Performance)</label>
+              <output id="heroCopVal" for="heroCop">COP 3.5</output>
+            </div>
+            <input id="heroCop" type="range" min="1.0" max="6.0" step="0.1" value="3.5" aria-describedby="heroCopHint">
+            <div class="cop-ticks" id="heroCopHint">
+              <span>1.0 (Resistance heating)</span>
+              <span>3.5 (Default example)</span>
+              <span>6.0 (High efficiency)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Search Band Straddling Hero Bottom Edge -->
+  <div class="search-bridge">
+    <div class="wrap">
+      <div class="search-band" role="region" aria-label="Publication search">
+        <form class="search-form" id="searchForm" role="search">
+          <label class="sr" for="q">Search publications</label>
+          <input id="q" type="search" placeholder="Search publications: e.g., high-temperature heat pump, M&amp;V, savings">
+          <button class="btn-solid" type="submit">Search</button>
+        </form>
+        <div class="quick-bar">
+          <span class="quick-label">Quick topics</span>
+          <div class="quick" id="quick">
+            <button type="button" data-q="Heat Pumps" aria-pressed="false">Heat Pumps</button>
+            <button type="button" data-q="M&amp;V" aria-pressed="false">M&amp;V</button>
+            <button type="button" data-q="Policy &amp; Standards" aria-pressed="false">Policy &amp; Standards</button>
+            <button type="button" data-q="Market Data" aria-pressed="false">Market Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Publications Bookshelf + SNB Research -->
+  <section class="sec sec-pubs" id="pubs" aria-labelledby="pubsTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="pubsTitle">Latest Publications</h2>
+        <div class="sec-bar-r">
+          <div class="pubs-s" id="pubStatus" hidden>
+            <span id="pubCount"></span>
+            <button type="button" class="pub-clear" id="pubClear">Reset</button>
+          </div>
+          <a class="more-link" href="#own">View all →</a>
+        </div>
+      </div>
+
+      <div class="bookshelf" id="pubList" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-own" id="own" aria-labelledby="ownTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="ownTitle">Original Research by SNB</h2>
+        <a class="more-link" href="#">All publications →</a>
+      </div>
+
+      <div class="own-spread">
+        <article class="own-feature">
+          <div class="own-meta">
+            <span class="tag-amber">M&amp;V</span>
+            <span>SNB · [Publication Date] · [Pages] pp. · PDF</span>
+            <span class="ex">Sample</span>
+          </div>
+          <h3>Energy Savings Analysis of Absorption Chiller Tube Cleaning</h3>
+          <p>[2–3 line summary: which equipment was measured over what period, and the verified energy savings against the adjusted baseline. Include measurement methodology and limitations in one paragraph.]</p>
+          <a class="btn-amber" href="#">Read summary →</a>
+        </article>
+
+        <div class="own-index">
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">Heat Pumps</span><span>SNB · [Publication Date]</span><span class="ex">Sample</span></span>
+            <h3>Industrial High-Temperature Heat Pump Case Studies</h3>
+          </a>
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">Policy &amp; Standards</span><span>SNB · [Publication Date]</span><span class="ex">Sample</span></span>
+            <h3>Heating Energy Policy Comparison: Korea and Japan</h3>
+          </a>
+          <a class="own-row" href="#">
+            <span class="own-row-meta"><span class="tag-line">Domestic Stats</span><span>SNB · [Publication Date]</span><span class="ex">Placeholder</span></span>
+            <h3>[Domestic Report Title: e.g., Heat Pump Deployment Overview in Korea]</h3>
+          </a>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <strong>Clear Sources</strong>
+          <p>Every figure states its source, reference year, and survey scope.</p>
+        </div>
+        <div class="principle">
+          <strong>Open Methods</strong>
+          <p>Each report documents its measurement methods, calculations, and limits.</p>
+        </div>
+        <div class="principle">
+          <strong>Samples Clearly Marked</strong>
+          <p>Draft or illustrative entries are explicitly labeled until finalized.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagonal Cut #1: White -> Soft Blue -->
+  <div class="diag-cut diag-to-soft" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#DCE5F3"/></svg>
+  </div>
+
+  <!-- 4. Market Data: Cardless Oversized Typography & Wide Horizontal Bars -->
+  <section class="sec sec-data" id="data" aria-labelledby="dataTitle">
+    <div class="wrap">
+      <div class="sec-bar sec-bar-data">
+        <h2 id="dataTitle">European Heat Pump Market</h2>
+        <button type="button" class="btn-outline" id="csvBtn">Download CSV ↓</button>
+      </div>
+
+      <div class="stat-ledger">
+        <div class="stat-band">
+          <div class="stat-band-head">
+            <h3>Annual Sales</h3>
+            <p>16 European countries · Residential · Provisional · Source: EHPA</p>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-figure">
+              <div class="big-num">2.38<span>M units</span></div>
+              <div class="big-desc">
+                <strong>2024 Sales</strong>
+                <span>16 countries · Residential provisional · Source: EHPA</span>
+              </div>
+            </div>
+            <div class="stat-figure">
+              <div class="big-num">2.62<span>M units</span></div>
+              <div class="big-desc">
+                <strong>2025 Sales</strong>
+                <span>16 countries · Residential provisional · Source: EHPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-band">
+          <div class="stat-band-head">
+            <h3>Sales Growth Rate</h3>
+            <p>Different survey scopes · Not directly comparable</p>
+          </div>
+          <div class="stat-pair stat-pair-split">
+            <div class="stat-figure">
+              <div class="big-num">+13<span>%</span></div>
+              <div class="big-desc">
+                <strong>2025</strong>
+                <span>21 countries · 2.90M residential units · YoY · Source: EHPA</span>
+              </div>
+            </div>
+            <div class="stat-figure">
+              <div class="big-num">+11<span>%</span></div>
+              <div class="big-desc">
+                <strong>H1 2026</strong>
+                <span>12 countries · Residential · YoY · Source: EHPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wide-chart">
+        <div class="wide-chart-h">
+          <strong id="chartT">2025 · Provisional Residential Sales in 16 European Countries</strong>
+          <div class="wide-chart-ctrl">
+            <label class="sr" for="view">Select chart</label>
+            <select id="view">
+              <option value="sales">Annual Sales · 16 Countries (Provisional)</option>
+              <option value="growth">Sales Growth · By Survey Scope</option>
+            </select>
+          </div>
+        </div>
+        <div class="wide-bars" id="bars" role="img" aria-label="Market chart"></div>
+        <div class="wide-chart-foot">
+          <p class="note" id="chartN"></p>
+          <p class="note">Source: EHPA. Sales figures are rounded to the nearest 10,000 units. Verified against original source on 2026.12.31.</p>
+          <a class="src-link" id="srcLink" href="https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/" target="_blank" rel="noopener">View Original EHPA Source ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Topics: Asymmetric Numbered Index -->
+  <section class="sec sec-topics" id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap topics-layout">
+      <div class="topics-head">
+        <h2 id="topicsTitle">Technical<br>Topics</h2>
+        <p>Structured reference covering heat pump technology, policy frameworks, M&amp;V cases, and full research reports.</p>
+      </div>
+      <ol class="topic-list">
+        <li>
+          <a href="#">
+            <span class="topic-no">01</span>
+            <span class="topic-name">Technology</span>
+            <span class="topic-desc">Heat pump principles, system types, design and operation guides</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">02</span>
+            <span class="topic-name">Policy &amp; Standards</span>
+            <span class="topic-desc">Domestic and international energy policies, certification, and incentives</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">03</span>
+            <span class="topic-name">Carbon &amp; M&amp;V</span>
+            <span class="topic-desc">Measurement &amp; verification methods and energy savings case studies</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="topic-no">04</span>
+            <span class="topic-name">Research &amp; Analysis</span>
+            <span class="topic-desc">Complete archive of technology, market, and policy publications</span>
+            <span class="topic-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Diagonal Cut #2: White -> Bold Full-Bleed Amber Turning Point -->
+  <div class="diag-cut diag-to-amber" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#F5B942"/></svg>
+  </div>
+
+  <!-- 6. Tools: Full-Bleed Amber Mid-Page Turning Point -->
+  <section class="sec sec-tools" id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="tools-head">
+        <h2 id="toolsTitle">Quick Engineering Calculators</h2>
+        <p>Adjust operating conditions to estimate power use and savings. Inputs stay in your browser and are never sent to a server.</p>
+      </div>
+
+      <div class="workbench">
+        <div class="bench-col">
+          <h3>Heat Pump Quick Calculator</h3>
+          <p class="bench-sub">Estimate electricity consumption from heat demand and COP.</p>
+          <div class="bench-fields">
+            <label>Heat demand (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
+            <label>COP<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label>
+          </div>
+          <output class="bench-out" id="ho" aria-live="polite"></output>
+        </div>
+
+        <div class="bench-col">
+          <h3>Energy &amp; Carbon Savings Calculator</h3>
+          <p class="bench-sub">Compare adjusted baseline against measured use. Enter your own emission factor.</p>
+          <div class="bench-fields">
+            <label>Adjusted baseline (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
+            <label>Measured use (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
+            <label class="field-full">Emission factor (kgCO₂/kWh, optional)<input id="me" type="number" min="0" step="any" placeholder="Enter applicable factor" inputmode="decimal"></label>
+          </div>
+          <output class="bench-out" id="mo" aria-live="polite"></output>
+        </div>
+      </div>
+
+      <p class="tools-note">Simplified estimates only; not a substitute for detailed design or formal verification. Full heat pump platform features are available at [Platform URL].</p>
+    </div>
+  </section>
+
+  <!-- 7. News: Editorial Column Split -->
+  <section class="sec sec-news" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-bar">
+        <h2 id="newsTitle">News &amp; Briefings</h2>
+        <a class="more-link" href="#">View all →</a>
+      </div>
+
+      <div class="news-split">
+        <div class="news-local">
+          <h3>SNB Updates</h3>
+          <div class="news-rows">
+            <a href="#">
+              <span class="news-date">Event · [Date]</span>
+              <span class="news-title">[Event Name: e.g., SNB Energy Insight Forum]</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#">
+              <span class="news-date">Notice · [Date]</span>
+              <span class="news-title">[Notice Title]</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-global">
+          <h3>Global Trends</h3>
+          <div class="news-rows">
+            <a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener">
+              <span class="news-date">EHPA · 2026.12.17</span>
+              <span class="news-title">Eight things that mattered for heat pumps in 2026</span>
+              <span class="news-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener">
+              <span class="news-date">EHPA · 2026.12.17</span>
+              <span class="news-title">Paper mill makes process steam from its own waste heat</span>
+              <span class="news-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Access Ledger + Deep Indigo Newsletter Strip -->
+  <section class="sec sec-access" id="access" aria-labelledby="accessTitle">
+    <div class="wrap">
+      <div class="access-grid">
+        <div class="access-head">
+          <h2 id="accessTitle">Access &amp; Usage</h2>
+          <p>Open summaries, statistics, CSV exports, and calculators are available without registration.</p>
+        </div>
+
+        <dl class="access-ledger">
+          <div class="ledger-row">
+            <dt>Open Access</dt>
+            <dd>Report summaries, market statistics, CSV downloads, and quick calculators with no sign-up required.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Pro <span class="soon">Coming Soon</span></dt>
+            <dd>Full technical reports, raw statistical datasets, and advanced analysis tools.</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Organizations <span class="soon">Coming Soon</span></dt>
+            <dd>Team access, tailored technical analysis, and project planning consultations.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="nl-strip">
+        <div>
+          <h3>Monthly Release Alerts</h3>
+          <p>Receive a monthly email when new reports and market statistics are published.</p>
+        </div>
+        <form id="nlForm" novalidate>
+          <label class="sr" for="nl">Email address</label>
+          <input id="nl" type="email" placeholder="Email address">
+          <button class="btn-amber" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. About: Editorial Manifesto -->
+  <section class="sec sec-about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-layout">
+      <div class="about-title">
+        <h2 id="aboutTitle">An Energy Technology Institute<br>Built on Solution &amp; Balance</h2>
+        <div class="fulcrum-rule" aria-hidden="true">
+          <span class="fulcrum-line"></span>
+          <span class="fulcrum-tri"></span>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>SNB (Solution and Balance) shares open energy technology knowledge and supports field technical review and project planning. [2–3 lines on mission and operating organization]</p>
+        <p>[Partner organizations or participating experts]</p>
+        <a class="more-link" href="#">More about SNB →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <svg role="img" aria-label="SNB Solution and Balance" xmlns="http://www.w3.org/2000/svg" viewBox="68 28 284 194">
+  <g transform="translate(133.5,28)">
+    <g transform="translate(0,5.2)">
+      <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    </g>
+    <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="#FFFFFF"/>
+    <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="#FFFFFF"/>
+    <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="#FFFFFF" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+  </g>
+  <path d="M105.36 167.31Q104.31 167.31 103.49 167.65Q102.68 168.00 102.23 168.60Q101.79 169.21 101.79 169.98Q101.79 171.11 102.71 171.70Q103.62 172.30 104.93 172.63L106.55 173.08Q108.44 173.57 109.80 174.57Q111.16 175.58 111.16 177.58Q111.16 178.91 110.45 179.98Q109.75 181.06 108.42 181.67Q107.09 182.29 105.25 182.29Q103.52 182.29 102.23 181.73Q100.94 181.17 100.21 180.15Q99.48 179.12 99.39 177.78H101.45Q101.54 178.65 102.07 179.25Q102.60 179.85 103.42 180.15Q104.25 180.45 105.25 180.45Q106.37 180.45 107.27 180.09Q108.16 179.73 108.67 179.06Q109.18 178.40 109.18 177.53Q109.18 176.79 108.76 176.28Q108.34 175.78 107.66 175.46Q106.98 175.15 105.97 174.86L103.97 174.32Q101.97 173.73 100.90 172.70Q99.84 171.67 99.84 170.07Q99.84 168.74 100.57 167.70Q101.31 166.66 102.58 166.09Q103.86 165.51 105.43 165.51Q106.98 165.51 108.21 166.08Q109.45 166.64 110.17 167.62Q110.89 168.60 110.93 169.83H108.96Q108.87 169.04 108.39 168.47Q107.91 167.91 107.12 167.61Q106.34 167.31 105.36 167.31ZM115.02 175.96Q115.02 174.08 115.72 172.65Q116.42 171.22 117.68 170.43Q118.94 169.65 120.59 169.65Q122.23 169.65 123.49 170.43Q124.74 171.22 125.43 172.65Q126.12 174.08 126.12 175.96Q126.12 177.83 125.43 179.26Q124.74 180.69 123.49 181.47Q122.23 182.25 120.59 182.25Q118.94 182.25 117.68 181.47Q116.42 180.69 115.72 179.26Q115.02 177.83 115.02 175.96ZM124.19 175.96Q124.19 174.70 123.79 173.66Q123.39 172.61 122.58 171.98Q121.77 171.35 120.59 171.35Q119.39 171.35 118.58 171.98Q117.76 172.61 117.36 173.66Q116.95 174.70 116.95 175.96Q116.95 177.22 117.36 178.25Q117.76 179.29 118.58 179.92Q119.39 180.54 120.59 180.54Q121.77 180.54 122.58 179.92Q123.39 179.29 123.79 178.25Q124.19 177.22 124.19 175.96ZM132.39 182.00H130.46V165.74H132.39ZM144.97 169.80H146.88V182.00H144.97V179.93H144.83Q144.36 180.93 143.45 181.55Q142.53 182.16 141.22 182.16Q140.04 182.16 139.15 181.65Q138.27 181.14 137.77 180.10Q137.27 179.07 137.27 177.55V169.80H139.20V177.42Q139.20 178.28 139.53 178.93Q139.87 179.59 140.47 179.94Q141.07 180.29 141.85 180.29Q142.58 180.29 143.30 179.92Q144.03 179.55 144.50 178.80Q144.97 178.06 144.97 176.99ZM157.10 171.42H154.54V178.50Q154.54 179.57 154.97 179.94Q155.39 180.32 156.14 180.32Q156.70 180.32 157.28 180.27V182.07Q156.70 182.16 155.93 182.16Q155.08 182.16 154.32 181.80Q153.55 181.45 153.07 180.73Q152.59 180.01 152.59 178.99V171.42H150.75V169.80H152.59V166.88H154.54V169.80H157.10ZM161.39 169.80H163.33V182.00H161.39ZM161.01 166.50Q161.01 165.96 161.41 165.59Q161.80 165.22 162.36 165.22Q162.92 165.22 163.33 165.59Q163.73 165.96 163.73 166.50Q163.73 167.04 163.33 167.41Q162.92 167.78 162.36 167.78Q161.80 167.78 161.41 167.41Q161.01 167.04 161.01 166.50ZM167.62 175.96Q167.62 174.08 168.32 172.65Q169.01 171.22 170.28 170.43Q171.54 169.65 173.19 169.65Q174.83 169.65 176.08 170.43Q177.33 171.22 178.02 172.65Q178.72 174.08 178.72 175.96Q178.72 177.83 178.02 179.26Q177.33 180.69 176.08 181.47Q174.83 182.25 173.19 182.25Q171.54 182.25 170.28 181.47Q169.01 180.69 168.32 179.26Q167.62 177.83 167.62 175.96ZM176.78 175.96Q176.78 174.70 176.39 173.66Q175.99 172.61 175.18 171.98Q174.37 171.35 173.19 171.35Q171.99 171.35 171.17 171.98Q170.36 172.61 169.96 173.66Q169.55 174.70 169.55 175.96Q169.55 177.22 169.96 178.25Q170.36 179.29 171.17 179.92Q171.99 180.54 173.19 180.54Q174.37 180.54 175.18 179.92Q175.99 179.29 176.39 178.25Q176.78 177.22 176.78 175.96ZM184.99 182.00H183.05V169.80H184.92V171.71H185.07Q185.54 170.74 186.42 170.19Q187.30 169.65 188.65 169.65Q189.90 169.65 190.82 170.16Q191.75 170.67 192.25 171.70Q192.76 172.73 192.76 174.25V182.00H190.82V174.39Q190.82 172.97 190.09 172.17Q189.36 171.38 188.06 171.38Q187.16 171.38 186.47 171.76Q185.77 172.15 185.38 172.90Q184.99 173.64 184.99 174.68ZM218.62 182.00H215.70L208.55 171.67H208.42V182.00H205.05V165.74H208.01L215.11 176.07H215.27V165.74H218.62ZM231.15 165.74H236.86Q238.51 165.74 239.63 166.30Q240.76 166.86 241.31 167.84Q241.87 168.82 241.87 170.05Q241.87 171.51 241.14 172.32Q240.41 173.14 239.22 173.46V173.62Q240.00 173.67 240.77 174.16Q241.53 174.66 242.03 175.56Q242.52 176.46 242.52 177.69Q242.52 178.96 241.94 179.92Q241.36 180.89 240.14 181.44Q238.92 182.00 237.06 182.00H231.15ZM240.57 177.67Q240.57 176.83 240.14 176.13Q239.72 175.43 238.94 175.02Q238.16 174.61 237.15 174.61H233.18V180.20H237.04Q238.85 180.20 239.71 179.51Q240.57 178.81 240.57 177.67ZM239.94 170.07Q239.94 168.95 239.16 168.24Q238.39 167.54 236.86 167.54H233.18V172.86H236.79Q237.67 172.86 238.39 172.52Q239.11 172.17 239.52 171.54Q239.94 170.90 239.94 170.07ZM250.95 174.95Q251.71 174.89 252.66 174.84Q253.61 174.79 254.25 174.77V173.78Q254.25 172.60 253.55 171.97Q252.84 171.33 251.49 171.33Q250.37 171.33 249.67 171.79Q248.96 172.24 248.74 172.97H246.72Q246.85 171.99 247.49 171.24Q248.13 170.49 249.19 170.07Q250.25 169.65 251.57 169.65Q253.33 169.65 254.74 170.54Q256.16 171.43 256.16 173.96V182.00H254.25V180.34H254.16Q253.93 180.81 253.47 181.25Q253.00 181.70 252.25 181.99Q251.51 182.29 250.52 182.29Q249.35 182.29 248.41 181.84Q247.46 181.39 246.91 180.55Q246.36 179.70 246.36 178.54Q246.36 176.64 247.66 175.87Q248.96 175.09 250.95 174.95ZM250.86 180.56Q251.90 180.56 252.67 180.15Q253.44 179.73 253.84 179.05Q254.25 178.36 254.25 177.58V176.35L251.17 176.56Q249.80 176.65 249.05 177.16Q248.30 177.67 248.30 178.63Q248.30 179.56 249.00 180.06Q249.70 180.56 250.86 180.56ZM262.99 182.00H261.06V165.74H262.99ZM271.86 174.95Q272.63 174.89 273.58 174.84Q274.52 174.79 275.17 174.77V173.78Q275.17 172.60 274.46 171.97Q273.76 171.33 272.40 171.33Q271.29 171.33 270.58 171.79Q269.88 172.24 269.66 172.97H267.64Q267.76 171.99 268.40 171.24Q269.04 170.49 270.11 170.07Q271.17 169.65 272.49 169.65Q274.24 169.65 275.66 170.54Q277.07 171.43 277.07 173.96V182.00H275.17V180.34H275.08Q274.85 180.81 274.38 181.25Q273.92 181.70 273.17 181.99Q272.42 182.29 271.44 182.29Q270.27 182.29 269.33 181.84Q268.38 181.39 267.83 180.55Q267.28 179.70 267.28 178.54Q267.28 176.64 268.58 175.87Q269.88 175.09 271.86 174.95ZM271.77 180.56Q272.82 180.56 273.59 180.15Q274.36 179.73 274.76 179.05Q275.17 178.36 275.17 177.58V176.35L272.09 176.56Q270.72 176.65 269.97 177.16Q269.21 177.67 269.21 178.63Q269.21 179.56 269.91 180.06Q270.62 180.56 271.77 180.56ZM283.91 182.00H281.97V169.80H283.84V171.71H284.00Q284.46 170.74 285.34 170.19Q286.22 169.65 287.57 169.65Q288.82 169.65 289.75 170.16Q290.67 170.67 291.17 171.70Q291.68 172.73 291.68 174.25V182.00H289.75V174.39Q289.75 172.97 289.02 172.17Q288.29 171.38 286.98 171.38Q286.08 171.38 285.39 171.76Q284.69 172.15 284.30 172.90Q283.91 173.64 283.91 174.68ZM295.99 175.96Q295.99 174.12 296.68 172.68Q297.37 171.25 298.63 170.45Q299.88 169.65 301.52 169.65Q302.81 169.65 303.85 170.12Q304.90 170.60 305.56 171.47Q306.21 172.34 306.37 173.49H304.44Q304.30 172.90 303.92 172.42Q303.54 171.94 302.94 171.65Q302.34 171.35 301.56 171.35Q300.48 171.35 299.66 171.92Q298.83 172.48 298.38 173.50Q297.92 174.53 297.92 175.89Q297.92 177.29 298.37 178.34Q298.81 179.38 299.64 179.95Q300.46 180.52 301.56 180.52Q302.65 180.52 303.42 179.96Q304.19 179.41 304.44 178.41H306.37Q306.21 179.51 305.58 180.38Q304.95 181.25 303.92 181.75Q302.89 182.25 301.56 182.25Q299.87 182.25 298.60 181.44Q297.34 180.64 296.67 179.21Q295.99 177.79 295.99 175.96ZM309.97 176.00Q309.97 174.14 310.66 172.70Q311.35 171.25 312.60 170.45Q313.85 169.65 315.49 169.65Q316.87 169.65 318.06 170.26Q319.25 170.87 320.00 172.24Q320.75 173.60 320.75 175.73V176.54H311.90Q311.94 177.81 312.43 178.71Q312.91 179.61 313.75 180.07Q314.58 180.54 315.67 180.54Q316.70 180.54 317.42 180.15Q318.13 179.77 318.50 179.15H320.57Q320.28 180.07 319.60 180.77Q318.92 181.47 317.91 181.86Q316.91 182.25 315.67 182.25Q313.93 182.25 312.64 181.47Q311.35 180.70 310.66 179.28Q309.97 177.87 309.97 176.00ZM318.79 174.90Q318.79 173.88 318.38 173.08Q317.97 172.27 317.22 171.81Q316.47 171.35 315.49 171.35Q314.47 171.35 313.68 171.84Q312.89 172.32 312.43 173.13Q311.98 173.95 311.91 174.90Z" fill="#FFFFFF"/>
+  <path d="M80.5 200H339.5" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="76" cy="200" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="344" cy="200" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M210 205.5L201.5 219H218.5Z" fill="#DFA020"/>
+</svg>
+      <p>[Address]<br>[Phone] · [Email]</p>
+    </div>
+    <div>
+      <strong>Institute</strong>
+      <a href="#about">About SNB</a>
+      <a href="#">People</a>
+      <a href="#">Location</a>
+    </div>
+    <div>
+      <strong>Resources</strong>
+      <a href="#own">Publications</a>
+      <a href="#data">Market Data</a>
+      <a href="#topics">Tech &amp; Policy</a>
+    </div>
+    <div>
+      <strong>Tools &amp; Access</strong>
+      <a href="#tools">Calculators</a>
+      <a href="#access">Access Guide</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="ft-copy">
+    <div class="wrap">
+      <span>© SNB · Solution and Balance</span>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a class="ft-top" href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</template>
+
+<script>
+// 시장 데이터와 발간물 목록. 숫자를 바꿀 때는 이 파일만 고치고, 출처(src)와 조사 범위를 함께 갱신한다.
+// 2026-12-31에 EHPA 원문과 대조함.
+var SNB_DATA=(function(){
+var SALES='https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/';
+var GROWTH='https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/';
+return {
+pubs:[
+ {cat:'히트펌프',title:'산업용 고온 히트펌프 적용 사례',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
+ {cat:'M&V',title:'흡수식 냉동기 세관 전후 절감량 분석',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
+ {cat:'정책·표준',title:'한국과 일본의 난방 에너지 정책 비교',href:'#own',meta:'SNB · [발간일]',ex:'예시'},
+ {cat:'시장',field:'시장 통계',title:'유럽 히트펌프 판매량과 증가율',href:'#data',meta:'EHPA 통계 정리 · 2026.12'}
+],
+views:{
+ sales:{t:'2025년 · 유럽 16개국 주택용 판매량 잠정치',max:300,src:SALES,rows:[['2024년',238,'238만 대'],['2025년',262,'262만 대']],n:'같은 16개국 기준입니다. 수치는 만 대 단위로 반올림했습니다. 여러 해의 추세는 자료가 확보되는 대로 추가합니다.'},
+ growth:{t:'판매 증가율 · 조사 범위별',max:20,src:GROWTH,rows:[['2025년 · 21개국',13,'+13%'],['2026년 상반기 · 12개국',11,'+11%']],n:'두 값은 조사 국가 수와 기간이 달라 직접 비교할 수 없습니다.'}
+},
+csv:[
+ ['기간','주택용 판매량 잠정치(만 대)','조사범위','출처'],
+ ['2024년',238,'16개국',SALES],
+ ['2025년',262,'16개국',SALES]
+]};
+})();
+
+function initDesignB(){
+
+  var $=function(id){return document.getElementById(id)};
+  var EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+  var SVG_NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){
+    var node=document.createElement(tag);
+    if(attrs){Object.keys(attrs).forEach(function(k){node.setAttribute(k,attrs[k])})}
+    if(text!==undefined)node.textContent=text;
+    return node;
+  }
+  function svgEl(tag,attrs){
+    var node=document.createElementNS(SVG_NS,tag);
+    if(attrs){Object.keys(attrs).forEach(function(k){node.setAttribute(k,attrs[k])})}
+    return node;
+  }
+
+  var T=EN?{
+    menuOpen:'Open menu',
+    menuClose:'Close menu',
+    multSuffix:'×',
+    svgHeat:function(c){return 'Heat '+c+'×'},
+    svgSub:function(a){return a>0?'Elec 1 + Ambient '+a.toFixed(1):'Elec 1 (no ambient gain)'},
+    energyLeftVal:'Elec 1',
+    energyLeftSub:'Power Input',
+    energyLeftK:'Electricity',
+    energyRightK:'Heat',
+    energyExtra:function(a){return ['Ambient heat ',{b:a}]},
+    valLeftVal:function(up){return up?'Cost ↓':'Cost'},
+    valLeftSub:function(save){return save>0?'~'+save+'% less power (same heat)':'Baseline power use (COP 1.0)'},
+    valRightVal:function(up){return up?'Value ↑':'Value'},
+    valRightSub:function(up){return up?'Saved energy · Carbon · Operating value':'Baseline heat utility (COP 1.0)'},
+    valLeftK:'Cost',
+    valLeftV:function(up){return up?'Lighter':'Baseline'},
+    valRightK:'Value',
+    valRightV:function(up){return up?'Greater':'Baseline'},
+    valExtra:function(c,save){return save>0?['~'+save+'% less power for same heat (',{b:'COP '+c},' example)']:['Baseline operation (',{b:'COP '+c},')']},
+    shelfKey:'snb-shelf-en',
+    shelfEmpty:'No saved items yet.',
+    save:'Save',
+    saved:'Saved',
+    remove:'Remove',
+    searchCount:function(q,n){return 'Results for \u2018'+q+'\u2019: '+n},
+    searchEmpty:'No matching publications found. Please try another keyword.',
+    hpErr:'Enter heat demand (0 or more) and COP greater than 0.',
+    hpOut:function(p,a){return ['Electricity use ',{b:p+' kWh'},' · Ambient heat gained '+a+' kWh']},
+    mvErr:'Enter an adjusted baseline greater than 0 and measured use.',
+    mvOut:function(s,r){return ['Savings ',{b:s+' kWh'},' · Savings rate '+r+'%']},
+    mvCarbon:function(c){return ' · Carbon reduction '+c+' kgCO₂'},
+    mvNeg:' (Measured use exceeds baseline)',
+    locale:'en-US',
+    csvFile:'snb-europe-heat-pump-sales-en.csv'
+  }:{
+    menuOpen:'메뉴 열기',
+    menuClose:'메뉴 닫기',
+    multSuffix:'배',
+    svgHeat:function(c){return '열 '+c+'배'},
+    svgSub:function(a){return a>0?'전기 1 + 주변 열 '+a.toFixed(1):'전기 1 (주변 열 없음)'},
+    energyLeftVal:'전기 1',
+    energyLeftSub:'전기 입력',
+    energyLeftK:'전기',
+    energyRightK:'열',
+    energyExtra:function(a){return ['주변에서 얻는 열 ',{b:a}]},
+    valLeftVal:function(up){return up?'비용 ↓':'비용'},
+    valLeftSub:function(save){return save>0?'전력 약 '+save+'% 절감 (동일 열량)':'기준 전력 소비 (COP 1.0)'},
+    valRightVal:function(up){return up?'가치 ↑':'가치'},
+    valRightSub:function(up){return up?'절감 에너지 · 탄소 · 운영 가치':'기준 열 효용 (COP 1.0)'},
+    valLeftK:'비용',
+    valLeftV:function(up){return up?'경감':'기준'},
+    valRightK:'가치',
+    valRightV:function(up){return up?'축적':'기준'},
+    valExtra:function(c,save){return save>0?['동일 열량 기준 전력 약 '+save+'% 절감 (',{b:'COP '+c},' 예시)']:['기준 운전 (',{b:'COP '+c},')']},
+    shelfKey:'snb-shelf',
+    shelfEmpty:'아직 담은 자료가 없습니다.',
+    save:'담기',
+    saved:'담김',
+    remove:'빼기',
+    searchCount:function(q,n){return '\u2018'+q+'\u2019 검색 결과 '+n+'건'},
+    searchEmpty:'일치하는 발간물이 없습니다. 다른 검색어를 입력해 주세요.',
+    hpErr:'열량과 COP를 0보다 큰 값으로 입력하세요.',
+    hpOut:function(p,a){return ['전력 사용량 ',{b:p+' kWh'},' · 주변에서 얻는 열 '+a+' kWh']},
+    mvErr:'기준값과 실측값을 입력하세요.',
+    mvOut:function(s,r){return ['절감량 ',{b:s+' kWh'},' · 절감률 '+r+'%']},
+    mvCarbon:function(c){return ' · 탄소 감축 '+c+' kgCO₂'},
+    mvNeg:' (실측값이 기준값보다 큽니다)',
+    locale:'ko-KR',
+    csvFile:'snb-europe-heat-pump-sales.csv'
+  };
+
+  var SALES_URL=(SNB_DATA.views&&SNB_DATA.views.sales&&SNB_DATA.views.sales.src)||'https://ehpa.org/news-and-resources/press-releases/heat-pump-sales-testify-to-government-action/';
+  var GROWTH_URL=(SNB_DATA.views&&SNB_DATA.views.growth&&SNB_DATA.views.growth.src)||'https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/';
+
+  var DATA=EN?{
+    pubs:[
+      {kind:'hp',cat:'Heat Pumps',title:'Industrial High-Temperature Heat Pump Case Studies',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
+      {kind:'mv',cat:'M&V',title:'Energy Savings Analysis of Absorption Chiller Tube Cleaning',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
+      {kind:'policy',cat:'Policy & Standards',title:'Heating Energy Policy Comparison: Korea and Japan',href:'#own',meta:'SNB · [Publication Date]',ex:'Sample'},
+      {kind:'market',cat:'Market',field:'Market Data Statistics',title:'European Heat Pump Sales and Growth Rates',href:'#data',meta:'EHPA Data Summary · 2026.12'}
+    ],
+    views:{
+      sales:{
+        t:'2025 · Provisional Residential Sales in 16 European Countries',
+        max:300,
+        src:SALES_URL,
+        rows:[['2024',238,'2.38M'],['2025',262,'2.62M']],
+        n:'Same 16-country scope. Figures are rounded to the nearest 10,000 units. Multi-year trends will be added as verified data becomes available.'
+      },
+      growth:{
+        t:'Sales Growth Rate · By Survey Scope',
+        max:20,
+        src:GROWTH_URL,
+        rows:[['2025 · 21 countries',13,'+13%'],['H1 2026 · 12 countries',11,'+11%']],
+        n:'These two figures cover different country counts and periods and cannot be compared directly.'
+      }
+    },
+    csv:[
+      ['Period','Provisional Residential Sales (10k units)','Survey Scope','Source'],
+      ['2024',238,'16 countries',SALES_URL],
+      ['2025',262,'16 countries',SALES_URL]
+    ]
+  }:SNB_DATA;
+
+  // 모바일 메뉴 & 검색 포커스
+  $('menuBtn').addEventListener('click',function(){
+    var open=$('nav').classList.toggle('open');
+    this.setAttribute('aria-expanded',open);
+    this.setAttribute('aria-label',open?T.menuClose:T.menuOpen);
+  });
+  var focusBtn=$('focusSearch');
+  if(focusBtn){
+    focusBtn.addEventListener('click',function(){
+      var q=$('q');
+      q.scrollIntoView({behavior:'smooth',block:'center'});
+      q.focus();
+    });
+  }
+
+  // 1. 첫 화면 균형 시소 (COP 1.0~6.0, 기본값 3.5 · 전기/열 & 비용/가치 2모드)
+  var copInput=$('heroCop'),beam=$('seesawBeam'),leftGraphic=$('leftGraphic'),heatBlocks=$('heatBlocks');
+  var svgLeftVal=$('svgLeftVal'),svgLeftSub=$('svgLeftSub');
+  var svgHeatVal=$('svgHeatVal'),svgHeatSub=$('svgHeatSub');
+  var leftK=$('leftK'),leftV=$('leftV'),rightK=$('rightK'),copMult=$('copMult'),copExtra=$('copExtra'),heroCopVal=$('heroCopVal');
+  var modeEnergy=$('modeEnergy'),modeValue=$('modeValue'),seesawSvg=$('seesawSvg');
+  var seesawMode='energy';
+
+  function setExtra(parts){
+    copExtra.textContent='';
+    var span=el('span');
+    parts.forEach(function(p){
+      if(p.b)span.appendChild(el('b',{id:'copAmb'},p.b));
+      else span.appendChild(document.createTextNode(p));
+    });
+    copExtra.appendChild(span);
+  }
+
+  function updateSeesaw(){
+    var cop=parseFloat(copInput.value);
+    if(!isFinite(cop))cop=3.5;
+    var amb=Math.max(0,cop-1);
+    var copTxt=cop.toFixed(1);
+    var ambTxt=amb.toFixed(1);
+    var costPct=Math.round(100/cop);
+    var savePct=Math.max(0,100-costPct);
+    heroCopVal.textContent='COP '+copTxt;
+
+    var baseY=201;
+    var unitH=19;
+    leftGraphic.textContent='';
+    heatBlocks.textContent='';
+
+    if(seesawMode==='energy'){
+      var angle=((cop-1)/5)*9.2;
+      beam.style.transform='rotate('+angle.toFixed(2)+'deg)';
+
+      // 왼쪽: 정밀 전기 입력 셀 (단자 + 단일 펄스 파형)
+      leftGraphic.appendChild(svgEl('line',{x1:14,y1:baseY-1.5,x2:110,y2:baseY-1.5,stroke:'#DCE5F3','stroke-width':'1.5','stroke-opacity':'0.55'}));
+      leftGraphic.appendChild(svgEl('rect',{x:26,y:171,width:72,height:28,fill:'#DCE5F3','fill-opacity':'0.16',stroke:'#DCE5F3','stroke-width':'1.6'}));
+      leftGraphic.appendChild(svgEl('rect',{x:42,y:167,width:8,height:4,fill:'#DCE5F3'}));
+      leftGraphic.appendChild(svgEl('rect',{x:74,y:167,width:8,height:4,fill:'#DCE5F3'}));
+      leftGraphic.appendChild(svgEl('polyline',{points:'34,185 48,185 54,177 62,193 70,177 76,185 90,185',fill:'none',stroke:'#FFFFFF','stroke-width':'1.8','stroke-linejoin':'miter'}));
+      svgLeftSub.setAttribute('y','152');
+      svgLeftVal.setAttribute('y','128');
+      svgLeftVal.textContent=T.energyLeftVal;
+      svgLeftSub.textContent=T.energyLeftSub;
+
+      leftK.textContent=T.energyLeftK;
+      leftV.textContent='1';
+      rightK.textContent=T.energyRightK;
+      copMult.textContent=copTxt+T.multSuffix;
+      setExtra(T.energyExtra(ambTxt));
+
+      svgHeatVal.textContent=T.svgHeat(copTxt);
+      svgHeatSub.textContent=T.svgSub(amb);
+
+      // 오른쪽: 열교환 핀 스택 (전기 1 베이스 + 주변 열 방열 핀 + 유입선 + 상승 열방사 호)
+      var rcx=98;
+      var basePlateY=baseY-13;
+      heatBlocks.appendChild(svgEl('line',{x1:14,y1:baseY-1.5,x2:182,y2:baseY-1.5,stroke:'#DFA020','stroke-width':'1.5','stroke-opacity':'0.65'}));
+      // 전기 1 베이스 플레이트
+      heatBlocks.appendChild(svgEl('rect',{x:34,y:basePlateY,width:128,height:11,fill:'#DCE5F3','fill-opacity':'0.88'}));
+      var finCount=amb>0.05?Math.max(1,Math.round(amb*1.6)):0;
+      var finH=6,finPitch=9.5;
+      var topY=basePlateY;
+      if(finCount>0){
+        var stackTopY=basePlateY-finCount*finPitch;
+        // 수직 열교환 매니폴드 봉 2개
+        heatBlocks.appendChild(svgEl('rect',{x:56,y:(stackTopY+2).toFixed(1),width:4,height:(basePlateY-stackTopY-2).toFixed(1),fill:'#B67D10'}));
+        heatBlocks.appendChild(svgEl('rect',{x:136,y:(stackTopY+2).toFixed(1),width:4,height:(basePlateY-stackTopY-2).toFixed(1),fill:'#B67D10'}));
+        // 황동 방열 핀 적층
+        for(var fi=0;fi<finCount;fi++){
+          var fy=basePlateY-(fi+1)*finPitch;
+          var fw=128-(fi*(12/Math.max(1,finCount)));
+          var fx=rcx-fw/2;
+          heatBlocks.appendChild(svgEl('rect',{x:fx.toFixed(1),y:fy.toFixed(1),width:fw.toFixed(1),height:finH,fill:fi===finCount-1?'#F5B942':'#DFA020'}));
+        }
+        // 좌우 주변 열 유입선 (ambient heat intake)
+        var midY=(stackTopY+basePlateY)/2;
+        [-1,1].forEach(function(dir){
+          var xOut=dir<0?12:184;
+          var xIn=dir<0?28:168;
+          var tip=dir<0?xIn-4:xIn+4;
+          heatBlocks.appendChild(svgEl('line',{x1:xOut,y1:(midY-7).toFixed(1),x2:xIn,y2:(midY-7).toFixed(1),stroke:'#F5B942','stroke-width':'1','stroke-dasharray':'2 3','stroke-opacity':'0.7'}));
+          heatBlocks.appendChild(svgEl('line',{x1:xOut,y1:(midY+7).toFixed(1),x2:xIn,y2:(midY+7).toFixed(1),stroke:'#F5B942','stroke-width':'1','stroke-dasharray':'2 3','stroke-opacity':'0.7'}));
+          heatBlocks.appendChild(svgEl('polyline',{points:tip+','+(midY-10).toFixed(1)+' '+xIn+','+(midY-7).toFixed(1)+' '+tip+','+(midY-4).toFixed(1),fill:'none',stroke:'#F5B942','stroke-width':'1.1','stroke-opacity':'0.8'}));
+          heatBlocks.appendChild(svgEl('polyline',{points:tip+','+(midY+4).toFixed(1)+' '+xIn+','+(midY+7).toFixed(1)+' '+tip+','+(midY+10).toFixed(1),fill:'none',stroke:'#F5B942','stroke-width':'1.1','stroke-opacity':'0.8'}));
+        });
+        // 상승 방사 열호 2겹
+        heatBlocks.appendChild(svgEl('path',{d:'M '+(rcx-26)+','+(stackTopY-4).toFixed(1)+' Q '+rcx+','+(stackTopY-16).toFixed(1)+' '+(rcx+26)+','+(stackTopY-4).toFixed(1),fill:'none',stroke:'#F5B942','stroke-width':'1.3','stroke-opacity':'0.68'}));
+        heatBlocks.appendChild(svgEl('path',{d:'M '+(rcx-40)+','+(stackTopY-9).toFixed(1)+' Q '+rcx+','+(stackTopY-25).toFixed(1)+' '+(rcx+40)+','+(stackTopY-9).toFixed(1),fill:'none',stroke:'#F5B942','stroke-width':'1','stroke-opacity':'0.34'}));
+        topY=stackTopY-17;
+      }
+      svgHeatSub.setAttribute('y',(topY-12).toFixed(1));
+      svgHeatVal.setAttribute('y',(topY-36).toFixed(1));
+    }else{
+      // 비용 ↓ · 가치 ↑ 전용 디자인:
+      // 왼쪽 = 비워지고 작아지는 중공 원형 비용추 (기준 외곽 링 대비 면적이 1/COP로 축소)
+      // 오른쪽 = 묵직한 사다리꼴 황동 분동(저울추) + 상단 손잡이 + 3단 각인 눈금
+      var saveRatio=Math.max(0,1-1/cop);
+      var vAngle=saveRatio*10.0;
+      beam.style.transform='rotate('+vAngle.toFixed(2)+'deg)';
+      var up=savePct>0;
+
+      // 왼쪽 접시 받침선 + 중공 기준 링(반지름 26) + 실제 면적이 1/COP로 줄어드는 내부 비용 원
+      var lcx=62,outerR=25,lcy=baseY-outerR-3;
+      var innerR=Math.max(8,outerR*Math.sqrt(1/cop));
+      var innerCy=baseY-innerR-3;
+      leftGraphic.appendChild(svgEl('line',{x1:10,y1:baseY-1.5,x2:114,y2:baseY-1.5,stroke:'#DCE5F3','stroke-width':'1.5','stroke-opacity':'0.55'}));
+      leftGraphic.appendChild(svgEl('circle',{cx:lcx,cy:lcy,r:outerR,fill:'none',stroke:'rgba(220,229,243,0.34)','stroke-width':'1','stroke-dasharray':'3 4'}));
+      leftGraphic.appendChild(svgEl('circle',{cx:lcx,cy:innerCy.toFixed(1),r:innerR.toFixed(1),fill:'#DCE5F3','fill-opacity':'0.22',stroke:'#DCE5F3','stroke-width':'1.8'}));
+      if(up){
+        // 비워진 위쪽 공간에 가벼운 하강 눈금선
+        leftGraphic.appendChild(svgEl('line',{x1:lcx,y1:(lcy-outerR+4).toFixed(1),x2:lcx,y2:(innerCy-innerR-4).toFixed(1),stroke:'rgba(220,229,243,0.55)','stroke-width':'1','stroke-dasharray':'2 2'}));
+      }
+      svgLeftSub.setAttribute('y','136');
+      svgLeftVal.setAttribute('y','112');
+      svgLeftVal.textContent=T.valLeftVal(up);
+      svgLeftSub.textContent=T.valLeftSub(savePct);
+
+      // 오른쪽 접시 받침선 + 묵직한 사다리꼴 황동 분동(저울추)
+      var rcx=98;
+      var bodyH=40+38*saveRatio;
+      var botHalf=64+14*saveRatio;
+      var topHalf=44+10*saveRatio;
+      var bodyTopY=baseY-bodyH-2;
+      var botY=baseY-2;
+      var pts=[
+        (rcx-topHalf).toFixed(1)+','+bodyTopY.toFixed(1),
+        (rcx+topHalf).toFixed(1)+','+bodyTopY.toFixed(1),
+        (rcx+botHalf).toFixed(1)+','+botY.toFixed(1),
+        (rcx-botHalf).toFixed(1)+','+botY.toFixed(1)
+      ].join(' ');
+      heatBlocks.appendChild(svgEl('line',{x1:14,y1:baseY-1.5,x2:182,y2:baseY-1.5,stroke:'#DFA020','stroke-width':'1.5','stroke-opacity':'0.7'}));
+      // 분동 본체 (황동 골드)
+      heatBlocks.appendChild(svgEl('polygon',{points:pts,fill:'#DFA020'}));
+      // 상단 베벨 하이라이트
+      heatBlocks.appendChild(svgEl('line',{x1:(rcx-topHalf+2).toFixed(1),y1:(bodyTopY+1.5).toFixed(1),x2:(rcx+topHalf-2).toFixed(1),y2:(bodyTopY+1.5).toFixed(1),stroke:'#F8D07A','stroke-width':'2'}));
+      // 분동 상단 목과 손잡이 캡
+      heatBlocks.appendChild(svgEl('rect',{x:(rcx-8).toFixed(1),y:(bodyTopY-7).toFixed(1),width:'16',height:'7',fill:'#C58914'}));
+      heatBlocks.appendChild(svgEl('rect',{x:(rcx-18).toFixed(1),y:(bodyTopY-12).toFixed(1),width:'36',height:'5',rx:'2',fill:'#F5B942'}));
+      // 분동 내부 3단 정밀 눈금선 (절감 · 탄소 · 운영 가치 층)
+      var tiers=up?3:1;
+      for(var ti=1;ti<tiers;ti++){
+        var frac=ti/tiers;
+        var ty=bodyTopY+bodyH*frac;
+        var halfW=topHalf+(botHalf-topHalf)*frac-8;
+        heatBlocks.appendChild(svgEl('line',{x1:(rcx-halfW).toFixed(1),y1:ty.toFixed(1),x2:(rcx+halfW).toFixed(1),y2:ty.toFixed(1),stroke:'#302E50','stroke-width':'1','stroke-opacity':'0.38'}));
+      }
+      // 분동 중앙 수직 기준선
+      heatBlocks.appendChild(svgEl('line',{x1:rcx,y1:(bodyTopY+6).toFixed(1),x2:rcx,y2:(botY-6).toFixed(1),stroke:'#302E50','stroke-width':'1','stroke-opacity':'0.22'}));
+
+      var knobTopY=bodyTopY-12;
+      svgHeatSub.setAttribute('y',(knobTopY-14).toFixed(1));
+      svgHeatVal.setAttribute('y',(knobTopY-38).toFixed(1));
+
+      leftK.textContent=T.valLeftK;
+      leftV.textContent=T.valLeftV(up);
+      rightK.textContent=T.valRightK;
+      copMult.textContent=T.valRightV(up);
+      setExtra(T.valExtra(copTxt,savePct));
+
+      svgHeatVal.textContent=T.valRightVal(up);
+      svgHeatSub.textContent=T.valRightSub(up);
+    }
+
+    if(modeEnergy&&modeValue){
+      modeEnergy.setAttribute('aria-pressed',seesawMode==='energy'?'true':'false');
+      modeValue.setAttribute('aria-pressed',seesawMode==='value'?'true':'false');
+    }
+  }
+  function setSeesawMode(m){
+    seesawMode=m;
+    updateSeesaw();
+  }
+  copInput.addEventListener('input',updateSeesaw);
+  if(modeEnergy)modeEnergy.addEventListener('click',function(){setSeesawMode('energy')});
+  if(modeValue)modeValue.addEventListener('click',function(){setSeesawMode('value')});
+  if(seesawSvg)seesawSvg.addEventListener('click',function(){setSeesawMode(seesawMode==='energy'?'value':'energy')});
+  updateSeesaw();
+
+  // 2. 보관함 (브라우저 localStorage 전용)
+  var KEY=T.shelfKey,items=[];
+  try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  if(!Array.isArray(items))items=[];
+
+  function syncSave(){
+    document.querySelectorAll('.save').forEach(function(b){
+      var on=items.indexOf(b.dataset.t)>-1;
+      b.setAttribute('aria-pressed',on);
+      b.textContent=on?T.saved:T.save;
+    });
+  }
+  function drawShelf(){
+    $('shelfN').textContent=items.length;
+    var ul=$('shelfList');
+    ul.textContent='';
+    if(!items.length){
+      ul.appendChild(el('li',null,T.shelfEmpty));
+    }else{
+      items.forEach(function(t){
+        var li=el('li');
+        var sp=el('span',null,t);
+        var btn=el('button',{type:'button'},T.remove);
+        btn.addEventListener('click',function(){toggleShelf(t)});
+        li.appendChild(sp);
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+    }
+    syncSave();
+    try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}
+  }
+  function toggleShelf(t){
+    var idx=items.indexOf(t);
+    if(idx>-1)items.splice(idx,1);else items.push(t);
+    drawShelf();
+  }
+  $('shelfBtn').addEventListener('click',function(){
+    var s=$('shelf');
+    s.hidden=!s.hidden;
+    this.setAttribute('aria-expanded',!s.hidden);
+  });
+
+  // 3. 분야별 보고서 표지 SVG 생성기 (선과 도형으로만 구성)
+  function pubKind(p){
+    if(p.kind)return p.kind;
+    if(p.cat==='히트펌프')return 'hp';
+    if(p.cat==='M&V')return 'mv';
+    if(p.cat==='정책·표준')return 'policy';
+    return 'market';
+  }
+  function coverTheme(kind){
+    if(kind==='hp')return 'dark';
+    if(kind==='mv')return 'soft';
+    if(kind==='policy')return 'light';
+    return 'dark';
+  }
+  function buildCoverArt(kind){
+    var svg=svgEl('svg',{class:'book-art',viewBox:'0 0 240 326',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'});
+    if(kind==='hp'){
+      // 정밀 승온 선도: 얇은 등온 호와 상승 대각선
+      svg.appendChild(svgEl('line',{x1:26,y1:212,x2:214,y2:212,stroke:'#DCE5F3','stroke-width':'0.75','stroke-opacity':'0.25'}));
+      svg.appendChild(svgEl('line',{x1:26,y1:198,x2:214,y2:118,stroke:'#DFA020','stroke-width':'1.6'}));
+      svg.appendChild(svgEl('circle',{cx:172,cy:136,r:56,fill:'none',stroke:'#DCE5F3','stroke-width':'0.8','stroke-opacity':'0.32'}));
+      svg.appendChild(svgEl('circle',{cx:172,cy:136,r:32,fill:'none',stroke:'#DFA020','stroke-width':'1.1','stroke-opacity':'0.75'}));
+      svg.appendChild(svgEl('circle',{cx:172,cy:136,r:4.5,fill:'#DFA020'}));
+      svg.appendChild(svgEl('polygon',{points:'120,164 111,180 129,180',fill:'#DFA020'}));
+    }else if(kind==='mv'){
+      // 계측·검증(M&V) 기준선 대 실측선 절감 면적
+      svg.appendChild(svgEl('line',{x1:26,y1:196,x2:214,y2:196,stroke:'#302E50','stroke-width':'0.7','stroke-opacity':'0.24'}));
+      svg.appendChild(svgEl('line',{x1:26,y1:152,x2:214,y2:152,stroke:'#302E50','stroke-width':'0.7','stroke-opacity':'0.24'}));
+      svg.appendChild(svgEl('line',{x1:26,y1:108,x2:214,y2:108,stroke:'#302E50','stroke-width':'0.7','stroke-opacity':'0.24'}));
+      svg.appendChild(svgEl('polygon',{points:'26,122 108,122 130,168 214,168 214,122',fill:'#DFA020','fill-opacity':'0.28'}));
+      svg.appendChild(svgEl('polyline',{points:'26,122 214,122',fill:'none',stroke:'#302E50','stroke-width':'1.1','stroke-dasharray':'4 4','stroke-opacity':'0.7'}));
+      svg.appendChild(svgEl('polyline',{points:'26,122 108,122 130,168 214,168',fill:'none',stroke:'#302E50','stroke-width':'2'}));
+      svg.appendChild(svgEl('circle',{cx:130,cy:168,r:3.5,fill:'#302E50'}));
+    }else if(kind==='policy'){
+      // 한·일 정책 비교: 두 개의 제도 프레임과 균형선
+      svg.appendChild(svgEl('rect',{x:30,y:96,width:72,height:82,fill:'#DCE5F3','fill-opacity':'0.68'}));
+      svg.appendChild(svgEl('rect',{x:138,y:110,width:72,height:68,fill:'none',stroke:'#302E50','stroke-width':'1.2','stroke-opacity':'0.72'}));
+      svg.appendChild(svgEl('line',{x1:24,y1:194,x2:216,y2:182,stroke:'#302E50','stroke-width':'1.8'}));
+      svg.appendChild(svgEl('polygon',{points:'120,190 112,204 128,204',fill:'#DFA020'}));
+    }else{
+      // 시장 통계: 정제된 세로 비례 눈금과 추세선
+      svg.appendChild(svgEl('line',{x1:26,y1:198,x2:214,y2:198,stroke:'#DCE5F3','stroke-width':'0.75','stroke-opacity':'0.3'}));
+      svg.appendChild(svgEl('rect',{x:38,y:152,width:28,height:46,fill:'#DCE5F3','fill-opacity':'0.28'}));
+      svg.appendChild(svgEl('rect',{x:84,y:134,width:28,height:64,fill:'#DCE5F3','fill-opacity':'0.48'}));
+      svg.appendChild(svgEl('rect',{x:130,y:114,width:28,height:84,fill:'#DCE5F3','fill-opacity':'0.74'}));
+      svg.appendChild(svgEl('rect',{x:176,y:94,width:28,height:104,fill:'#DFA020','fill-opacity':'0.9'}));
+      svg.appendChild(svgEl('line',{x1:38,y1:142,x2:204,y2:84,stroke:'#F5B942','stroke-width':'1.2','stroke-opacity':'0.8'}));
+    }
+    return svg;
+  }
+
+  // 4. 발간물 검색 & 책장 렌더링
+  var pubs=DATA.pubs||[];
+  var qEl=$('q'),listEl=$('pubList'),statusEl=$('pubStatus'),countEl=$('pubCount');
+  var quickBtns=Array.prototype.slice.call(document.querySelectorAll('#quick button'));
+  function norm(s){return (s||'').toLowerCase().replace(/[·\-]/g,' ').trim()}
+
+  function renderPubs(raw){
+    var q=(raw||'').trim(),nq=norm(q),terms=nq?nq.split(/\s+/):[];
+    var rows=pubs.filter(function(p){
+      if(!terms.length)return true;
+      var hay=norm(p.title+' '+p.cat+' '+(p.field||''));
+      return terms.every(function(t){return hay.indexOf(t)>-1});
+    });
+
+    listEl.textContent='';
+    statusEl.hidden=!q;
+    if(q)countEl.textContent=T.searchCount(q,rows.length);
+    quickBtns.forEach(function(b){
+      b.setAttribute('aria-pressed',nq&&norm(b.dataset.q)===nq?'true':'false');
+    });
+
+    if(!rows.length){
+      listEl.appendChild(el('p',{class:'pub-empty'},T.searchEmpty));
+      return;
+    }
+
+    rows.forEach(function(p){
+      var kind=pubKind(p);
+      var theme=coverTheme(kind);
+      var article=el('article',{class:'book'});
+      var link=el('a',{class:'book-link',href:p.href});
+      var cover=el('div',{class:'book-cover'+(theme==='light'?' is-light':theme==='soft'?' is-soft':'')});
+      cover.appendChild(buildCoverArt(kind));
+
+      var overlay=el('div',{class:'book-overlay'});
+      var top=el('div',{class:'book-top'});
+      top.appendChild(el('span',{class:'book-cat'+(theme==='dark'?'':' book-cat-light')},p.cat));
+      if(p.ex)top.appendChild(el('span',{class:'ex'},p.ex));
+      var title=el('b',{class:'book-title'},p.title);
+      overlay.appendChild(top);
+      overlay.appendChild(title);
+      cover.appendChild(overlay);
+      link.appendChild(cover);
+
+      var foot=el('div',{class:'book-foot'});
+      var meta=el('small',{class:'book-meta'},p.meta);
+      var save=el('button',{type:'button',class:'save','data-t':p.title,'aria-pressed':'false'},T.save);
+      foot.appendChild(meta);
+      foot.appendChild(save);
+
+      article.appendChild(link);
+      article.appendChild(foot);
+      listEl.appendChild(article);
+    });
+    syncSave();
+  }
+
+  listEl.addEventListener('click',function(e){
+    var b=e.target.closest('.save');
+    if(b)toggleShelf(b.dataset.t);
+  });
+  $('searchForm').addEventListener('submit',function(e){e.preventDefault();renderPubs(qEl.value)});
+  qEl.addEventListener('input',function(){renderPubs(this.value)});
+  $('pubClear').addEventListener('click',function(){qEl.value='';renderPubs('');qEl.focus()});
+  quickBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var next=norm(qEl.value)===norm(b.dataset.q)?'':b.dataset.q;
+      qEl.value=next;
+      renderPubs(next);
+    });
+  });
+
+  renderPubs('');
+  drawShelf();
+
+  // 5. 시장 데이터 그래프
+  var views=DATA.views;
+  function renderChart(key){
+    var v=views[key],box=$('bars');
+    box.textContent='';
+    $('chartT').textContent=v.t;
+    $('chartN').textContent=v.n;
+    $('srcLink').href=v.src;
+    v.rows.forEach(function(r){
+      var row=el('div',{class:'wbar'});
+      var lbl=el('span',{class:'wbar-label'},r[0]);
+      var track=el('div',{class:'wbar-track'});
+      var fill=el('div',{class:'wbar-fill'});
+      fill.style.width=(r[1]/v.max*100)+'%';
+      track.appendChild(fill);
+      var val=el('span',{class:'wbar-val'},r[2]);
+      row.appendChild(lbl);
+      row.appendChild(track);
+      row.appendChild(val);
+      box.appendChild(row);
+    });
+    box.setAttribute('aria-label',v.t+': '+v.rows.map(function(r){return r[0]+' '+r[2]}).join(', '));
+  }
+  $('view').addEventListener('change',function(){renderChart(this.value)});
+  renderChart('sales');
+
+  // 6. CSV 다운로드
+  $('csvBtn').addEventListener('click',function(){
+    var csv='\ufeff'+DATA.csv.map(function(r){return r.join(',')}).join('\n')+'\n';
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=T.csvFile;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  // 7. 간이 계산기 2종
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+  function fmt(x){return x.toLocaleString(T.locale,{maximumFractionDigits:1})}
+  function setOut(node,parts){
+    node.textContent='';
+    parts.forEach(function(p){
+      if(p.b)node.appendChild(el('b',null,p.b));
+      else node.appendChild(document.createTextNode(p));
+    });
+  }
+  function calcHp(){
+    var q=num('hq'),c=num('hc');
+    if(!(q>=0)||!(c>0)){
+      setOut($('ho'),[T.hpErr]);
+      return;
+    }
+    setOut($('ho'),T.hpOut(fmt(q/c),fmt(q-q/c)));
+  }
+  function calcMv(){
+    var b=num('mb'),a=num('ma'),e=num('me');
+    if(!(b>0)||!(a>=0)){
+      setOut($('mo'),[T.mvErr]);
+      return;
+    }
+    var s=b-a;
+    var parts=T.mvOut(fmt(s),fmt(s/b*100));
+    if(e>0)parts.push(T.mvCarbon(fmt(s*e)));
+    if(s<0)parts.push(T.mvNeg);
+    setOut($('mo'),parts);
+  }
+  ['hq','hc'].forEach(function(id){$(id).addEventListener('input',calcHp)});
+  ['mb','ma','me'].forEach(function(id){$(id).addEventListener('input',calcMv)});
+  calcHp();
+  calcMv();
+
+  // 뉴스레터 폼 기본 제출 방지
+  var nlForm=$('nlForm');
+  if(nlForm)nlForm.addEventListener('submit',function(e){e.preventDefault()});
+
+}
+
+(function(){
+  var app = document.getElementById('app');
+  function mount(lang){
+    var isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'ko';
+    document.title = isEn
+      ? 'SNB · Solution and Balance — Balance Design Concept (EN)'
+      : 'SNB · Solution and Balance — 균형 디자인 시안';
+    var tpl = document.getElementById(isEn ? 'tpl-en' : 'tpl-ko');
+    app.textContent = '';
+    app.appendChild(tpl.content.cloneNode(true));
+    app.querySelectorAll('[data-set-lang]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        mount(this.getAttribute('data-set-lang'));
+        window.scrollTo(0, 0);
+      });
+    });
+    initDesignB();
+  }
+  var startEn = (location.hash === '#en') || (location.search.indexOf('lang=en') > -1);
+  mount(startEn ? 'en' : 'ko');
+})();
+</script>
+</body>
+</html>
