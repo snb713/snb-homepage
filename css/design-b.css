@@ -863,3 +863,12 @@ html[lang="en"] .hero h1{
 .own-row.is-soon:hover{padding-left:0;border-bottom-color:var(--line)}
 .book-link.is-soon:hover .book-cover{transform:none}
 .data-soon{margin:0;max-width:640px;font-size:16px;line-height:1.75;color:var(--ink)}
+
+/* 사업 범위 */
+.work-lead{margin:0 0 34px;max-width:760px;font-size:17px;line-height:1.75;color:var(--ink)}
+.work-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.work-item svg{display:block;width:100%;height:auto;margin-bottom:22px}
+.work-item h3{font-size:22px;line-height:1.35;color:var(--ink);font-weight:700;margin:0 0 10px}
+.work-item h3 span{display:inline-block;margin-left:6px;font-size:13.5px;font-weight:500;color:var(--amber-text)}
+.work-item p{margin:0;font-size:15px;line-height:1.75;color:var(--muted)}
+@media (max-width:860px){.work-list{grid-template-columns:1fr;gap:40px}.work-item svg{max-width:460px}}
