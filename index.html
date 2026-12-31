@@ -3,495 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SNB · Solution and Balance — 균형 디자인 시안</title>
+<title>SNB · Solution and Balance</title>
+<meta name="description" content="에너지 전환, 산업 AI, 디지털 트윈을 다루는 에너지 기술 기관 SNB(Solution and Balance)의 홈페이지입니다.">
+<meta property="og:title" content="SNB · Solution and Balance">
+<meta property="og:description" content="에너지 전환, 산업 AI, 디지털 트윈을 다루는 에너지 기술 기관 SNB(Solution and Balance)의 홈페이지입니다.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/design-b.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-
-<div class="top">
-  <div class="wrap">
-    <a href="#own">첫 보고서를 준비하고 있습니다 →</a>
-    <span class="lang"><a href="index.html" aria-current="page">한국어</a> · <a href="design-b-en.html">English</a></span>
-  </div>
-</div>
-
-<header class="hd">
-  <div class="wrap">
-    <a class="logo" href="#" aria-label="SNB 홈">
-      <img src="img/logo-header-white.svg" alt="SNB Solution and Balance" width="164" height="108">
-    </a>
-    <nav id="nav" aria-label="주 메뉴">
-      <a href="#own">연구·발간물</a>
-      <a href="#data">시장 데이터</a>
-      <a href="#topics">기술·정책</a>
-      <a href="#tools">도구</a>
-      <a href="#news">소식·동향</a>
-      <a href="#about">기관 소개</a>
-    </nav>
-    <div class="hd-r">
-      <button type="button" class="hd-btn hd-search" id="focusSearch" aria-label="발간물 검색으로 이동">검색</button>
-      <button type="button" class="hd-btn hd-shelf" id="shelfBtn" aria-expanded="false" aria-controls="shelf">보관함 <span id="shelfN">0</span></button>
-      <button type="button" class="hd-btn menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">메뉴</button>
-      <div class="shelf-box" id="shelf" hidden>
-        <h3>보관함</h3>
-        <p class="note">담은 자료는 이 기기의 브라우저에만 저장됩니다. 로그인이나 회원 정보가 필요 없습니다.</p>
-        <ul id="shelfList"></ul>
-      </div>
-    </div>
-  </div>
+<header class="hd" id="hd">
+ <a class="logo" href="#main" aria-label="SNB 홈"><svg role="img" aria-label="SNB" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="currentColor"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="currentColor"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg></a>
+ <nav id="nav" aria-label="주 메뉴"><a href="#pubs">연구·발간물</a><a href="#data">시장 데이터</a><a href="#topics">기술·정책</a><a href="#tools">도구</a><a href="#news">소식·동향</a><a href="#about">기관 소개</a></nav>
+ <a class="lang" href="en.html" lang="en" hreflang="en">English</a>
+ <div class="box">
+  <button type="button" id="goFind" aria-label="발간물 검색"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 5 5"/></svg></button>
+  <button type="button" class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+ </div>
 </header>
 
 <main id="main">
-  <!-- 1. Hero: Full-bleed Deep Indigo + Interactive Balance Seesaw -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1 id="heroTitle">에너지 전환을 위한<br>열린 기술 정보</h1>
-        <p class="hero-lead">SNB는 에너지 전환, 산업 AI, 디지털 트윈을 다룹니다. 기술 보고서와 측정·검증(M&amp;V) 자료를 공개하고, 근거에 기반한 에너지 솔루션과 사업 기획을 지원합니다.</p>
-      </div>
+<section class="hero" id="hero" aria-label="소개">
+ <canvas id="scene" role="img" aria-label="히트펌프와 축열조, 공장 건물이 있는 설비 모형. 에너지 흐름, 설비 데이터의 관계, 가상 모델의 세 가지 모습으로 바뀝니다."></canvas>
+ <div class="copy">
+  <h1>설비를 이해하면<br>에너지가 바뀝니다</h1>
+  <p>SNB는 에너지 전환, 산업&nbsp;AI, 디지털&nbsp;트윈을 다루는 에너지 기술 기관입니다.</p>
+ </div>
+ <div class="modes" role="group" aria-label="모형 보기 전환">
+  <button type="button" data-m="0" aria-pressed="true"><i></i>에너지 전환<small>열과 전기의 흐름</small></button>
+  <button type="button" data-m="1" aria-pressed="false"><i></i>산업 AI<small>설비 데이터의 관계</small></button>
+  <button type="button" data-m="2" aria-pressed="false"><i></i>디지털 트윈<small>실제 설비와 가상 모델</small></button>
+  <button type="button" class="pause" id="pause" aria-label="움직임 멈추기"><svg width="20" height="20" fill="currentColor"><path id="pIcon" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+ </div>
+</section>
 
-      <div class="balance-stage" aria-label="히트펌프 COP 균형 예시 시소">
-        <div class="stage-meta">
-          <div class="stage-meta-l">
-            <span class="badge-amber">예시 계산</span>
-            <span class="stage-caption" id="stageCaption">시소를 누르거나 슬라이더를 움직여 효율과 가치의 균형을 확인하세요</span>
-          </div>
-          <div class="mode-switch" role="group" aria-label="시소 보기 전환">
-            <button type="button" id="modeEnergy" data-mode="energy" aria-pressed="true">전기 · 열</button>
-            <button type="button" id="modeValue" data-mode="value" aria-pressed="false">비용 ↓ · 가치 ↑</button>
-          </div>
-        </div>
+<section class="sec say" id="say"><p>에너지 전환, 산업 AI, 디지털 트윈 세 분야를 하나로 잇습니다. 현장 데이터를 이해한 AI가 실제 설비의 운전을 돕는 Physical AI를 지향합니다.</p></section>
 
-        <div class="seesaw-wrap">
-          <svg class="seesaw-svg" id="seesawSvg" viewBox="0 0 880 286" role="img" aria-labelledby="seesawTitle seesawDesc">
-            <title id="seesawTitle">SNB 균형 시소: 전기 1과 열 COP배, 비용 절감과 가치 상승 비교</title>
-            <desc id="seesawDesc">중앙 받침점 위에 놓인 저울대가 성능계수 COP 값에 따라 기울어집니다. 그림을 누르면 전기·열 보기와 비용·가치 보기를 전환합니다.</desc>
-            <line x1="48" y1="266" x2="832" y2="266" stroke="rgba(220,229,243,0.22)" stroke-width="1"/>
-            <line x1="440" y1="266" x2="440" y2="276" stroke="#DFA020" stroke-width="1.5"/>
-            <line x1="160" y1="262" x2="160" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
-            <line x1="300" y1="264" x2="300" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
-            <line x1="580" y1="264" x2="580" y2="268" stroke="rgba(220,229,243,0.18)" stroke-width="1"/>
-            <line x1="720" y1="262" x2="720" y2="270" stroke="rgba(220,229,243,0.25)" stroke-width="1"/>
-            <line x1="88" y1="204" x2="792" y2="204" stroke="rgba(220,229,243,0.14)" stroke-width="1" stroke-dasharray="3 6"/>
+<section class="sec work" id="work" aria-label="사업 범위"><h2 class="sr">사업 범위</h2><ul id="workList"></ul></section>
 
-            <g id="seesawBeam" class="seesaw-beam">
-              <rect x="88" y="201" width="704" height="5" fill="#FFFFFF"/>
-              <circle cx="88" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
-              <circle cx="792" cy="203.5" r="4.5" fill="#302E50" stroke="#FFFFFF" stroke-width="2"/>
+<section class="sec pubs" id="pubs">
+ <div class="top"><h2>연구·발간물</h2><button type="button" class="btn" id="shelfBtn" aria-expanded="false" aria-controls="shelf">보관함&nbsp;<span id="shelfN">0</span></button></div>
+ <div class="shelf" id="shelf" hidden><p>담은 자료는 이 기기의 브라우저에만 저장됩니다.</p><ul id="shelfList"></ul></div>
+ <form class="find" id="searchForm" role="search"><label class="sr" for="q">발간물 검색</label><input id="q" type="search" placeholder="히트펌프, M&amp;V, 정책으로 찾아보세요" autocomplete="off"><button type="submit">검색</button></form>
+ <div class="exp">
+  <div class="tabs" id="tabs" role="group" aria-label="분야"></div>
+  <div><p class="sr" id="pubStatus" aria-live="polite"></p><div class="tiles" id="pubList"></div></div>
+ </div>
+</section>
 
-              <!-- Left Weight: 전기 1 / 비용 ↓ -->
-              <g transform="translate(124, 0)">
-                <g id="leftGraphic"></g>
-                <text id="svgLeftSub" x="62" y="166" text-anchor="middle" fill="rgba(220,229,243,0.72)" font-family="Noto Sans KR, sans-serif" font-size="13.5" font-weight="400">전기 입력</text>
-                <text id="svgLeftVal" x="62" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Noto Sans KR, sans-serif" font-size="34" font-weight="600">전기 1</text>
-              </g>
+<section class="sec data" id="data"><h2>시장 데이터를<br>준비하고 있습니다</h2><p>국내외 히트펌프 시장 통계를 정리하는 중입니다. 출처와 이용 범위를 확인한 자료부터 이곳에 공개합니다.</p></section>
 
-              <!-- Right Weight: 열 COP배 / 가치 ↑ -->
-              <g transform="translate(560, 0)">
-                <g id="heatBlocks"></g>
-                <text id="svgHeatSub" x="98" y="120" text-anchor="middle" fill="rgba(220,229,243,0.76)" font-family="Noto Sans KR, sans-serif" font-size="13.5" font-weight="400">전기 1 + 주변 열 2.5</text>
-                <text id="svgHeatVal" x="98" y="96" text-anchor="middle" fill="#F5B942" font-family="Outfit, Noto Sans KR, sans-serif" font-size="34" font-weight="600">열 3.5배</text>
-              </g>
-            </g>
+<section class="sec topics" id="topics"><h2>기술·정책</h2><dl>
+ <div><dt>기술 정보</dt><dd>히트펌프 원리, 방식별 특징, 설계·운영 가이드</dd></div>
+ <div><dt>정책·표준</dt><dd>국내외 에너지 정책, 인증·표준, 지원 제도 정리</dd></div>
+ <div><dt>탄소·에너지 절감</dt><dd>측정·검증(M&amp;V) 방법과 절감량 산정 사례</dd></div>
+ <div><dt>연구·기술 분석</dt><dd>기술·시장·정책 분야의 발간물</dd></div>
+</dl></section>
 
-            <polygon points="440,210 408,266 472,266" fill="#DFA020"/>
-            <circle cx="440" cy="203.5" r="4" fill="#302E50" stroke="#DFA020" stroke-width="2"/>
-          </svg>
-        </div>
+<section class="sec tools" id="tools">
+ <h2>직접 계산해 보세요</h2><p class="lead">입력값은 서버에 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+ <div class="seg" role="group" aria-label="계산기 선택"><button type="button" data-c="cHp" aria-pressed="true">히트펌프 전력</button><button type="button" data-c="cMv" aria-pressed="false">절감량과 탄소</button></div>
+ <div class="calc" id="cHp"><div>
+   <label>필요 열량 (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
+   <label>COP (성능계수)<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label></div>
+  <div class="res"><output id="ho" for="hq hc"></output><div class="bar" id="hb" aria-hidden="true"><i></i><i></i></div><div class="key" id="hk"></div></div></div>
+ <div class="calc" id="cMv" hidden><div>
+   <label>조정 기준값 (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
+   <label>실측값 (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
+   <label>배출계수 (kgCO₂/kWh, 선택)<input id="me" type="number" min="0" step="any" placeholder="적용할 계수" inputmode="decimal"></label></div>
+  <div class="res"><output id="mo" for="mb ma me"></output><div class="bar" id="mbx" aria-hidden="true"><i></i><i></i></div><div class="key" id="mk"></div></div></div>
+ <p class="fine">처음 값은 예시입니다. 간이 계산이며 실제 설계·검증을 대신하지 않습니다.</p>
+</section>
 
-        <div class="cop-panel">
-          <div class="cop-readout" aria-live="polite">
-            <div class="cop-pair">
-              <span class="cop-k" id="leftK">전기</span>
-              <strong class="cop-v" id="leftV">1</strong>
-            </div>
-            <span class="cop-arrow" aria-hidden="true">→</span>
-            <div class="cop-pair cop-pair-amber">
-              <span class="cop-k" id="rightK">열</span>
-              <strong class="cop-v" id="copMult">3.5배</strong>
-            </div>
-            <div class="cop-extra" id="copExtra">
-              <span>주변에서 얻는 열 <b id="copAmb">2.5</b></span>
-            </div>
-          </div>
+<section class="sec news" id="news"><h2>소식·동향</h2><ul>
+ <li><a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>2026년 히트펌프 산업의 여덟 가지 변화<span aria-hidden="true">↗</span></a></li>
+ <li><a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>제지 공장의 폐열을 공정용 증기로 회수한 사례<span aria-hidden="true">↗</span></a></li>
+</ul><p class="lead">SNB 행사와 공지는 정해지는 대로 이곳에 올립니다.</p></section>
 
-          <div class="cop-control">
-            <div class="cop-control-h">
-              <label for="heroCop">COP (성능계수) 조절</label>
-              <output id="heroCopVal" for="heroCop">COP 3.5</output>
-            </div>
-            <input id="heroCop" type="range" min="1.0" max="6.0" step="0.1" value="3.5" aria-describedby="heroCopHint">
-            <div class="cop-ticks" id="heroCopHint">
-              <span>1.0 (전기 저항 가열)</span>
-              <span>3.5 (기본 예시)</span>
-              <span>6.0 (고효율 운전)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Search Band Straddling Hero Bottom Edge -->
-  <div class="search-bridge">
-    <div class="wrap">
-      <div class="search-band" role="region" aria-label="발간물 검색">
-        <form class="search-form" id="searchForm" role="search">
-          <label class="sr" for="q">발간물 검색</label>
-          <input id="q" type="search" placeholder="발간물 검색: 예) 히트펌프, M&amp;V, 정책">
-          <button class="btn-solid" type="submit">검색</button>
-        </form>
-        <div class="quick-bar">
-          <span class="quick-label">빠른 분야</span>
-          <div class="quick" id="quick">
-            <button type="button" data-q="히트펌프" aria-pressed="false">히트펌프</button>
-            <button type="button" data-q="M&amp;V" aria-pressed="false">M&amp;V</button>
-            <button type="button" data-q="정책·표준" aria-pressed="false">정책·표준</button>
-            <button type="button" data-q="시장 통계" aria-pressed="false">시장 통계</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 사업 범위 -->
-  <section class="sec sec-work" id="work" aria-labelledby="workTitle">
-    <div class="wrap">
-      <div class="sec-bar">
-        <h2 id="workTitle">사업 범위</h2>
-      </div>
-      <p class="work-lead">에너지 전환, 산업 AI, 디지털 트윈 세 분야를 하나로 잇습니다. 현장 데이터를 이해한 AI가 실제 설비의 운전을 돕는 Physical AI를 지향합니다.</p>
-      <ul class="work-list">
-        <li class="work-item">
-          <svg viewBox="0 0 400 240" fill="none" aria-hidden="true"><rect width="400" height="240" fill="#DCE5F3"/><path d="M24 196H376" stroke="#302E50" stroke-width="2.4"/><path d="M28 104q12-9 24 0t24 0t24 0" stroke="#DFA020" stroke-width="2.6"/><path d="M101 101L108 107L101 113" stroke="#DFA020" stroke-width="2.4"/><path d="M28 134q12-9 24 0t24 0t24 0" stroke="#DFA020" stroke-width="2.6"/><path d="M101 131L108 137L101 143" stroke="#DFA020" stroke-width="2.4"/><path d="M28 164q12-9 24 0t24 0t24 0" stroke="#DFA020" stroke-width="2.6"/><path d="M101 161L108 167L101 173" stroke="#DFA020" stroke-width="2.4"/><rect x="124" y="92" width="96" height="100" fill="#FFFFFF" stroke="#302E50" stroke-width="2.6"/><circle cx="172" cy="136" r="29" stroke="#302E50" stroke-width="2.4"/><path d="M172 136c4.3-16.0 17.4-20.3 18.0-10.1s-10.1 10.1-18.0 10.1z" fill="#302E50" transform="rotate(0 172 136)"/><path d="M172 136c4.3-16.0 17.4-20.3 18.0-10.1s-10.1 10.1-18.0 10.1z" fill="#302E50" transform="rotate(120 172 136)"/><path d="M172 136c4.3-16.0 17.4-20.3 18.0-10.1s-10.1 10.1-18.0 10.1z" fill="#302E50" transform="rotate(240 172 136)"/><circle cx="172" cy="136" r="3.2" fill="#302E50"/><path d="M136 180H208M134 196V192M210 196V192" stroke="#302E50" stroke-width="2.4"/><path d="M220 118H262" stroke="#DFA020" stroke-width="7"/><path d="M262 172H220" stroke="#302E50" stroke-width="3" stroke-dasharray="6 5"/><path d="M262 196V96L296 74V96L330 74V96L364 74V196Z" fill="#302E50"/><g fill="#DFA020"><rect x="276" y="114" width="18" height="18"/><rect x="304" y="114" width="18" height="18"/><rect x="332" y="114" width="18" height="18"/></g><g fill="#FFFFFF" fill-opacity=".28"><rect x="276" y="146" width="18" height="18"/><rect x="332" y="146" width="18" height="18"/></g><rect x="303" y="150" width="20" height="46" fill="#DCE5F3"/><circle cx="60" cy="54" r="15" fill="#DFA020"/><path d="M60 28V20M60 88V80M34 54H26M94 54H86M41.600 35.600L36 30M78.400 35.600L84 30" stroke="#DFA020" stroke-width="2.6"/></svg>
-          <h3>에너지 전환</h3>
-          <p>고효율 설비 도입을 검토하고, 절감량 산정과 측정·검증(M&amp;V)을 수행합니다. 기술 보고서와 통계를 정리해 공개합니다.</p>
-        </li>
-        <li class="work-item">
-          <svg viewBox="0 0 400 240" fill="none" aria-hidden="true"><rect width="400" height="240" fill="#302E50"/><path d="M38 68 92 120 38 172M92 44 38 68M92 44V196L38 172" stroke="#DCE5F3" stroke-opacity=".55" stroke-width="1.8"/><rect x="29" y="59" width="18" height="18" fill="#302E50" stroke="#DCE5F3" stroke-width="2.2"/><rect x="29" y="163" width="18" height="18" fill="#302E50" stroke="#DCE5F3" stroke-width="2.2"/><rect x="83" y="35" width="18" height="18" fill="#302E50" stroke="#DCE5F3" stroke-width="2.2"/><rect x="83" y="187" width="18" height="18" fill="#302E50" stroke="#DCE5F3" stroke-width="2.2"/><rect x="80" y="108" width="24" height="24" fill="#DFA020"/><path d="M104 120L154 72M104 120L154 120M104 120L154 168M154 72L202 48M154 72L202 96M154 72L202 144M154 72L202 192M154 120L202 48M154 120L202 96M154 120L202 144M154 120L202 192M154 168L202 48M154 168L202 96M154 168L202 144M154 168L202 192M202 48L246 120M202 96L246 120M202 144L246 120M202 192L246 120" stroke="#DCE5F3" stroke-opacity=".34" stroke-width="1.3"/><circle cx="154" cy="72" r="7" fill="#DCE5F3"/><circle cx="154" cy="120" r="7" fill="#DCE5F3"/><circle cx="154" cy="168" r="7" fill="#DCE5F3"/><circle cx="202" cy="48" r="7" fill="#DCE5F3"/><circle cx="202" cy="96" r="7" fill="#DCE5F3"/><circle cx="202" cy="144" r="7" fill="#DCE5F3"/><circle cx="202" cy="192" r="7" fill="#DCE5F3"/><circle cx="246" cy="120" r="10" fill="#DFA020"/><path d="M278 60V180H380" stroke="#DCE5F3" stroke-opacity=".6" stroke-width="2"/><path d="M278 150C292 150 296 116 310 116S326 142 338 132" stroke="#FFFFFF" stroke-width="3"/><path d="M338 132C352 120 356 92 376 86" stroke="#DFA020" stroke-width="3" stroke-dasharray="6 5"/><circle cx="310" cy="116" r="9" stroke="#DFA020" stroke-width="2.4"/><circle cx="310" cy="116" r="3.5" fill="#DFA020"/><path d="M256 120H270" stroke="#DCE5F3" stroke-opacity=".6" stroke-width="2"/></svg>
-          <h3>산업 AI <span>온톨로지 · 딥러닝</span></h3>
-          <p>설비 데이터의 의미와 관계를 온톨로지로 정리하고, 딥러닝을 부하 예측과 이상 진단, 운전 최적화에 적용합니다.</p>
-        </li>
-        <li class="work-item">
-          <svg viewBox="0 0 400 240" fill="none" aria-hidden="true"><rect width="400" height="240" fill="#F1F4F9"/><path d="M222 20V212H384V20Z" fill="#FFFFFF"/><path d="M222 52H384M222 84H384M222 116H384M222 148H384M222 180H384M254 20V212M286 20V212M318 20V212M350 20V212" stroke="#DCE5F3" stroke-width="1"/><g transform="translate(20 0)" stroke="#302E50" stroke-width="2.6"><path d="M14 76a26 10 0 0 1 52 0V172a26 10 0 0 1-52 0Z" fill="#FFFFFF"/><path d="M14 76a26 10 0 0 0 52 0"/><path d="M66 100H104V140M66 160H84"/><rect x="84" y="140" width="42" height="36" fill="#FFFFFF"/><circle cx="105" cy="158" r="11"/></g><g transform="translate(20 0)"><path d="M15.500 126H64.500V172a24.500 9 0 0 1-49 0Z" fill="#302E50"/><circle cx="105" cy="158" r="4" fill="#302E50"/></g><g transform="translate(236 0)" stroke="#DFA020" stroke-width="2.6" stroke-dasharray="5 4"><path d="M14 76a26 10 0 0 1 52 0V172a26 10 0 0 1-52 0Z" fill="none"/><path d="M14 76a26 10 0 0 0 52 0"/><path d="M66 100H104V140M66 160H84"/><rect x="84" y="140" width="42" height="36" fill="none"/><circle cx="105" cy="158" r="11"/></g><g transform="translate(236 0)"><path d="M15.500 126H64.500V172a24.500 9 0 0 1-49 0Z" fill="rgba(245,185,66,.34)"/><circle cx="105" cy="158" r="4" fill="#DFA020"/></g><path d="M20 190H160" stroke="#302E50" stroke-width="2.4"/><path d="M160 96H208M208 124H160" stroke="#302E50" stroke-width="2.4"/><path d="M203 90L210 96L203 102" stroke="#302E50" stroke-width="2.4"/><path d="M167 118L160 124L167 130" stroke="#302E50" stroke-width="2.4"/></svg>
-          <h3>디지털 트윈</h3>
-          <p>설비를 가상 모델로 옮겨 도입 효과를 미리 계산하고, 실제 운전 결과와 비교합니다.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 3. Publications Bookshelf + SNB Research -->
-  <section class="sec sec-pubs" id="pubs" aria-labelledby="pubsTitle">
-    <div class="wrap">
-      <div class="sec-bar">
-        <h2 id="pubsTitle">발간물</h2>
-        <div class="sec-bar-r">
-          <div class="pubs-s" id="pubStatus" hidden>
-            <span id="pubCount"></span>
-            <button type="button" class="pub-clear" id="pubClear">초기화</button>
-          </div>
-          <a class="more-link" href="#own">전체 보기 →</a>
-        </div>
-      </div>
-
-      <div class="bookshelf" id="pubList" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec sec-own" id="own" aria-labelledby="ownTitle">
-    <div class="wrap">
-      <div class="sec-bar">
-        <h2 id="ownTitle">SNB가 직접 분석한 자료</h2>
-      </div>
-
-      <!-- 실제 보고서가 나오면 이 자리에 제목, 발간일, 요약과 링크를 넣는다 -->
-      <div class="own-spread">
-        <article class="own-feature">
-          <div class="own-meta">
-            <span class="tag-amber">M&amp;V</span>
-            <span class="ex">준비 중</span>
-          </div>
-          <h3>첫 보고서를 준비하고 있습니다</h3>
-          <p>어떤 설비를 어떤 기간 동안 측정했는지, 기준값 대비 절감량이 얼마인지, 측정 방법과 한계는 무엇인지 함께 정리해 공개하겠습니다.</p>
-        </article>
-
-        <div class="own-index">
-          <div class="own-row is-soon">
-            <span class="own-row-meta"><span class="tag-line">히트펌프</span><span class="ex">준비 중</span></span>
-            <h3>산업용 히트펌프 적용 사례와 운전 성능</h3>
-          </div>
-          <div class="own-row is-soon">
-            <span class="own-row-meta"><span class="tag-line">정책·표준</span><span class="ex">준비 중</span></span>
-            <h3>국내외 에너지 정책과 표준 비교</h3>
-          </div>
-          <div class="own-row is-soon">
-            <span class="own-row-meta"><span class="tag-line">국내 통계</span><span class="ex">준비 중</span></span>
-            <h3>국내 히트펌프 보급 현황</h3>
-          </div>
-        </div>
-      </div>
-
-      <div class="principles">
-        <div class="principle">
-          <strong>출처를 밝힙니다</strong>
-          <p>모든 수치에 출처와 기준 연도, 조사 범위를 함께 적습니다.</p>
-        </div>
-        <div class="principle">
-          <strong>방법을 공개합니다</strong>
-          <p>측정·산정 방법과 한계를 보고서마다 설명합니다.</p>
-        </div>
-        <div class="principle">
-          <strong>예시는 예시라고 씁니다</strong>
-          <p>아직 확정되지 않은 자료에는 표시를 붙입니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Diagonal Cut #1: White -> Soft Blue -->
-  <div class="diag-cut diag-to-soft" aria-hidden="true">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#DCE5F3"/></svg>
-  </div>
-
-  <!-- 4. Market Data -->
-  <section class="sec sec-data" id="data" aria-labelledby="dataTitle">
-    <div class="wrap">
-      <div class="sec-bar sec-bar-data">
-        <h2 id="dataTitle">시장 데이터</h2>
-        <span class="soon">준비 중</span>
-      </div>
-      <p class="data-soon">국내외 히트펌프 시장 통계를 준비하고 있습니다. 출처와 이용 범위를 확인한 자료부터 이곳에 공개합니다.</p>
-    </div>
-  </section>
-
-  <!-- 5. Topics: Asymmetric Numbered Index (Not a card grid) -->
-  <section class="sec sec-topics" id="topics" aria-labelledby="topicsTitle">
-    <div class="wrap topics-layout">
-      <div class="topics-head">
-        <h2 id="topicsTitle">분야별<br>기술 정보</h2>
-        <p>기술 원리부터 정책·표준, 측정·검증과 전체 연구 자료까지 주제별로 정리합니다.</p>
-      </div>
-      <ol class="topic-list">
-        <li>
-          <a href="#">
-            <span class="topic-no">01</span>
-            <span class="topic-name">기술 정보</span>
-            <span class="topic-desc">히트펌프 원리, 방식별 특징, 설계·운영 가이드</span>
-            <span class="topic-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <span class="topic-no">02</span>
-            <span class="topic-name">정책·표준</span>
-            <span class="topic-desc">국내외 에너지 정책, 인증·표준, 지원 제도 정리</span>
-            <span class="topic-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <span class="topic-no">03</span>
-            <span class="topic-name">탄소·에너지 절감</span>
-            <span class="topic-desc">측정·검증(M&amp;V) 방법과 절감량 산정 사례</span>
-            <span class="topic-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <span class="topic-no">04</span>
-            <span class="topic-name">연구·기술 분석</span>
-            <span class="topic-desc">기술·시장·정책 분야의 전체 발간물</span>
-            <span class="topic-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Diagonal Cut #2: White -> Bold Full-Bleed Amber Turning Point -->
-  <div class="diag-cut diag-to-amber" aria-hidden="true">
-    <svg viewBox="0 0 1440 64" preserveAspectRatio="none"><polygon points="0,0 1440,64 0,64" fill="#F5B942"/></svg>
-  </div>
-
-  <!-- 6. Tools: Full-Bleed Amber Mid-Page Turning Point -->
-  <section class="sec sec-tools" id="tools" aria-labelledby="toolsTitle">
-    <div class="wrap">
-      <div class="tools-head">
-        <h2 id="toolsTitle">직접 계산하고 검토하는 도구</h2>
-        <p>운전 조건을 바꿔 전력 사용량과 절감 효과를 확인하세요. 입력값은 서버에 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
-      </div>
-
-      <div class="workbench">
-        <div class="bench-col">
-          <h3>히트펌프 간이 계산기</h3>
-          <p class="bench-sub">필요한 열량과 COP로 전력 사용량을 계산합니다.</p>
-          <div class="bench-fields">
-            <label>필요 열량 (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
-            <label>COP<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label>
-          </div>
-          <output class="bench-out" id="ho" aria-live="polite"></output>
-        </div>
-
-        <div class="bench-col">
-          <h3>에너지·탄소 절감량 계산기</h3>
-          <p class="bench-sub">조정 기준값과 실측값을 비교합니다. 배출계수는 직접 입력합니다.</p>
-          <div class="bench-fields">
-            <label>조정 기준값 (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
-            <label>실측값 (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
-            <label class="field-full">배출계수 (kgCO₂/kWh, 선택)<input id="me" type="number" min="0" step="any" placeholder="적용할 계수를 입력하세요" inputmode="decimal"></label>
-          </div>
-          <output class="bench-out" id="mo" aria-live="polite"></output>
-        </div>
-      </div>
-
-      <p class="tools-note">간이 계산이며 실제 설계·검증을 대신하지 않습니다. 히트펌프 플랫폼 전체 기능은 [플랫폼 주소]에서 체험할 수 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- 7. News: Editorial Column Split -->
-  <section class="sec sec-news" id="news" aria-labelledby="newsTitle">
-    <div class="wrap">
-      <div class="sec-bar">
-        <h2 id="newsTitle">소식·동향</h2>
-        <a class="more-link" href="#">전체 보기 →</a>
-      </div>
-
-      <div class="news-split">
-        <div class="news-local">
-          <h3>SNB 소식</h3>
-          <div class="news-rows">
-            <a href="#">
-              <span class="news-date">행사 · [날짜]</span>
-              <span class="news-title">[행사명: 예) snb 에너지 인사이트 포럼]</span>
-              <span class="news-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="#">
-              <span class="news-date">공지 · [날짜]</span>
-              <span class="news-title">[공지 제목]</span>
-              <span class="news-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="news-global">
-          <h3>해외 동향</h3>
-          <div class="news-rows">
-            <a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener">
-              <span class="news-date">EHPA · 2026.12.17</span>
-              <span class="news-title">2026년 히트펌프 산업의 여덟 가지 변화</span>
-              <span class="news-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener">
-              <span class="news-date">EHPA · 2026.12.17</span>
-              <span class="news-title">제지 공장의 폐열을 공정용 증기로 회수한 사례</span>
-              <span class="news-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Access Ledger + Deep Indigo Newsletter Strip -->
-  <section class="sec sec-access" id="access" aria-labelledby="accessTitle">
-    <div class="wrap">
-      <div class="access-grid">
-        <div class="access-head">
-          <h2 id="accessTitle">자료 이용 안내</h2>
-          <p>공개 자료는 가입 없이 바로 열람하고 내려받을 수 있습니다.</p>
-        </div>
-
-        <dl class="access-ledger">
-          <div class="ledger-row">
-            <dt>무료 이용</dt>
-            <dd>간이 계산기를 가입 없이 이용할 수 있습니다. 보고서 요약과 시장 통계도 공개되는 대로 가입 없이 볼 수 있습니다.</dd>
-          </div>
-          <div class="ledger-row">
-            <dt>프로 <span class="soon">준비 중</span></dt>
-            <dd>보고서 원문과 통계 원자료, 상세 분석 도구를 제공할 예정입니다.</dd>
-          </div>
-          <div class="ledger-row">
-            <dt>기관·기업 <span class="soon">준비 중</span></dt>
-            <dd>팀 계정과 맞춤 분석, 사업 기획 상담을 준비하고 있습니다.</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="nl-strip">
-        <div>
-          <h3>새 자료 소식 받기</h3>
-          <p>새 보고서와 통계가 나오면 월 1회 메일로 알려 드립니다.</p>
-        </div>
-        <form id="nlForm" novalidate>
-          <label class="sr" for="nl">이메일</label>
-          <input id="nl" type="email" placeholder="이메일 주소">
-          <button class="btn-amber" type="submit">구독</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. About: Editorial Manifesto -->
-  <section class="sec sec-about" id="about" aria-labelledby="aboutTitle">
-    <div class="wrap about-layout">
-      <div class="about-title">
-        <h2 id="aboutTitle">해법과 균형을 찾는<br>에너지 기술 기관</h2>
-        <div class="fulcrum-rule" aria-hidden="true">
-          <span class="fulcrum-line"></span>
-          <span class="fulcrum-tri"></span>
-        </div>
-      </div>
-      <div class="about-body">
-        <p>SNB(Solution and Balance)는 에너지 전환, 산업 AI, 디지털 트윈 분야의 기술 정보를 공유하고 현장의 기술 검토와 사업 기획을 지원합니다. [설립 목적과 운영 주체 2~3줄]</p>
-        <p>[협력 기관 또는 참여 전문가 소개]</p>
-        <a class="more-link" href="#">기관 소개 자세히 →</a>
-      </div>
-    </div>
-  </section>
+<section class="sec about" id="about"><h2>해법과 균형을 찾는<br>에너지 기술 기관</h2><div class="b">
+ <p>SNB(Solution and Balance)는 에너지 전환, 산업 AI, 디지털 트윈 분야의 기술 정보를 공유하고 현장의 기술 검토와 사업 기획을 지원합니다.</p>
+ <dl>
+  <div><dt>무료 이용</dt><dd>간이 계산기를 가입 없이 이용할 수 있습니다. 보고서 요약과 시장 통계도 공개되는 대로 가입 없이 볼 수 있습니다.</dd></div>
+  <div><dt>프로<small>준비 중</small></dt><dd>보고서 원문과 통계 원자료, 상세 분석 도구를 제공할 예정입니다.</dd></div>
+  <div><dt>기관·기업<small>준비 중</small></dt><dd>팀 계정과 맞춤 분석, 사업 기획 상담을 준비하고 있습니다.</dd></div>
+ </dl></div></section>
 </main>
 
-<footer class="ft">
-  <div class="wrap ft-grid">
-    <div class="ft-brand">
-      <img src="img/logo-footer-e2.svg" alt="SNB Solution and Balance" width="128" height="88">
-      <p>[주소]<br>[대표 전화] · [대표 이메일]</p>
-    </div>
-    <div>
-      <strong>기관</strong>
-      <a href="#about">기관 소개</a>
-      <a href="#work">사업 범위</a>
-      <a href="#">사람들</a>
-      <a href="#">오시는 길</a>
-    </div>
-    <div>
-      <strong>자료</strong>
-      <a href="#own">발간물</a>
-      <a href="#data">시장 데이터</a>
-      <a href="#topics">기술·정책</a>
-    </div>
-    <div>
-      <strong>이용</strong>
-      <a href="#tools">도구</a>
-      <a href="#access">자료 이용 안내</a>
-      <a href="#">협력 문의</a>
-    </div>
-  </div>
-  <div class="ft-copy">
-    <div class="wrap">
-      <span>© SNB · Solution and Balance</span>
-      <a href="#">개인정보처리방침</a>
-      <a href="#">이용약관</a>
-      <a class="ft-top" href="#">맨 위로 ↑</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="f"><svg role="img" aria-label="SNB" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="currentColor"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="currentColor"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg><nav aria-label="바닥글 메뉴"><a href="#work">사업 범위</a><a href="#tools">도구</a><a href="#pubs">연구·발간물</a><a href="#news">소식·동향</a><a href="#data">시장 데이터</a><a href="#about">기관 소개</a></nav></div>
+<div class="c"><span>© SNB · Solution and Balance</span><a href="#main">맨 위로</a></div></footer>
 
-<script src="js/data.js"></script>
-<script src="js/design-b.js"></script>
+<script src="js/pubs.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

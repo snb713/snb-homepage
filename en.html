@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNB · Solution and Balance</title>
+<meta name="description" content="SNB (Solution and Balance) is an energy technology institute working in energy transition, industrial AI and digital twins.">
+<meta property="og:title" content="SNB · Solution and Balance">
+<meta property="og:description" content="SNB (Solution and Balance) is an energy technology institute working in energy transition, industrial AI and digital twins.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ko" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="hd">
+ <a class="logo" href="#main" aria-label="SNB home"><svg role="img" aria-label="SNB" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="currentColor"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="currentColor"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg></a>
+ <nav id="nav" aria-label="Main menu"><a href="#pubs">Publications</a><a href="#data">Market data</a><a href="#topics">Technology &amp; policy</a><a href="#tools">Tools</a><a href="#news">News</a><a href="#about">About</a></nav>
+ <a class="lang" href="index.html" lang="ko" hreflang="ko">한국어</a>
+ <div class="box">
+  <button type="button" id="goFind" aria-label="Search publications"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 5 5"/></svg></button>
+  <button type="button" class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-label="Introduction">
+ <canvas id="scene" role="img" aria-label="A model plant with a heat pump, thermal storage and a factory building. It switches between energy flow, equipment data relationships and a virtual model."></canvas>
+ <div class="copy">
+  <h1>Understand the plant.<br>Change its energy.</h1>
+  <p>SNB is an energy technology institute working in energy transition, industrial&nbsp;AI and digital&nbsp;twins.</p>
+ </div>
+ <div class="modes" role="group" aria-label="Switch model view">
+  <button type="button" data-m="0" aria-pressed="true"><i></i>Energy transition<small>Heat and power flows</small></button>
+  <button type="button" data-m="1" aria-pressed="false"><i></i>Industrial AI<small>How equipment data connects</small></button>
+  <button type="button" data-m="2" aria-pressed="false"><i></i>Digital twin<small>Real plant and virtual model</small></button>
+  <button type="button" class="pause" id="pause" aria-label="Pause motion"><svg width="20" height="20" fill="currentColor"><path id="pIcon" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+ </div>
+</section>
+
+<section class="sec say" id="say"><p>We connect three fields: energy transition, industrial AI and digital twins. Our aim is Physical AI, where AI that understands site data helps run real equipment.</p></section>
+
+<section class="sec work" id="work" aria-label="What we do"><h2 class="sr">What we do</h2><ul id="workList"></ul></section>
+
+<section class="sec pubs" id="pubs">
+ <div class="top"><h2>Publications</h2><button type="button" class="btn" id="shelfBtn" aria-expanded="false" aria-controls="shelf">Saved&nbsp;<span id="shelfN">0</span></button></div>
+ <div class="shelf" id="shelf" hidden><p>Saved items are stored only in this browser.</p><ul id="shelfList"></ul></div>
+ <form class="find" id="searchForm" role="search"><label class="sr" for="q">Search publications</label><input id="q" type="search" placeholder="Try heat pump, M&amp;V or policy" autocomplete="off"><button type="submit">Search</button></form>
+ <div class="exp">
+  <div class="tabs" id="tabs" role="group" aria-label="Field"></div>
+  <div><p class="sr" id="pubStatus" aria-live="polite"></p><div class="tiles" id="pubList"></div></div>
+ </div>
+</section>
+
+<section class="sec data" id="data"><h2>Market data is<br>in preparation</h2><p>We are compiling heat pump market statistics for Korea and abroad. Data will be published here once its source and terms of use have been confirmed.</p></section>
+
+<section class="sec topics" id="topics"><h2>Technology &amp; policy</h2><dl>
+ <div><dt>Technical information</dt><dd>Heat pump principles, system types, and design and operation guides</dd></div>
+ <div><dt>Policy and standards</dt><dd>Energy policy, certification, standards and support schemes in Korea and abroad</dd></div>
+ <div><dt>Carbon and energy savings</dt><dd>Measurement &amp; verification (M&amp;V) methods and savings examples</dd></div>
+ <div><dt>Research and analysis</dt><dd>Publications on technology, markets and policy</dd></div>
+</dl></section>
+
+<section class="sec tools" id="tools">
+ <h2>Run the numbers</h2><p class="lead">Inputs stay in your browser and are never sent to a server.</p>
+ <div class="seg" role="group" aria-label="Choose a calculator"><button type="button" data-c="cHp" aria-pressed="true">Heat pump electricity</button><button type="button" data-c="cMv" aria-pressed="false">Savings and carbon</button></div>
+ <div class="calc" id="cHp"><div>
+   <label>Heat demand (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
+   <label>COP (coefficient of performance)<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label></div>
+  <div class="res"><output id="ho" for="hq hc"></output><div class="bar" id="hb" aria-hidden="true"><i></i><i></i></div><div class="key" id="hk"></div></div></div>
+ <div class="calc" id="cMv" hidden><div>
+   <label>Adjusted baseline (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
+   <label>Measured use (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
+   <label>Emission factor (kgCO₂/kWh, optional)<input id="me" type="number" min="0" step="any" placeholder="Your factor" inputmode="decimal"></label></div>
+  <div class="res"><output id="mo" for="mb ma me"></output><div class="bar" id="mbx" aria-hidden="true"><i></i><i></i></div><div class="key" id="mk"></div></div></div>
+ <p class="fine">Starting values are examples. Simplified estimates only; not a substitute for detailed design or formal verification.</p>
+</section>
+
+<section class="sec news" id="news"><h2>News</h2><ul>
+ <li><a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>Eight things that mattered for heat pumps in 2026<span aria-hidden="true">↗</span></a></li>
+ <li><a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>Paper mill makes process steam from its own waste heat<span aria-hidden="true">↗</span></a></li>
+</ul><p class="lead">SNB events and notices will be posted here once confirmed.</p></section>
+
+<section class="sec about" id="about"><h2>An energy technology institute for solutions and balance</h2><div class="b">
+ <p>SNB (Solution and Balance) shares technical knowledge in energy transition, industrial AI and digital twins, and supports technical review and project planning in the field.</p>
+ <dl>
+  <div><dt>Free</dt><dd>Quick calculators with no sign-up required. Report summaries and market statistics will also be open without sign-up once published.</dd></div>
+  <div><dt>Pro<small>In preparation</small></dt><dd>Full technical reports, raw statistical datasets and advanced analysis tools.</dd></div>
+  <div><dt>Organizations<small>In preparation</small></dt><dd>Team access, tailored technical analysis and project planning consultations.</dd></div>
+ </dl></div></section>
+</main>
+
+<footer><div class="f"><svg role="img" aria-label="SNB" xmlns="http://www.w3.org/2000/svg" viewBox="6 0 164 108">
+  <g transform="translate(0,5.2)">
+    <path d="M 35.5,11.5 C 33.8,6.8 29.2,5.5 24.0,5.5 C 17.2,5.5 13.0,8.7 13.0,13.6 C 13.0,19.1 18.6,20.9 24.6,22.5 C 31.2,24.2 36.2,26.1 36.2,31.6 C 36.2,37.2 31.2,40.2 24.2,40.2 C 18.0,40.2 13.8,38.1 11.8,33.8" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M 21.2,53.5 L 26.8,53.5 L 26.8,55.2 L 117.2,91.8 L 117.2,98.0 L 26.8,61.4 L 26.8,104.0 L 21.2,104.0 Z" fill="currentColor"/>
+  <rect x="117.2" y="58.8" width="8.6" height="45.2" fill="currentColor"/>
+  <path d="M 129.6,63.1 L 141.1,63.1 C 147.8,63.1 151.5,66.4 151.5,72.1 C 151.5,77.7 147.8,81.2 141.1,81.2 L 129.6,81.2" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M 129.6,81.2 L 143.3,81.2 C 150.5,81.2 154.5,84.8 154.5,90.6 C 154.5,96.5 150.5,99.7 143.3,99.7 L 129.6,99.7" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="73.0,84.0 60.5,104.0 85.5,104.0" fill="#DFA020"/>
+</svg><nav aria-label="Footer menu"><a href="#work">What we do</a><a href="#tools">Tools</a><a href="#pubs">Publications</a><a href="#news">News</a><a href="#data">Market data</a><a href="#about">About</a></nav></div>
+<div class="c"><span>© SNB · Solution and Balance</span><a href="#main">Back to top</a></div></footer>
+
+<script src="js/pubs.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
