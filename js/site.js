@@ -89,11 +89,11 @@ const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){s
 
 /* 사업 범위: 300/600 굵기 대비 + 연결선 */
 const WORK=T([
- [['에너지','전환',0],'고효율 설비 도입을 검토하고, 절감량 산정과 측정·검증(M&V)을 수행합니다. 기술 보고서와 통계를 정리해 공개합니다.',['고효율 설비 도입 검토','절감량 산정과 측정·검증(M&V)','기술 보고서와 통계 공개']],
+ [['에너지','전환',0],'공장과 건물의 에너지 전환을 함께 다룹니다. 고효율 설비 도입을 검토하고, 절감량 산정과 측정·검증(M&V)을 수행합니다. 기술 보고서와 통계를 정리해 공개합니다.',['고효율 설비 도입 검토','건물 에너지 전환: 냉난방·급탕의 고효율화와 전기화 검토','절감량 산정과 측정·검증(M&V)','기술 보고서와 통계 공개']],
  [['산업','AI',1],'설비 데이터의 의미와 관계를 온톨로지로 정리하고, 딥러닝을 부하 예측과 이상 진단, 운전 최적화에 적용합니다.',['설비 데이터 온톨로지','딥러닝 기반 부하 예측과 이상 진단','운전 최적화']],
  [['디지털','트윈',0],'설비를 가상 모델로 옮겨 도입 효과를 미리 계산하고, 실제 운전 결과와 비교합니다.',['설비의 가상 모델 구성','도입 효과 사전 계산','실제 운전과 비교']]
 ],[
- [['Energy','transition',0],'We assess high-efficiency equipment and carry out savings estimates and measurement & verification (M&V). We compile and publish technical reports and statistics.',['High-efficiency equipment assessment','Savings estimates and M&V','Open technical reports and statistics']],
+ [['Energy','transition',0],'We cover the energy transition of both plants and buildings. We assess high-efficiency equipment and carry out savings estimates and measurement & verification (M&V). We compile and publish technical reports and statistics.',['High-efficiency equipment assessment','Building energy transition: efficient, electrified heating, cooling and hot water','Savings estimates and M&V','Open technical reports and statistics']],
  [['Industrial','AI',1],'We organize the meaning and relationships of equipment data as an ontology, and apply deep learning to load forecasting, fault diagnosis and operational optimization.',['Equipment data ontology','Load forecasting and fault diagnosis with deep learning','Operational optimization']],
  [['Digital','twin',0],'We model equipment virtually to estimate the effect of an upgrade in advance, then compare it with actual operation.',['Virtual equipment models','Upgrade effects estimated in advance','Comparison with actual operation']]]);
 const wb=[];WORK.forEach(([[a,bTxt,isEn],d,p],i)=>{
