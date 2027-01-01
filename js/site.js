@@ -4,6 +4,9 @@ const EN=document.documentElement.lang==='en',T=(k,e)=>EN?e:k;
 const $=i=>document.getElementById(i), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+if(!still)document.documentElement.classList.add('line-anim');
 
 /* ---------- 3차원 설비 모형 ----------
    x,z는 바닥, y는 높이. 모든 설비는 볼록한 면의 모음이고, 먼 것부터 그린다. */
@@ -84,26 +87,80 @@ const fit=()=>{hero.size();hero.draw();all('.pane:not([hidden]) canvas').forEach
 addEventListener('resize',fit);
 const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=v;if(run)play()}seen=v});io.observe($('hero'));
 
-/* 사업 범위 */
+/* 사업 범위: 300/600 굵기 대비 + 연결선 */
 const WORK=T([
- ['에너지 전환','고효율 설비 도입을 검토하고, 절감량 산정과 측정·검증(M&V)을 수행합니다. 기술 보고서와 통계를 정리해 공개합니다.',['고효율 설비 도입 검토','절감량 산정과 측정·검증(M&V)','기술 보고서와 통계 공개']],
- ['산업 AI','설비 데이터의 의미와 관계를 온톨로지로 정리하고, 딥러닝을 부하 예측과 이상 진단, 운전 최적화에 적용합니다.',['설비 데이터 온톨로지','딥러닝 기반 부하 예측과 이상 진단','운전 최적화']],
- ['디지털 트윈','설비를 가상 모델로 옮겨 도입 효과를 미리 계산하고, 실제 운전 결과와 비교합니다.',['설비의 가상 모델 구성','도입 효과 사전 계산','실제 운전과 비교']]
+ [['에너지','전환',0],'고효율 설비 도입을 검토하고, 절감량 산정과 측정·검증(M&V)을 수행합니다. 기술 보고서와 통계를 정리해 공개합니다.',['고효율 설비 도입 검토','절감량 산정과 측정·검증(M&V)','기술 보고서와 통계 공개']],
+ [['산업','AI',1],'설비 데이터의 의미와 관계를 온톨로지로 정리하고, 딥러닝을 부하 예측과 이상 진단, 운전 최적화에 적용합니다.',['설비 데이터 온톨로지','딥러닝 기반 부하 예측과 이상 진단','운전 최적화']],
+ [['디지털','트윈',0],'설비를 가상 모델로 옮겨 도입 효과를 미리 계산하고, 실제 운전 결과와 비교합니다.',['설비의 가상 모델 구성','도입 효과 사전 계산','실제 운전과 비교']]
 ],[
- ['Energy transition','We assess high-efficiency equipment and carry out savings estimates and measurement & verification (M&V). We compile and publish technical reports and statistics.',['High-efficiency equipment assessment','Savings estimates and M&V','Open technical reports and statistics']],
- ['Industrial AI','We organize the meaning and relationships of equipment data as an ontology, and apply deep learning to load forecasting, fault diagnosis and operational optimization.',['Equipment data ontology','Load forecasting and fault diagnosis with deep learning','Operational optimization']],
- ['Digital twin','We model equipment virtually to estimate the effect of an upgrade in advance, then compare it with actual operation.',['Virtual equipment models','Upgrade effects estimated in advance','Comparison with actual operation']]]);
-const wb=[];WORK.forEach(([n,d,p],i)=>{const li=el('li'),h=el('h3'),b=el('button','',n),pane=el('div','pane'),cv=el('canvas'),tx=el('div'),ul=el('ul','pts');
- b.type='button';b.setAttribute('aria-controls',pane.id='w'+i);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M24 4v40M4 24h40"/></svg>');
- cv.setAttribute('role','img');cv.setAttribute('aria-label',n+T('을 나타낸 설비 모형',' shown on a model plant'));cv.s=scene(cv,{light:1,mode:i});cv.s.step(.9);
- p.forEach(x=>ul.append(el('li','',x)));tx.append(el('p','',d),ul);pane.append(cv,tx);h.append(b);li.append(h,pane);$('workList').append(li);wb.push([b,pane,cv]);
+ [['Energy','transition',0],'We assess high-efficiency equipment and carry out savings estimates and measurement & verification (M&V). We compile and publish technical reports and statistics.',['High-efficiency equipment assessment','Savings estimates and M&V','Open technical reports and statistics']],
+ [['Industrial','AI',1],'We organize the meaning and relationships of equipment data as an ontology, and apply deep learning to load forecasting, fault diagnosis and operational optimization.',['Equipment data ontology','Load forecasting and fault diagnosis with deep learning','Operational optimization']],
+ [['Digital','twin',0],'We model equipment virtually to estimate the effect of an upgrade in advance, then compare it with actual operation.',['Virtual equipment models','Upgrade effects estimated in advance','Comparison with actual operation']]]);
+const wb=[];WORK.forEach(([[a,bTxt,isEn],d,p],i)=>{
+ const full=a+' '+bTxt,li=el('li'),h=el('h3'),b=el('button'),lbl=el('span','w-lbl'),wire=el('span','w-wire'),pane=el('div','pane'),cv=el('canvas'),tx=el('div'),ul=el('ul','pts');
+ lbl.append(el('span','w-thin',a),' ',el('strong','w-bold'+(isEn?' w-en':''),bTxt));
+ wire.setAttribute('aria-hidden','true');
+ b.type='button';b.setAttribute('aria-controls',pane.id='w'+i);b.append(lbl,wire);
+ b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 4v40M4 24h40"/></svg>');
+ cv.setAttribute('role','img');cv.setAttribute('aria-label',full+T('을 나타낸 설비 모형',' shown on a model plant'));cv.s=scene(cv,{light:1,mode:i});cv.s.step(.9);
+ p.forEach(x=>ul.append(el('li','',x)));tx.append(el('p','',d),ul);pane.append(cv,tx);h.append(b);li.append(h,pane);$('workList').append(li);wb.push([li,b,pane,cv]);
  b.addEventListener('click',()=>open(b.getAttribute('aria-expanded')==='true'?-1:i))});
-const open=i=>wb.forEach(([b,p,c],k)=>{b.setAttribute('aria-expanded',k===i);p.hidden=k!==i;if(k===i){c.s.size();c.s.draw()}});
+const open=i=>wb.forEach(([li,b,p,c],k)=>{const on=k===i;li.classList.toggle('is-open',on);b.setAttribute('aria-expanded',on);p.hidden=!on;if(on){c.s.size();c.s.draw()}});
 
-/* 선언문: 스크롤에 맞춰 한 단어씩 짙어진다 */
-const sp=$('say').firstElementChild,words=sp.textContent.split(' ');sp.textContent='';const ws=words.map((w,i)=>{const s=el('span','',w);sp.append(s,i<words.length-1?' ':'');return s});
-const onScroll=()=>{const r=sp.getBoundingClientRect(),k=still?1:(innerHeight*.86-r.top)/(innerHeight*.5+r.height*.4);ws.forEach((s,i)=>s.classList.toggle('off',i/ws.length>k));$('hd').classList.toggle('light',$('hero').getBoundingClientRect().bottom<80)};
+/* 선언문: 핵심어(.kw) 밑선과 굵기 유지 + 스크롤에 맞춰 단어별 짙어짐 */
+const sp=$('say').querySelector('p'),ws=[],kws=[];
+[...sp.childNodes].forEach(node=>{
+ if(node.nodeType===3){
+  const parts=node.textContent.split(/(\s+)/);
+  const frag=document.createDocumentFragment();
+  parts.forEach(part=>{if(!part)return;if(/^\s+$/.test(part))frag.append(part);else{const s=el('span','sw',part);ws.push(s);frag.append(s)}});
+  sp.replaceChild(frag,node);
+ }else if(node.nodeType===1&&node.classList.contains('kw')){
+  const parts=node.textContent.split(/(\s+)/),start=ws.length;
+  node.textContent='';
+  parts.forEach(part=>{if(!part)return;if(/^\s+$/.test(part))node.append(part);else{const s=el('span','sw',part);ws.push(s);node.append(s)}});
+  kws.push({el:node,at:start});
+ }
+});
+
+/* 구역 연결선 스크롤 드로우 */
+const traces=all('.tr');
+const updateTraces=()=>{
+ if(still)return;
+ const mid=innerHeight*.72,atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-24;
+ traces.forEach(tr=>{
+  const sec=tr.parentElement,r=sec.getBoundingClientRect(),type=tr.dataset.tr;
+  const p=atEnd?1:(sec.id==='hero'?clamp((innerHeight-r.top)/Math.max(1,r.height),.35,1):clamp((mid-r.top)/Math.max(1,r.height),0,1));
+  tr.style.setProperty('--p',p.toFixed(4));
+  if(type==='rail'){
+   all('.nd-dot,.nd-tri',tr).forEach((nd,idx)=>{nd.classList.toggle('lit',sec.id==='hero'?(idx===0||p>.52):p>(tr.classList.contains('tr-end')?.9:.14))});
+  }else if(type==='bridge'){
+   const p1=clamp(p/.24),p2=clamp((p-.22)/.16),p3=clamp((p-.36)/.18),p4=clamp((p-.52)/.48);
+   tr.style.setProperty('--p1',p1.toFixed(4));tr.style.setProperty('--p2',p2.toFixed(4));
+   tr.style.setProperty('--p3',p3.toFixed(4));tr.style.setProperty('--p4',p4.toFixed(4));
+   const a=tr.querySelector('.nd-a'),b=tr.querySelector('.nd-b');
+   if(a)a.classList.toggle('lit',p>.03);
+   tr.classList.toggle('tri-lit',p>.28);
+   if(b)b.classList.toggle('lit',p>.52);
+  }else if(type==='elbow'){
+   const p1=clamp(p/.74),p2=clamp((p-.72)/.22),p3=clamp((p-.92)/.08);
+   tr.style.setProperty('--p1',p1.toFixed(4));tr.style.setProperty('--p2',p2.toFixed(4));tr.style.setProperty('--p3',p3.toFixed(4));
+   const a=tr.querySelector('.nd-a'),b=tr.querySelector('.nd-b');
+   if(a)a.classList.toggle('lit',p>.72);
+   if(b)b.classList.toggle('lit',p>.92);
+  }
+ });
+};
+
+const onScroll=()=>{
+ const r=sp.getBoundingClientRect(),k=still?1:(innerHeight*.86-r.top)/(innerHeight*.5+r.height*.4);
+ ws.forEach((s,i)=>s.classList.toggle('off',i/ws.length>k));
+ kws.forEach(({el:node,at})=>node.classList.toggle('kw-on',still||at/ws.length<=k));
+ $('hd').classList.toggle('light',$('hero').getBoundingClientRect().bottom<80);
+ updateTraces();
+};
 addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',updateTraces);
 
 /* 발간물 목록은 js/pubs.js에 있다 */
 const CATS=[T('전체','All'),...SNB_CATS.map(c=>T(...c))],PUBS=SNB_PUBS.map(p=>({...p,ko:p.title[0],title:T(...p.title),d:p.d&&T(...p.d),cat:CATS[p.key]}));let cat=0,items=[];

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,9 +38,14 @@
 
 <main id="main">
 <section class="hero" id="hero" aria-label="Introduction">
+ <div class="tr tr-hero" data-tr="rail" aria-hidden="true">
+  <span class="seg-v v-hero"><i class="fill"></i></span>
+  <svg class="nd-tri nd-hero-top" viewBox="0 0 12 10" width="12" height="10"><polygon points="6,0 0,10 12,10"/></svg>
+  <span class="nd-dot nd-hero-mid"></span>
+ </div>
  <canvas id="scene" role="img" aria-label="A model plant with a heat pump, thermal storage and a factory building. It switches between energy flow, equipment data relationships and a virtual model."></canvas>
  <div class="copy">
-  <h1>Understand the plant.<br>Change its energy.</h1>
+  <h1 class="hero-t"><span class="hl-a"><span class="w-thin">Understand</span> <strong class="w-bold">the plant.</strong><span class="hl-tail" aria-hidden="true"><i></i></span></span><span class="hl-b"><span class="hl-elbow" aria-hidden="true"></span><span class="w-thin">Change its</span> <strong class="w-key">energy.</strong></span></h1>
   <p>SNB is an energy technology institute working in energy transition, industrial&nbsp;AI and digital&nbsp;twins.</p>
  </div>
  <div class="modes" role="group" aria-label="Switch model view">
@@ -51,12 +56,40 @@
  </div>
 </section>
 
-<section class="sec say" id="say"><p>We connect three fields: energy transition, industrial AI and digital twins. Our aim is Physical AI, where AI that understands site data helps run real equipment.</p></section>
+<section class="sec say" id="say">
+ <div class="tr tr-bridge tr-l2r" data-tr="bridge" aria-hidden="true">
+  <span class="seg-v v-in"><i class="fill"></i></span>
+  <span class="nd-dot nd-a"></span>
+  <span class="seg-h h-1"><i class="fill"></i></span>
+  <svg class="seesaw" viewBox="0 0 120 49" width="120" height="49">
+   <line class="sv-g" x1="0" y1="0.75" x2="120" y2="48.25"/>
+   <line class="sv-d" x1="0" y1="0.75" x2="120" y2="48.25" pathLength="100"/>
+   <polygon class="sv-t" points="60,29 53,41 67,41"/>
+  </svg>
+  <span class="seg-h h-2"><i class="fill"></i></span>
+  <span class="nd-dot nd-b"></span>
+  <span class="seg-v v-out"><i class="fill"></i></span>
+ </div>
+ <p>We connect three fields: <em class="kw">energy transition</em>, <em class="kw">industrial AI</em> and <em class="kw">digital twins</em>. Our aim is <em class="kw kw-en">Physical AI</em>, where AI that understands site data helps run real equipment.</p>
+</section>
 
-<section class="sec work" id="work" aria-label="What we do"><h2 class="sr">What we do</h2><ul id="workList"></ul></section>
+<section class="sec work" id="work" aria-label="What we do">
+ <div class="tr tr-elbow tr-r2l" data-tr="elbow" aria-hidden="true">
+  <span class="seg-v v-main"><i class="fill"></i></span>
+  <span class="nd-dot nd-a"></span>
+  <span class="seg-h h-bot"><i class="fill"></i></span>
+  <span class="nd-dot nd-b"></span>
+  <span class="seg-v v-exit"><i class="fill"></i></span>
+ </div>
+ <h2 class="sr">What we do</h2><ul id="workList"></ul>
+</section>
 
 <section class="sec pubs" id="pubs">
- <div class="top"><h2>Publications</h2><button type="button" class="btn" id="shelfBtn" aria-expanded="false" aria-controls="shelf">Saved&nbsp;<span id="shelfN">0</span></button></div>
+ <div class="tr tr-rail tr-left" data-tr="rail" aria-hidden="true">
+  <span class="seg-v v-full"><i class="fill"></i></span>
+  <span class="nd-dot nd-mid"></span>
+ </div>
+ <div class="top"><h2 class="t-head"><strong class="w-bold">Publications</strong></h2><span class="top-wire" aria-hidden="true"></span><button type="button" class="btn" id="shelfBtn" aria-expanded="false" aria-controls="shelf">Saved&nbsp;<span id="shelfN">0</span></button></div>
  <div class="shelf" id="shelf" hidden><p>Saved items are stored only in this browser.</p><ul id="shelfList"></ul></div>
  <form class="find" id="searchForm" role="search"><label class="sr" for="q">Search publications</label><input id="q" type="search" placeholder="Try heat pump, M&amp;V or policy" autocomplete="off"><button type="submit">Search</button></form>
  <div class="exp">
@@ -65,9 +98,33 @@
  </div>
 </section>
 
-<section class="sec data" id="data"><h2>Market data is<br>in preparation</h2><p>We are compiling heat pump market statistics for Korea and abroad. Data will be published here once its source and terms of use have been confirmed.</p></section>
+<section class="sec data" id="data">
+ <div class="tr tr-bridge tr-l2r tr-on-amber" data-tr="bridge" aria-hidden="true">
+  <span class="seg-v v-in"><i class="fill"></i></span>
+  <span class="nd-dot nd-a"></span>
+  <span class="seg-h h-1"><i class="fill"></i></span>
+  <svg class="seesaw" viewBox="0 0 120 49" width="120" height="49">
+   <line class="sv-g" x1="0" y1="0.75" x2="120" y2="48.25"/>
+   <line class="sv-d" x1="0" y1="0.75" x2="120" y2="48.25" pathLength="100"/>
+   <polygon class="sv-t" points="60,29 53,41 67,41"/>
+  </svg>
+  <span class="seg-h h-2"><i class="fill"></i></span>
+  <span class="nd-dot nd-b"></span>
+  <span class="seg-v v-out"><i class="fill"></i></span>
+ </div>
+ <h2 class="t-stack"><span class="hl-a"><strong class="w-bold">Market data</strong></span><span class="hl-b"><span class="t-lead-line" aria-hidden="true"></span><span class="w-thin">is in preparation</span></span></h2>
+ <p>We are compiling heat pump market statistics for Korea and abroad. Data will be published here once its source and terms of use have been confirmed.</p>
+</section>
 
-<section class="sec topics" id="topics"><h2>Technology &amp; policy</h2><dl>
+<section class="sec topics" id="topics">
+ <div class="tr tr-elbow tr-r2l" data-tr="elbow" aria-hidden="true">
+  <span class="seg-v v-main"><i class="fill"></i></span>
+  <span class="nd-dot nd-a"></span>
+  <span class="seg-h h-bot"><i class="fill"></i></span>
+  <span class="nd-dot nd-b"></span>
+  <span class="seg-v v-exit"><i class="fill"></i></span>
+ </div>
+ <h2 class="t-head t-tail"><span class="w-thin">Technology &amp;</span> <strong class="w-bold">policy</strong><span class="head-tick" aria-hidden="true"></span></h2><dl>
  <div><dt>Technical information</dt><dd>Heat pump principles, system types, and design and operation guides</dd></div>
  <div><dt>Policy and standards</dt><dd>Energy policy, certification, standards and support schemes in Korea and abroad</dd></div>
  <div><dt>Carbon and energy savings</dt><dd>Measurement &amp; verification (M&amp;V) methods and savings examples</dd></div>
@@ -75,13 +132,17 @@
 </dl></section>
 
 <section class="sec tools" id="tools">
- <h2>Run the numbers</h2><p class="lead">Inputs stay in your browser and are never sent to a server.</p>
+ <div class="tr tr-rail tr-left tr-on-dark" data-tr="rail" aria-hidden="true">
+  <span class="seg-v v-full"><i class="fill"></i></span>
+  <span class="nd-dot nd-mid"></span>
+ </div>
+ <h2 class="t-words"><span class="w-thin">Run the</span> <strong class="w-bold w-bar">numbers</strong></h2><p class="lead">Inputs stay in your browser and are never sent to a server.</p>
  <div class="seg" role="group" aria-label="Choose a calculator"><button type="button" data-c="cHp" aria-pressed="true">Heat pump electricity</button><button type="button" data-c="cMv" aria-pressed="false">Savings and carbon</button></div>
- <div class="calc" id="cHp"><div>
+ <div class="calc" id="cHp"><div class="calc-in">
    <label>Heat demand (kWh)<input id="hq" type="number" min="0" step="any" value="1000" inputmode="decimal"></label>
    <label>COP (coefficient of performance)<input id="hc" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></label></div>
   <div class="res"><output id="ho" for="hq hc"></output><div class="bar" id="hb" aria-hidden="true"><i></i><i></i></div><div class="key" id="hk"></div></div></div>
- <div class="calc" id="cMv" hidden><div>
+ <div class="calc" id="cMv" hidden><div class="calc-in">
    <label>Adjusted baseline (kWh)<input id="mb" type="number" min="0" step="any" value="12000" inputmode="decimal"></label>
    <label>Measured use (kWh)<input id="ma" type="number" min="0" step="any" value="9600" inputmode="decimal"></label>
    <label>Emission factor (kgCO₂/kWh, optional)<input id="me" type="number" min="0" step="any" placeholder="Your factor" inputmode="decimal"></label></div>
@@ -89,12 +150,25 @@
  <p class="fine">Starting values are examples. Simplified estimates only; not a substitute for detailed design or formal verification.</p>
 </section>
 
-<section class="sec news" id="news"><h2>News</h2><ul>
- <li><a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>Eight things that mattered for heat pumps in 2026<span aria-hidden="true">↗</span></a></li>
- <li><a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small>Paper mill makes process steam from its own waste heat<span aria-hidden="true">↗</span></a></li>
+<section class="sec news" id="news">
+ <div class="tr tr-elbow tr-l2r" data-tr="elbow" aria-hidden="true">
+  <span class="seg-v v-main"><i class="fill"></i></span>
+  <span class="nd-dot nd-a"></span>
+  <span class="seg-h h-bot"><i class="fill"></i></span>
+  <span class="nd-dot nd-b"></span>
+  <span class="seg-v v-exit"><i class="fill"></i></span>
+ </div>
+ <h2 class="t-head t-tail"><strong class="w-bold">News</strong><span class="head-tick" aria-hidden="true"></span></h2><ul>
+ <li><a href="https://ehpa.org/news-and-resources/news/eight-things-that-mattered-for-heat-pumps-in-2026/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small><span>Eight things that mattered for heat pumps in 2026</span><span class="arr" aria-hidden="true">↗</span></a></li>
+ <li><a href="https://ehpa.org/heat-pump-stories/paper-mill-makes-process-steam-from-its-own-waste-heat/" target="_blank" rel="noopener"><small>EHPA · 2026.12.17</small><span>Paper mill makes process steam from its own waste heat</span><span class="arr" aria-hidden="true">↗</span></a></li>
 </ul><p class="lead">SNB events and notices will be posted here once confirmed.</p></section>
 
-<section class="sec about" id="about"><h2>An energy technology institute for solutions and balance</h2><div class="b">
+<section class="sec about" id="about">
+ <div class="tr tr-rail tr-right tr-end" data-tr="rail" aria-hidden="true">
+  <span class="seg-v v-end"><i class="fill"></i></span>
+  <svg class="nd-tri nd-end-tri" viewBox="0 0 12 10" width="12" height="10"><polygon points="6,0 0,10 12,10"/></svg>
+ </div>
+ <h2 class="t-stack"><span class="hl-a"><span class="w-thin">Solutions and</span> <strong class="w-bold">balance</strong></span><span class="hl-b"><span class="t-lead-line" aria-hidden="true"></span><strong class="w-bold">in energy technology</strong></span></h2><div class="b">
  <p>SNB (Solution and Balance) shares technical knowledge in energy transition, industrial AI and digital twins, and supports technical review and project planning in the field.</p>
  <dl>
   <div><dt>Free</dt><dd>Quick calculators with no sign-up required. Report summaries and market statistics will also be open without sign-up once published.</dd></div>
@@ -116,6 +190,6 @@
 <div class="c"><span>© SNB · Solution and Balance</span><a href="#main">Back to top</a></div></footer>
 
 <script src="js/pubs.js"></script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=14"></script>
 </body>
 </html>
